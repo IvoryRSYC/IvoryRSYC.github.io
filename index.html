@@ -397,6 +397,13 @@ html:lang(ko) .tag{letter-spacing:0;text-transform:none}
 .t-sr .btn-row{margin-top:auto;padding-top:30px}
 .t-da .text-links{margin-top:auto;padding-top:22px}
 .t-da h3,.t-grow h3{font-size:clamp(22px,1rem + .7vw,28px)}
+.offer-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.offer{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:20px;background:#FFFFFF;border:1px solid var(--line)}
+.offer h3{font-size:clamp(20px,2.2vw,24px);line-height:1.25}
+.offer p{margin:0;color:var(--muted)}
+.offer .btn-row{margin-top:auto;padding-top:8px}
+.offer-note{font-size:13.5px}
+@media (max-width:760px){.offer-pair{grid-template-columns:1fr}}
 .segs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 .segs-k{margin-right:4px}
 .seg{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#FFFFFF;border:1px solid var(--line-2);font-weight:600;color:var(--ink)}
@@ -931,6 +938,31 @@ html.reveal [data-reveal="4"]{transition-delay:.24s}
     </div>
   </section>
 
+  <section class="section soft" id="offers" aria-labelledby="offers-title">
+    <div class="wrap">
+      <div class="offer-pair">
+        <article class="offer" aria-labelledby="offers-title" data-reveal>
+          <p class="tag" data-i18n="of.alert.tag">Free, weekly</p>
+          <h3 id="offers-title" data-i18n="of.alert.title">Free weekly stockout alert for 1 competitor</h3>
+          <p data-i18n="of.alert.p">Send us your store and one competitor's store URL. Every week we email you what sold out, what came back and which prices moved. No card, no call.</p>
+          <p class="offer-note" data-i18n="of.alert.note">Want it daily and for more stores? That is $49 to $79 a month, cancel any time.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" data-mailto="alert" href="mailto:hello@getshelfradar.com?subject=Free%20Weekly%201-Store%20Alert" data-i18n="of.alert.cta">Get the free weekly alert</a>
+          </div>
+        </article>
+        <article class="offer" aria-labelledby="offers-hm-title" data-reveal="2">
+          <p class="tag tag-grow" data-i18n="of.hm.tag">For growers · Gumroad</p>
+          <h3 id="offers-hm-title" translate="no">HydroMix Pro</h3>
+          <p data-i18n="of.hm.p">One offline file that turns target ppm into grams of dry salt, with an A/B/C tank split and an acid dose for your tap water.</p>
+          <p class="offer-note" data-i18n="of.hm.note">Use code SALT20 at checkout for 20% off.</p>
+          <div class="btn-row">
+            <a class="btn btn-ghost" href="https://5210279140780.gumroad.com/l/hydromix-pro-v1-5?utm_source=ivoryrsyc&amp;utm_medium=company_site" target="_blank" rel="noopener" aria-describedby="newtab"><span data-i18n="of.hm.cta">Get HydroMix Pro</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section soft" id="proof" aria-labelledby="proof-title">
     <div class="wrap">
       <div class="section-head" data-reveal>
@@ -1267,6 +1299,8 @@ html.reveal [data-reveal="4"]{transition-delay:.24s}
       "doc.desc": "Daily competitor price and stock monitoring for Shopify brands (ShelfRadar), Python data automation, and hydroponic calculators. Async only, every row sourced.",
       "mail.inquiry.subject": "Project inquiry via ivoryrsyc.github.io",
       "mail.inquiry.body": "Hello,\r\n\r\nCompany / store URL:\r\nWhat I need (monitoring / one-time audit / data collection / spreadsheet automation / other):\r\nCompetitor URLs or files (optional):\r\nDeadline:\r\nPreferred language: English\r\n\r\nThank you.",
+      "mail.alert.subject": "Free Weekly 1-Store Alert",
+      "mail.alert.body": "Hello,\r\n\r\nMy store URL:\r\nOne competitor store URL:\r\nPreferred language: English\r\n\r\nThank you.",
       "mail.sample.subject": "Free 10-row ShelfRadar sample",
       "mail.sample.body": "Hello,\r\n\r\nMy store URL:\r\nOne competitor store URL:\r\nPreferred language: English\r\n\r\nThank you.",
       "copy.ok": "Address copied.",
@@ -1278,6 +1312,8 @@ html.reveal [data-reveal="4"]{transition-delay:.24s}
       "doc.desc": "Shopify 브랜드를 위한 경쟁사 가격·품절 일일 모니터링(ShelfRadar), 파이썬 데이터 자동화, 수경재배 계산 도구. 이메일·문서로만 진행하며 모든 행에 출처를 붙입니다.",
       "mail.inquiry.subject": "[문의] ivoryrsyc.github.io 프로젝트 문의",
       "mail.inquiry.body": "안녕하세요.\r\n\r\n회사명 / 매장 URL:\r\n필요한 작업 (모니터링 / 1회 감사 / 데이터 수집 / 엑셀 자동화 / 기타):\r\n경쟁사 URL 또는 파일 (선택):\r\n마감일:\r\n희망 언어: 한국어\r\n\r\n감사합니다.",
+      "mail.alert.subject": "무료 주간 경쟁사 1곳 알림 신청",
+      "mail.alert.body": "안녕하세요.\r\n\r\n내 매장 URL:\r\n경쟁사 매장 URL (1곳):\r\n희망 언어: 한국어\r\n\r\n감사합니다.",
       "mail.sample.subject": "ShelfRadar 무료 10행 샘플 요청",
       "mail.sample.body": "안녕하세요.\r\n\r\n내 매장 URL:\r\n경쟁사 매장 URL (1곳):\r\n희망 언어: 한국어\r\n\r\n감사합니다.",
       "copy.ok": "주소를 복사했습니다.",
@@ -1386,6 +1422,15 @@ html.reveal [data-reveal="4"]{transition-delay:.24s}
     "shots.ap.alt": "ShelfRadar 자동화 모니터 화면: 작업 슬롯 3개(1개 실행 중, 2개 대기)와 최근 작업 시작·종료 시각 표. 각 슬롯의 로그 텍스트는 흐리게 처리됨.",
     "shots.ap.c": "로컬 3슬롯 작업 모니터를 2026년 12월 11일 16:10(KST)에 캡처했습니다. 로그 텍스트는 개인정보 보호를 위해 흐리게 처리했고, 작업 표는 편집하지 않았습니다.",
 
+    "of.alert.tag": "무료 · 매주",
+    "of.alert.title": "경쟁사 1곳 품절 알림, 매주 무료",
+    "of.alert.p": "내 매장과 경쟁사 매장 주소를 보내주세요. 매주 무엇이 품절됐고, 무엇이 다시 들어왔고, 어떤 가격이 바뀌었는지 메일로 보내드립니다. 카드 등록도 통화도 없습니다.",
+    "of.alert.note": "매일, 더 많은 매장을 보고 싶다면 월 $49~$79입니다. 언제든 해지할 수 있습니다.",
+    "of.alert.cta": "무료 주간 알림 받기",
+    "of.hm.tag": "재배자용 · Gumroad",
+    "of.hm.p": "목표 ppm을 비료염 그램으로 바꿔 주는 오프라인 파일 하나입니다. A/B/C 탱크 배분과 수돗물에 맞춘 산 투입량도 계산합니다.",
+    "of.hm.note": "결제할 때 코드 SALT20을 넣으면 20% 할인됩니다.",
+    "of.hm.cta": "HydroMix Pro 보기",
     "services.kicker": "서비스",
     "services.title.a": "세 가지 서비스, 하나의 일하는 방식.",
     "services.title.b": "정해진 범위, 문서로 남는 결과물, 그리고 결제 전 샘플.",
