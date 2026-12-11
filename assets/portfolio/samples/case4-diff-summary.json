@@ -1,0 +1,36 @@
+{
+  "store": "withheld on this page (one houseplant Shopify store, prices in USD)",
+  "baseline_captured_at": "2026-12-08T00:09:21+09:00",
+  "current_captured_at": "2026-12-11T08:51:13+09:00",
+  "elapsed_hours": 80.7,
+  "baseline": {
+    "products": 562,
+    "variants": 3774,
+    "sold_out": 2387,
+    "sold_out_pct": 63.2
+  },
+  "current": {
+    "products": 564,
+    "variants": 3794,
+    "sold_out": 2390,
+    "sold_out_pct": 63.0,
+    "sku_ready_pct": 99.0
+  },
+  "total_changes": 86,
+  "by_type": {
+    "price_up": 1,
+    "price_down": 0,
+    "newly_sold_out": 34,
+    "restocked": 31,
+    "new_sku": 20,
+    "sku_sync_regressed": 0,
+    "removed_sku": 0,
+    "sku_sync_fixed": 0
+  },
+  "data_checks": {
+    "diff_csv_rows": 86,
+    "dod_check_diff": "PASS",
+    "full_catalog_rows": 3794,
+    "dod_check_full": "PASS"
+  }
+}

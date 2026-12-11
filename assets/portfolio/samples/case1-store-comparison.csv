@@ -1,0 +1,6 @@
+﻿store,variants,unique_products,in_stock,sold_out,sold_out_pct,sku_ready_pct,median_price_usd,discounted_variants,max_discount_pct
+Store A,1273,184,428,845,66.4,87.2,72.50,133,15.5
+Store B,241,82,209,32,13.3,67.6,49.00,0,0.0
+Store C,214,54,195,19,8.9,97.2,46.00,14,13.0
+Store D,101,55,94,7,6.9,67.3,28.80,54,52.4
+All 4 stores,1829,375,926,903,49.4,84.7,62.50,201,52.4

@@ -1,0 +1,63 @@
+{
+  "mode": "shopify_dual_export",
+  "fee_rate": 0.029,
+  "fee_fixed": 0.3,
+  "raw_order_rows": 12,
+  "duplicate_lineitem_rows_collapsed": 2,
+  "orders_parsed": 10,
+  "payout_txns_parsed": 10,
+  "payout_summary_rows_skipped": 3,
+  "matched_orders": 7,
+  "ledger_rows_emitted": 9,
+  "unsettled_orders": 1,
+  "excluded_external_orders": [
+    {
+      "order_id": "#10503 [DEMO]",
+      "order_date": "2026-11-03",
+      "payment_method": "PayPal Express Checkout",
+      "total_usd": 74.0,
+      "reason": "external_gateway_non_shopify_payments"
+    }
+  ],
+  "excluded_voided_orders": [
+    {
+      "order_id": "#10504 [DEMO]",
+      "order_date": "2026-11-03",
+      "financial_status": "voided"
+    }
+  ],
+  "orphan_payout_orders": [
+    {
+      "order_id": "#10399 [DEMO]",
+      "payout_batch": "PAY-2026-11-19",
+      "types": [
+        "refund"
+      ],
+      "net_settled_usd": -24.5
+    }
+  ],
+  "batch_transfer_checks": [
+    {
+      "batch": "PAY-2026-11-05",
+      "txn_net_sum_usd": 350.11,
+      "payout_summary_usd": 350.11,
+      "diff_usd": 0.0,
+      "matched": true
+    },
+    {
+      "batch": "PAY-2026-11-12",
+      "txn_net_sum_usd": 345.29,
+      "payout_summary_usd": 345.29,
+      "diff_usd": 0.0,
+      "matched": true
+    },
+    {
+      "batch": "PAY-2026-11-19",
+      "txn_net_sum_usd": 86.4,
+      "payout_summary_usd": 86.4,
+      "diff_usd": 0.0,
+      "matched": true
+    }
+  ],
+  "batch_transfer_mismatches": []
+}

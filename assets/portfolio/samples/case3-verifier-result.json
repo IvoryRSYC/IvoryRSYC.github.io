@@ -1,0 +1,83 @@
+{
+  "command": "hydromix_pro_kit.py verify (run 2026-12-11 on the delivered v1.5 files)",
+  "verify": {
+    "ok": true,
+    "version": "1.5.0",
+    "sheets": [
+      "Start Here",
+      "Crop Library (24)",
+      "Nutrient Mixer (A-B)",
+      "US Presets & Oxide Lab",
+      "VPD & DLI Planner",
+      "Disorder Triage & SOP",
+      "Batch & Cultivar Log",
+      "Reservoir Top-Up & Systems",
+      "Operations Dashboard",
+      "Formula Self-Tests"
+    ],
+    "crop_rows": 24,
+    "test_count": 21,
+    "total_formulas": 527,
+    "error_cells": [],
+    "math_checks": {
+      "T01_cano3_g": true,
+      "T02_mkp_g": true,
+      "T03_epsom_g": true,
+      "T04_ach_n_ppm": true,
+      "T05_ionic_ec_in_band": true,
+      "T06_leaf_vpd_kpa": true,
+      "T07_dli_16h": true,
+      "T11_oxide_p2o5": true,
+      "T12_masterblend_ca_ppm": true,
+      "T13_tank_guard_safe": true,
+      "T14_ec_diag_normal": true,
+      "T15_topup_req_ec": true,
+      "T16_topup_diagnosis": true,
+      "T17_substrate_ec_upper": true,
+      "T18_nft_2cm_channel_vol": true,
+      "T19_stock_guard_soluble": true,
+      "T20_injector_runtime_days": true,
+      "T21_cation_balance_ok": true
+    },
+    "starter_check": {
+      "sheets": [
+        "Start Here",
+        "Crop Library (24)",
+        "Daily EC & pH Log"
+      ],
+      "formula_count": 185,
+      "ok": true
+    },
+    "commercial_check": {
+      "sheets": [
+        "Farm & Bay Hierarchy",
+        "Multi-Bay Audit Log",
+        "Bay Rollup & Cost KPIs",
+        "Custom Salt Profile Intake",
+        "FSMA Food Safety & DO Audit",
+        "Crop Reference (24)"
+      ],
+      "formula_count": 760,
+      "ok": true
+    },
+    "csv_check": {
+      "data_rows": 24,
+      "utf8_bom": true,
+      "ok": true
+    }
+  },
+  "lettuce_100l_reference": {
+    "g_cano3": 63.16,
+    "g_mkp": 17.62,
+    "g_epsom": 40.82,
+    "g_kno3": 38.6,
+    "g_sop": 2.89,
+    "ach_n": 150.0,
+    "ach_p": 40.0,
+    "ach_k": 210.0,
+    "ach_ca": 120.0,
+    "ach_mg": 40.0,
+    "ach_s": 58.26,
+    "ec_est": 1.66
+  }
+}

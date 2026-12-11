@@ -1,0 +1,102 @@
+{
+  "scope": "4 public US specialty-coffee Shopify storefronts (names withheld on this page; not clients)",
+  "source": "public /products.json feeds, robots.txt checked",
+  "captured_on": "2026-12-11",
+  "variants": 1829,
+  "unique_products": 375,
+  "native_product_type_labels": 27,
+  "normalized_categories": [
+    {
+      "category": "Coffee & Beans",
+      "variants": 1415,
+      "in_stock": 579,
+      "sold_out_pct": 59.1,
+      "raw_labels": [
+        "Blend",
+        "Coffee",
+        "Decaf",
+        "Single Origin"
+      ]
+    },
+    {
+      "category": "Merch & Apparel",
+      "variants": 210,
+      "in_stock": 162,
+      "sold_out_pct": 22.9,
+      "raw_labels": [
+        "Apparel",
+        "Games",
+        "Merch",
+        "Merchandise",
+        "Mugs",
+        "Wearable"
+      ]
+    },
+    {
+      "category": "Subscriptions & Bundles",
+      "variants": 82,
+      "in_stock": 79,
+      "sold_out_pct": 3.7,
+      "raw_labels": [
+        "Bundle",
+        "Gift Sets",
+        "Gift Subscription",
+        "Office Subscription Coffee"
+      ]
+    },
+    {
+      "category": "Other / Uncategorized",
+      "variants": 75,
+      "in_stock": 66,
+      "sold_out_pct": 12.0,
+      "raw_labels": [
+        "Class",
+        "GWP",
+        "Granola",
+        "Other",
+        "Tea",
+        "hidden"
+      ]
+    },
+    {
+      "category": "Brewing & Equipment",
+      "variants": 35,
+      "in_stock": 28,
+      "sold_out_pct": 20.0,
+      "raw_labels": [
+        "Brewers",
+        "Brewing Equipment",
+        "Brewing Hardware",
+        "Grinders",
+        "Supplies"
+      ]
+    },
+    {
+      "category": "Gift Cards",
+      "variants": 12,
+      "in_stock": 12,
+      "sold_out_pct": 0.0,
+      "raw_labels": [
+        "Gift Card",
+        "Gift Cards"
+      ]
+    }
+  ],
+  "sku_status": {
+    "ready": 1549,
+    "duplicate_sku": 237,
+    "missing_sku": 43
+  },
+  "sold_out_pct_all_variants": 49.4,
+  "median_price_usd": 62.5,
+  "workbook": {
+    "tabs": [
+      "Executive_Brief",
+      "Store_Comparison",
+      "Category_Assortment",
+      "Verified_SKU_Catalog"
+    ],
+    "live_formulas": 1953,
+    "error_cells": 0
+  }
+}

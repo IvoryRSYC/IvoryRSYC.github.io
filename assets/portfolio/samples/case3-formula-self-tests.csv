@@ -1,0 +1,22 @@
+﻿test_id,module_and_assertion,expected,tolerance,reference,reads_cell
+T01,"Tank A Ca(NO3)2 grams (Lettuce 100L, 120ppm Ca)",63.16,0.05,120*100/(1000*0.19),'Nutrient Mixer (A-B)'!H15
+T02,"Tank B MKP grams (Lettuce 100L, 40ppm P)",17.62,0.05,40*100/(1000*0.227),'Nutrient Mixer (A-B)'!H16
+T03,"Tank B Epsom grams (Lettuce 100L, 40ppm Mg)",40.82,0.05,40*100/(1000*0.098),'Nutrient Mixer (A-B)'!H17
+T04,Achieved N ppm matches target (Lettuce 150 ppm),150,0.5,Ca(NO3)2 + KNO3,'Nutrient Mixer (A-B)'!C24
+T05,Ionic EC Estimate within Lettuce 1.2-1.8 mS/cm,1.66,0.05,Kohlrausch 25C * 0.82,'Nutrient Mixer (A-B)'!H24
+T06,"Tetens Leaf VPD (22C, 65% RH, -1C leaf offset)",0.77,0.02,Tetens kPa,'VPD & DLI Planner'!B10
+T07,DLI (250 PPFD x 16h x 0.0036),14.4,0.01,mol/m2/day,'VPD & DLI Planner'!F10
+T08,Batch Log Row 8 Strawberry EC 1.65 -> HIGH (US 1.0-1.5),HIGH,Exact,OSU/Arizona band,'Batch & Cultivar Log'!L8
+T09,Batch Log Row 11 Tomato pH 6.6 -> HIGH (US 5.8-6.3),HIGH,Exact,Arizona CEAC band,'Batch & Cultivar Log'!M11
+T10,Batch Log Row 6 NFT Depth 32mm -> DEEP — CHECK O2,DEEP — CHECK O2,Exact,Cornell CEA NFT,'Batch & Cultivar Log'!N6
+T11,Oxide Conversion: 18% P2O5 -> 7.86% Pure P,0.0786,0.001,IUPAC 0.4364,'US Presets & Oxide Lab'!H23
+T12,Masterblend 2.4/2.4/1.2 g/gal Achieved Ca ppm,120.46,0.5,2.4g/gal Ca(NO3)2,'US Presets & Oxide Lab'!I18
+T13,US Preset Tank A/B Precipitation Guard,"SAFE SPLIT (A=Ca, B=P/S)",Exact,SUMIFS Ca vs P/S,'US Presets & Oxide Lab'!I8
+T14,US Preset EC Meter Diagnostic (1.45 vs 1.45 mS),NORMAL (Within 10%),Exact,+/-10% band,'US Presets & Oxide Lab'!I7
+T15,"Top-Up Required EC (20g full, 14g @ 1.85 -> 1.50)",0.68,0.02,(20*1.5-14*1.85)/6,'Reservoir Top-Up & Systems'!E7
+T16,Top-Up Drift Diagnosis (EC Rising -> Dilute),TRANSPIRATION > UPTAKE (EC Rising) — Top up with dilute feed,Exact,MED/42549904 SOP,'Reservoir Top-Up & Systems'!E13
+T17,Substrate vs Liquid EC Upper (Lettuce 1.40x),2.52,0.02,MED/39166254 (~40%),'Reservoir Top-Up & Systems'!E22
+T18,Cornell NFT 2.0 cm Channel Vol (10cm x 3m = 6.00 L),6,0.01,hdl.handle.net/1813/111098,'Reservoir Top-Up & Systems'!E30
+T19,1:100 Stock Tank Guard (Lettuce <=80% 20C Sat),ALL SALTS SOLUBLE (<=80% 20C),Exact,UF/IFAS EDIS CV255,'Nutrient Mixer (A-B)'!I34
+T20,Proportional Injector Runtime (100L @ 1:100 / 200L/d),50,0.1,100*100/200 = 50.0 d,'Nutrient Mixer (A-B)'!H45
+T21,Lettuce K:Ca:Mg Cation Antagonism Gate,BALANCED CATIONS,Exact,MDPI Agronomy 12:2214,'Nutrient Mixer (A-B)'!E45
