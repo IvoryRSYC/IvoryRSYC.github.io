@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Greenhouse BTU Calculator: Hoop House Heater Size | ShelfRadar</title>
+<meta name="description" content="Free greenhouse BTU calculator. Enter size, covering and your coldest night to get the heater size in BTU/hr for a greenhouse or hoop house. No signup.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ivoryrsyc.github.io/greenhouse-btu-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="Free Greenhouse BTU Calculator (Hoop House Heater Size)">
+<meta property="og:description" content="Size a greenhouse or hoop house heater in BTU/hr. Free, no signup, works on a phone.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/greenhouse-btu-calculator.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:16px;color:#1d2a20;line-height:1.5;background:#fff}
+h1{font-size:1.5rem;margin:.2em 0 .3em}
+h2{font-size:1.15rem;margin-top:1.6em;border-bottom:2px solid #cfe3d2;padding-bottom:4px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;font-size:16px;padding:10px;border:1px solid #9bb5a1;border-radius:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{background:#eef7ef;border:2px solid #2f7d3c;border-radius:12px;padding:14px;margin-top:18px}
+.big{font-size:2rem;font-weight:700;color:#1f5e2b}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid #dbe8dd;text-align:left}
+.btn{display:block;text-align:center;background:#2f7d3c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:10px 0}
+.btn.alt{background:#fff;color:#2f7d3c;border:2px solid #2f7d3c}
+small{color:#4d5f52}
+footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
+</style>
+</head>
+<body>
+<h1>Greenhouse BTU Calculator</h1>
+<p>Find the heater size for your greenhouse or hoop house in about 30 seconds. Free, no signup.</p>
+
+<h2>1. Size and covering</h2>
+<div class="row">
+<div><label for="len">Length (ft)</label><input id="len" type="number" value="20" min="1" inputmode="decimal"></div>
+<div><label for="wid">Width (ft)</label><input id="wid" type="number" value="10" min="1" inputmode="decimal"></div>
+<div><label for="side">Side wall height (ft)</label><input id="side" type="number" value="5" min="0" inputmode="decimal"></div>
+<div><label for="peak">Peak height (ft)</label><input id="peak" type="number" value="8" min="0" inputmode="decimal"></div>
+</div>
+<label for="cover">Covering</label>
+<select id="cover">
+<option value="1.15">Single poly film (U = 1.15)</option>
+<option value="0.70" selected>Double poly, air-inflated (U = 0.70)</option>
+<option value="0.60">Twin-wall polycarbonate 8 mm (U = 0.60)</option>
+<option value="1.10">Single glass (U = 1.10)</option>
+</select>
+<label for="ach">Air leaks</label>
+<select id="ach">
+<option value="0.75">Tight, newer build (0.75 air changes/hr)</option>
+<option value="1" selected>Average (1.0)</option>
+<option value="2">Older, gaps at doors or vents (2.0)</option>
+<option value="3">Single poly hoop house, many gaps (3.0)</option>
+</select>
+
+<h2>2. Temperatures</h2>
+<div class="row">
+<div><label for="tin">Night temp you want inside (&deg;F)</label><input id="tin" type="number" value="50" inputmode="decimal"></div>
+<div><label for="tout">Coldest night outside (&deg;F)</label><input id="tout" type="number" value="10" inputmode="decimal"></div>
+</div>
+<label for="margin">Extra room for wind and very cold nights</label>
+<select id="margin"><option value="1.0">None</option><option value="1.15">15%</option><option value="1.25" selected>25% (common)</option></select>
+
+<div class="out" aria-live="polite">
+<div>Heater size you need</div>
+<div class="big" id="btu">-</div>
+<table>
+<tr><td>Same in kW (electric heater)</td><td id="kw">-</td></tr>
+<tr><td>Surface area</td><td id="area">-</td></tr>
+<tr><td>Loss through covering</td><td id="qc">-</td></tr>
+<tr><td>Loss from air leaks</td><td id="qi">-</td></tr>
+</table>
+</div>
+
+<h2>What next</h2>
+<p>Want the fuel cost per month, a troubleshooting sheet and the nutrient mix side covered too? The Pro kit has it as a spreadsheet you keep.</p>
+<a class="btn" href="https://5210279140780.gumroad.com/l/hydromix-pro-v1-5?utm_source=ivoryrsyc&amp;utm_medium=btu_calculator">Get the HydroMix Pro kit on Gumroad</a>
+<p>Sell grow supplies on Shopify? ShelfRadar checks competitor prices and stock every morning and sends you one page.</p>
+<a class="btn alt" href="https://getshelfradar.com/?utm_source=btu_calculator">See ShelfRadar</a>
+
+<h2>How the math works</h2>
+<p><small>Covering loss = U &times; surface area &times; (inside &minus; outside). Air leak loss = 0.018 &times; air volume &times; air changes per hour &times; (inside &minus; outside). The two are added, then the extra room is applied. 1 kW = 3,412 BTU/hr. U-values (BTU/hr per sq ft per &deg;F) are common university extension figures; your material's spec sheet may differ a little. The roof is treated as a simple gable, which is close enough for a hoop house.</small></p>
+
+<h2>Quick example</h2>
+<p>A 20 x 10 ft double poly hoop house, 5 ft sides, 8 ft peak, held at 50&deg;F on a 10&deg;F night with average leaks and 25% extra room needs roughly 21,000 BTU/hr (about 6.1 kW). Use the calculator above for your own numbers.</p>
+
+<footer>ShelfRadar &middot; <a href="https://getshelfradar.com/">getshelfradar.com</a> &middot; questions: <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a></footer>
+
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function f(n){return Math.round(n).toLocaleString('en-US')}
+function calc(){
+ var L=v('len'),W=v('wid'),S=v('side'),P=Math.max(v('peak'),S),rise=P-S;
+ var slope=Math.sqrt((W/2)*(W/2)+rise*rise);
+ var area=2*L*S+2*W*S+2*L*slope+W*rise;
+ var vol=L*W*S+L*W*rise/2;
+ var dT=Math.max(v('tin')-v('tout'),0);
+ var uaC=v('cover')*area,uaI=0.018*vol*v('ach');
+ var q=(uaC+uaI)*dT*v('margin');
+ document.getElementById('btu').textContent=f(q)+' BTU/hr';
+ document.getElementById('kw').textContent=(q/3412).toFixed(1)+' kW';
+ document.getElementById('area').textContent=f(area)+' sq ft';
+ document.getElementById('qc').textContent=f(uaC*dT)+' BTU/hr';
+ document.getElementById('qi').textContent=f(uaI*dT)+' BTU/hr';
+}
+document.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',calc)});
+calc();
+</script>
+</body>
+</html>
