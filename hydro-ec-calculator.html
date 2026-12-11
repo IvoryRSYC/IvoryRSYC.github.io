@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 24-Crop Hydroponic EC/ppm &amp; VPD Target Calculator | ShelfRadar</title>
+<meta name="description" content="Free hydroponic EC and ppm calculator for 24 crops. Pick crop, stage and meter scale (500 or 700) to get target EC, ppm, pH range, plus live VPD from temperature and humidity. No signup.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ivoryrsyc.github.io/hydro-ec-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="Free 24-Crop Hydroponic EC/ppm &amp; VPD Target Calculator">
+<meta property="og:description" content="Target EC, ppm and pH for 24 crops, plus live VPD from temp and humidity. Free, no signup, works on a phone.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/hydro-ec-calculator.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"24-Crop Hydroponic EC/ppm & VPD Target Calculator","url":"https://ivoryrsyc.github.io/hydro-ec-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Taegwan Lee"}}</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:16px;color:#1d2a20;line-height:1.5;background:#fff}
+h1{font-size:1.5rem;margin:.2em 0 .3em}
+h2{font-size:1.15rem;margin-top:1.6em;border-bottom:2px solid #cfe3d2;padding-bottom:4px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;font-size:16px;padding:10px;border:1px solid #9bb5a1;border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{background:#eef7ef;border:2px solid #2f7d3c;border-radius:12px;padding:14px;margin-top:18px}
+.out.warn{background:#fff7e6;border-color:#c27a00}
+.big{font-size:2rem;font-weight:700;color:#1f5e2b}
+.out.warn .big{color:#8a5400}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid #dbe8dd;text-align:left}
+.btn{display:block;text-align:center;background:#2f7d3c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:10px 0}
+.btn.alt{background:#fff;color:#2f7d3c;border:2px solid #2f7d3c}
+small{color:#4d5f52}
+footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
+.by{color:#4d5f52;font-size:.9rem;margin:0 0 .8em}
+.tip{margin:10px 0 0;font-size:.95rem}
+.next{border:1px solid #d5dfd7;border-radius:14px;padding:18px;margin-top:16px;background:#fff;box-shadow:0 1px 3px rgba(20,40,25,.08)}
+.next .k{font-size:.8rem;font-weight:600;color:#4d5f52;text-transform:uppercase;letter-spacing:.04em}
+.next h3{margin:4px 0 6px;font-size:1.1rem}
+.next p{margin:0 0 12px;font-size:.95rem}
+.next .btn{margin:0}
+.tbl{overflow-x:auto}
+.tbl td,.tbl th{font-size:.9rem;white-space:nowrap}
+</style>
+</head>
+<body>
+<h1>Hydroponic EC, ppm and VPD Calculator (24 Crops)</h1>
+<p class="by">By Taegwan Lee, horticulture student. Free, runs in your browser, no signup.</p>
+<p>Pick your crop, its stage and your meter scale. You get the target EC, ppm and pH. Add your room temperature and humidity to see VPD and what to change.</p>
+
+<h2>1. Crop and stage</h2>
+<label for="crop">Crop</label>
+<select id="crop">
+<option value="0">Lettuce</option>
+<option value="1">Basil</option>
+<option value="2">Spinach</option>
+<option value="3">Kale</option>
+<option value="4">Mint</option>
+<option value="5">Cilantro</option>
+<option value="6">Arugula</option>
+<option value="7">Bok Choy</option>
+<option value="8">Swiss Chard</option>
+<option value="9">Parsley</option>
+<option value="10">Watercress</option>
+<option value="11">Microgreens</option>
+<option value="12">Chives</option>
+<option value="13">Celery</option>
+<option value="14">Radish</option>
+<option value="15">Tomato</option>
+<option value="16">Strawberry</option>
+<option value="17">Pepper</option>
+<option value="18">Cucumber</option>
+<option value="19">Eggplant</option>
+<option value="20">Zucchini</option>
+<option value="21">Melon</option>
+<option value="22">Green Bean</option>
+<option value="23">Peas</option>
+</select>
+<div class="row">
+<div><label for="stage">Stage</label>
+<select id="stage"><option value="0">Seedling</option><option value="1" selected>Vegetative</option><option value="2">Flowering / Fruiting</option></select></div>
+<div><label for="scale">Meter scale</label>
+<select id="scale"><option value="500" selected>500 (NaCl, 0.5)</option><option value="700">700 (KCl, 0.7)</option></select></div>
+</div>
+<label for="cur">Your meter reading now, ppm (optional)</label>
+<input id="cur" type="number" min="0" inputmode="decimal" placeholder="e.g. 1100">
+
+<h2>2. Room air</h2>
+<div class="row">
+<div><label for="temp">Air temperature</label><input id="temp" type="number" value="24" inputmode="decimal"></div>
+<div><label for="unit">Unit</label><select id="unit"><option value="C" selected>&deg;C</option><option value="F">&deg;F</option></select></div>
+</div>
+<label for="rh">Relative humidity (%)</label>
+<input id="rh" type="number" value="60" min="1" max="100" inputmode="decimal">
+
+<div class="out" aria-live="polite">
+<div>Target EC</div>
+<div class="big" id="ec">-</div>
+<table>
+<tr><td>Target ppm (<span id="sc">500</span> scale)</td><td id="ppm">-</td></tr>
+<tr><td>pH range</td><td id="ph">-</td></tr>
+<tr><td>Same EC in ppm on the other scale</td><td id="ppm2">-</td></tr>
+</table>
+<p class="tip" id="ecadv"></p>
+<p class="tip" id="leafnote"></p>
+</div>
+
+<div class="out" id="vpdbox" aria-live="polite">
+<div>Air VPD now</div>
+<div class="big" id="vpd">-</div>
+<table>
+<tr><td>Goal for this crop and stage</td><td id="vgoal">-</td></tr>
+<tr><td>Humidity to hold at this temperature</td><td id="rhgoal">-</td></tr>
+</table>
+<p class="tip" id="vadv"></p>
+</div>
+
+<div class="next">
+<div class="k">Next step</div>
+<h3>HydroMix Pro, offline 24-crop nutrient tool</h3>
+<p>This page gives you the target. HydroMix Pro turns it into grams per liter for your own salts and keeps working with no internet. Starter tier from $12, one payment.</p>
+<a class="btn" href="https://5210279140780.gumroad.com/l/hydromix-pro-v1-5?utm_source=ivoryrsyc&amp;utm_medium=hydro_ec_calculator">Get HydroMix Pro on Gumroad</a>
+</div>
+<div class="next">
+<div class="k">Also, $9</div>
+<h3>Plant Care Tracker Pack</h3>
+<p>Log EC, pH and watering dates so you can see what changed when a crop goes off. One payment of $9.</p>
+<a class="btn alt" href="https://5210279140780.gumroad.com/l/plant-care-tracker-pack?utm_source=ivoryrsyc&amp;utm_medium=hydro_ec_calculator">Get the Tracker Pack for $9</a>
+</div>
+
+<h2>How the numbers are made</h2>
+<p><small>ppm = EC (mS/cm) x 500 or x 700, depending on your meter. Check the scale printed in the meter manual. VPD (kPa) = 0.6108 x e^(17.27 x T / (T + 237.3)) x (1 &minus; RH / 100), with T in &deg;C. This is air VPD. A leaf runs 1 to 2 &deg;C cooler than the air under light, so leaf VPD is a bit lower.</small></p>
+<p><small>The EC and pH values are rounded starting points from common extension and hydroponic handbook ranges. Cultivar, water hardness, light and your own tests decide the final number. Change by 0.2 EC at a time and watch the plants for a few days.</small></p>
+
+<h2>All 24 crops at a glance</h2>
+<div class="tbl"><table>
+<tr><th>Crop</th><th>pH</th><th>EC seedling</th><th>EC veg</th><th>EC fruit</th></tr>
+<tr><td>Lettuce</td><td>5.5 to 6.5</td><td>0.8</td><td>1.2</td><td>1.2</td></tr>
+<tr><td>Basil</td><td>5.5 to 6.5</td><td>0.8</td><td>1.4</td><td>1.4</td></tr>
+<tr><td>Spinach</td><td>6.0 to 7.0</td><td>1.0</td><td>1.8</td><td>1.8</td></tr>
+<tr><td>Kale</td><td>5.5 to 6.5</td><td>1.0</td><td>1.8</td><td>2.0</td></tr>
+<tr><td>Mint</td><td>5.5 to 6.0</td><td>1.0</td><td>2.0</td><td>2.0</td></tr>
+<tr><td>Cilantro</td><td>6.0 to 6.7</td><td>0.8</td><td>1.4</td><td>1.4</td></tr>
+<tr><td>Arugula</td><td>6.0 to 7.0</td><td>0.8</td><td>1.2</td><td>1.4</td></tr>
+<tr><td>Bok Choy</td><td>6.0 to 7.0</td><td>1.0</td><td>1.8</td><td>1.8</td></tr>
+<tr><td>Swiss Chard</td><td>6.0 to 6.5</td><td>1.0</td><td>1.8</td><td>2.0</td></tr>
+<tr><td>Parsley</td><td>5.5 to 6.0</td><td>0.8</td><td>1.4</td><td>1.6</td></tr>
+<tr><td>Watercress</td><td>6.5 to 6.8</td><td>0.8</td><td>1.2</td><td>1.2</td></tr>
+<tr><td>Microgreens</td><td>5.5 to 6.5</td><td>0.5</td><td>0.8</td><td>0.8</td></tr>
+<tr><td>Chives</td><td>6.0 to 6.5</td><td>1.0</td><td>1.5</td><td>1.8</td></tr>
+<tr><td>Celery</td><td>6.0 to 6.5</td><td>1.0</td><td>1.6</td><td>1.8</td></tr>
+<tr><td>Radish</td><td>6.0 to 7.0</td><td>1.0</td><td>1.6</td><td>1.6</td></tr>
+<tr><td>Tomato</td><td>5.8 to 6.3</td><td>1.5</td><td>2.5</td><td>3.5</td></tr>
+<tr><td>Strawberry</td><td>5.5 to 6.2</td><td>0.8</td><td>1.2</td><td>1.6</td></tr>
+<tr><td>Pepper</td><td>5.8 to 6.3</td><td>1.2</td><td>2.0</td><td>2.8</td></tr>
+<tr><td>Cucumber</td><td>5.5 to 6.0</td><td>1.3</td><td>2.0</td><td>2.5</td></tr>
+<tr><td>Eggplant</td><td>5.5 to 6.5</td><td>1.4</td><td>2.2</td><td>2.8</td></tr>
+<tr><td>Zucchini</td><td>5.8 to 6.2</td><td>1.5</td><td>2.0</td><td>2.5</td></tr>
+<tr><td>Melon</td><td>5.5 to 6.0</td><td>1.5</td><td>2.0</td><td>2.5</td></tr>
+<tr><td>Green Bean</td><td>6.0 to 6.5</td><td>1.0</td><td>1.8</td><td>2.0</td></tr>
+<tr><td>Peas</td><td>6.0 to 6.8</td><td>0.8</td><td>1.2</td><td>1.5</td></tr>
+</table></div>
+<p><small>EC in mS/cm. Leafy crops and herbs do not flower, so the last column is the pre-harvest value for them.</small></p>
+
+<h2>Sell grow supplies online?</h2>
+<p>ShelfRadar checks competitor prices and stock on Shopify stores every morning and sends you one page.</p>
+<a class="btn alt" href="https://getshelfradar.com/?utm_source=hydro_ec_calculator">See ShelfRadar</a>
+
+<footer>ShelfRadar &middot; <a href="https://getshelfradar.com/">getshelfradar.com</a> &middot; questions: <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a></footer>
+
+<script>
+var CROPS=[{"n":"Lettuce","g":"L","p":[5.5,6.5],"ec":[0.8,1.2,1.2]},{"n":"Basil","g":"L","p":[5.5,6.5],"ec":[0.8,1.4,1.4]},{"n":"Spinach","g":"L","p":[6.0,7.0],"ec":[1.0,1.8,1.8]},{"n":"Kale","g":"L","p":[5.5,6.5],"ec":[1.0,1.8,2.0]},{"n":"Mint","g":"L","p":[5.5,6.0],"ec":[1.0,2.0,2.0]},{"n":"Cilantro","g":"L","p":[6.0,6.7],"ec":[0.8,1.4,1.4]},{"n":"Arugula","g":"L","p":[6.0,7.0],"ec":[0.8,1.2,1.4]},{"n":"Bok Choy","g":"L","p":[6.0,7.0],"ec":[1.0,1.8,1.8]},{"n":"Swiss Chard","g":"L","p":[6.0,6.5],"ec":[1.0,1.8,2.0]},{"n":"Parsley","g":"L","p":[5.5,6.0],"ec":[0.8,1.4,1.6]},{"n":"Watercress","g":"L","p":[6.5,6.8],"ec":[0.8,1.2,1.2]},{"n":"Microgreens","g":"L","p":[5.5,6.5],"ec":[0.5,0.8,0.8]},{"n":"Chives","g":"L","p":[6.0,6.5],"ec":[1.0,1.5,1.8]},{"n":"Celery","g":"L","p":[6.0,6.5],"ec":[1.0,1.6,1.8]},{"n":"Radish","g":"L","p":[6.0,7.0],"ec":[1.0,1.6,1.6]},{"n":"Tomato","g":"F","p":[5.8,6.3],"ec":[1.5,2.5,3.5]},{"n":"Strawberry","g":"F","p":[5.5,6.2],"ec":[0.8,1.2,1.6]},{"n":"Pepper","g":"F","p":[5.8,6.3],"ec":[1.2,2.0,2.8]},{"n":"Cucumber","g":"F","p":[5.5,6.0],"ec":[1.3,2.0,2.5]},{"n":"Eggplant","g":"F","p":[5.5,6.5],"ec":[1.4,2.2,2.8]},{"n":"Zucchini","g":"F","p":[5.8,6.2],"ec":[1.5,2.0,2.5]},{"n":"Melon","g":"F","p":[5.5,6.0],"ec":[1.5,2.0,2.5]},{"n":"Green Bean","g":"F","p":[6.0,6.5],"ec":[1.0,1.8,2.0]},{"n":"Peas","g":"F","p":[6.0,6.8],"ec":[0.8,1.2,1.5]}];
+var VPD={L:[[0.4,0.8],[0.8,1.1],[0.8,1.2]],F:[[0.4,0.8],[0.8,1.2],[1.0,1.5]]};
+function $(id){return document.getElementById(id)}
+function num(id){var x=parseFloat($(id).value);return isNaN(x)?null:x}
+function svp(c){return 0.6108*Math.exp(17.27*c/(c+237.3))}
+function calc(){
+ var c=CROPS[+$('crop').value],s=+$('stage').value,sc=+$('scale').value;
+ var ec=c.ec[s],ppm=Math.round(ec*sc/10)*10,other=sc===500?700:500;
+ $('ec').textContent=ec.toFixed(1)+' mS/cm';
+ $('sc').textContent=sc;
+ $('ppm').textContent=ppm+' ppm';
+ $('ph').textContent=c.p[0]+' to '+c.p[1];
+ $('ppm2').textContent=(Math.round(ec*other/10)*10)+' ppm ('+other+' scale)';
+ $('leafnote').textContent=(c.g==='L'&&s===2)?c.n+' does not flower. This stage uses the pre-harvest value.':'';
+ var cur=num('cur'),adv='';
+ if(cur!==null&&cur>0){
+  var r=cur/ppm;
+  if(r>1.15){adv='Your reading is '+Math.round((r-1)*100)+'% over target. Add about '+(Math.round((r-1)*100)/100*1).toFixed(2)+' L of plain water per 1 L of solution, mix, then re-test.';}
+  else if(r<0.85){adv='Your reading is '+Math.round((1-r)*100)+'% under target. Add nutrient in small steps (about 10% of the full dose at a time), mix, then re-test.';}
+  else{adv='Your reading is within 15% of target. Leave it and check again tomorrow.';}
+ }
+ $('ecadv').textContent=adv;
+ var t=num('temp'),rh=num('rh'),box=$('vpdbox');
+ if(t===null||rh===null){$('vpd').textContent='-';$('vadv').textContent='Enter temperature and humidity.';return}
+ var tc=$('unit').value==='F'?(t-32)*5/9:t;
+ rh=Math.min(Math.max(rh,1),100);
+ var sv=svp(tc),v=sv*(1-rh/100),g=VPD[c.g][s];
+ $('vpd').textContent=v.toFixed(2)+' kPa';
+ $('vgoal').textContent=g[0].toFixed(1)+' to '+g[1].toFixed(1)+' kPa';
+ var rhHi=Math.round(100*(1-g[0]/sv)),rhLo=Math.round(100*(1-g[1]/sv));
+ rhHi=Math.min(rhHi,100);rhLo=Math.max(rhLo,0);
+ $('rhgoal').textContent=rhHi>=rhLo?rhLo+' to '+rhHi+'% RH':'No humidity fits at this temperature';
+ var a;box.className='out';
+ if(v<g[0]){box.className='out warn';a='Too humid (air holds too much water). Plants move less water and fungus likes it. Run a fan, vent, or raise the temperature a little. Aim for '+rhLo+' to '+rhHi+'% RH.';}
+ else if(v>g[1]){box.className='out warn';a='Too dry. Leaves close their pores and edges can burn. Add a humidifier or wet the floor, lower the temperature, or cut the airflow on the plants. Aim for '+rhLo+' to '+rhHi+'% RH.';}
+ else{a='In range. Keep temperature and humidity where they are.';}
+ if(tc>30)a+=' Air above 30 °C slows most of these crops, even at a good VPD.';
+ $('vadv').textContent=a;
+}
+document.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',calc);x.addEventListener('change',calc)});
+$('unit').addEventListener('change',function(){var t=num('temp');if(t===null)return;$('temp').value=this.value==='F'?Math.round(t*9/5+32):Math.round((t-32)*5/9*10)/10;calc()});
+calc();
+</script>
+</body>
+</html>
