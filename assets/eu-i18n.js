@@ -238,8 +238,16 @@
       nav = document.createElement('nav');
       nav.className = 'eu-lang';
       nav.setAttribute('aria-label', 'Language');
-      LANGS.forEach(function (l, i) {
-        if (i) nav.appendChild(document.createTextNode(' | '));
+      // Korean is a separate hand-written page (ko/), not a dictionary, so it is a plain link.
+      var ko = document.createElement('a');
+      ko.href = hubBase + 'ko/';
+      ko.hreflang = 'ko';
+      ko.lang = 'ko';
+      ko.textContent = 'KO';
+      ko.title = '한국어';
+      nav.appendChild(ko);
+      LANGS.forEach(function (l) {
+        nav.appendChild(document.createTextNode(' | '));
         var a = document.createElement('a');
         a.href = '?lang=' + l;
         a.hreflang = l;
