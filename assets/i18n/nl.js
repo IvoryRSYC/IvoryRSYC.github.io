@@ -26,7 +26,7 @@ EU_I18N.register('nl', {
 "ask for a free 10-row sample": "vraag een gratis voorbeeld van 10 regels aan",
 ", or go straight to the": ", of ga meteen naar de",
 "$39 audit": "audit van $39",
-"A real daily report from getshelfradar.com. On 9 Dec 2026 it read 10 stores and 5,564 variants.": "Een echt dagrapport van getshelfradar.com. Op 9 dec 2026 las het 10 winkels en 5 564 varianten.",
+"A real daily report from getshelfradar.com. On 9 Dec 2026 it read 10 stores and 5,564 product options (sizes, flavours).": "Een echt dagrapport van getshelfradar.com. Op 9 dec 2026 las het 10 winkels en 5.564 productopties (maten, soorten).",
 "What I look at this week": "Waar ik deze week naar kijk",
 "On 11 Dec 2026 I checked 5 US plant and seed stores and wrote down what was sold out. At Steve's Leaves, 124 of 134 aroid listings were gone. Happy Hydro had only 23 of 345 pepper seed listings sold out. The full table is here:": "Op 11 dec 2026 controleerde ik 5 Amerikaanse planten- en zadenwinkels en noteerde wat uitverkocht was. Bij Steve's Leaves waren 124 van de 134 aangeboden aroïden weg. Bij Happy Hydro waren maar 23 van de 345 aangeboden pepervariëteiten (zaad) uitverkocht. De volledige tabel staat hier:",
 "plant-trends-sample.html": "plant-trends-sample.html",
@@ -57,7 +57,7 @@ EU_I18N.register('nl', {
 "Gumroad": "Gumroad",
 ". You can cancel the monthly plan any time.": ". Het maandabonnement kun je op elk moment opzeggen.",
 "How I do it, in plain terms": "Hoe ik het doe, in gewone woorden",
-"The script asks each store for its public product list, with 2.5 seconds between requests and at most 3 pages per store a day, so it never hammers anyone's server. It compares today with the last good read. If a read comes back suspiciously short, I mark it as suspect and report nothing for that store that day. I never fill in a number I didn't read. If a store fails, the report says FAILED.": "Het script vraagt elke winkel om de openbare productlijst, met 2.5 seconden tussen de verzoeken en hooguit 3 pagina's per winkel per dag, zodat het niemands server overbelast. Het vergelijkt vandaag met de laatste goede meting. Komt een meting verdacht kort terug, dan markeer ik die als verdacht en meld ik die dag niets voor die winkel. Ik vul nooit een getal in dat ik niet gelezen heb. Mislukt een winkel, dan staat er in het rapport FAILED.",
+"The script asks each store for its public product list, with 2.5 seconds between requests and at most 3 pages per store a day, so it never hammers anyone's server. It compares today with the last good read. If a read comes back suspiciously short, I mark it as suspect and report nothing for that store that day. I never fill in a number I didn't read. If a store fails, the report says \"could not read\".": "Het script vraagt elke winkel om de openbare productlijst, met 2.5 seconden tussen de verzoeken en hooguit 3 pagina's per winkel per dag, zodat het niemands server overbelast. Het vergelijkt vandaag met de laatste goede meting. Komt een meting verdacht kort terug, dan markeer ik die als verdacht en meld ik die dag niets voor die winkel. Ik vul nooit een getal in dat ik niet gelezen heb. Mislukt een winkel, dan staat er in het rapport ‘niet gelezen’.",
 "Besides the store tracker, I make small tools for growing plants.": "Naast de winkeltracker maak ik kleine tools voor de teelt van planten.",
 "HydroMix Pro": "HydroMix Pro",
 ": an offline file that turns a target ppm into grams of dry salt. Three tiers: $12, $29 and $49. Code SALT20 takes 20% off.": ": een offline bestand dat een gewenste ppm omrekent naar grammen droge meststofzouten. Drie versies: $12, $29 en $49. Met code SALT20 krijg je 20% korting.",
@@ -1404,5 +1404,9 @@ EU_I18N.register('nl', {
 "Too cold": "Te koud",
 "Danger": "Gevaar",
 "In range": "Binnen bereik",
-"Cool": "Koel"
+"Cool": "Koel",
+"See it work in 3 seconds, no email or sign-up:": "Zie het in 3 seconden werken, zonder e-mail of aanmelding:",
+"tap the button and you get the sold-out count for an example plant store. Swap in your own store address any time.": "tik op de knop en je ziet hoeveel artikelen uitverkocht zijn bij een voorbeeld-plantenwinkel. Je kunt altijd je eigen winkeladres invullen.",
+"Try it on an example store (3 sec) →": "Probeer het op een voorbeeldwinkel (3 sec) →",
+"or get 10 free rows on a competitor by email": "of ontvang 10 gratis regels over een concurrent per e-mail"
 });

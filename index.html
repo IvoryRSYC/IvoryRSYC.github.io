@@ -48,6 +48,7 @@ nav a{margin-right:14px}
 .cta{margin:22px 0 6px;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px}
 .cta a{margin-right:14px}
 .cta a.btn{display:inline-block;background:#1a5c36;color:#fff;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:600;margin-bottom:8px}
+.try{background:#eef6f0;border-left:4px solid #1a5c36;padding:10px 14px;border-radius:6px;margin:14px 0 6px}
 .cta a.btn:hover{background:#0d3b21;color:#fff}
 .offer{font-size:20px;line-height:1.5;margin:0 0 10px}
 .loss{background:#fbf3e6;border-left:4px solid #b5651d;padding:12px 16px;margin:18px 0;font-size:17px}
@@ -62,7 +63,8 @@ footer{margin-top:50px;font-size:14px;color:#777;border-top:1px solid #e6e1d5;pa
 <h1>When a competitor's plant sells out, you hear about it by 7am, while their buyers are still looking.</h1>
 <p class="offer">For US plant and seed shops: 10 real sold-out and price-change rows from any competitor, in your inbox within 24 hours, free.</p>
 
-<p class="cta"><a class="btn" href="mailto:hello@getshelfradar.com?subject=Free%2010-row%20ShelfRadar%20sample&amp;body=Store%20or%20competitor%20to%20read%3A%20%0A%0AWhat%20I%20sell%3A%20">Get 10 free rows for any store →</a> <a href="https://5210279140780.gumroad.com/l/shelf-radar-audit?utm_source=ivoryrsyc&amp;utm_medium=company_site_hero">or buy the $39 one-store audit</a></p>
+<p class="try"><b>See it work in 3 seconds, no email or sign-up:</b> tap the button and you get the sold-out count for an example plant store. Swap in your own store address any time.</p>
+<p class="cta"><a class="btn" href="https://getshelfradar.com/plants/?domain=thesill.com#live-scan">Try it on an example store (3 sec) →</a> <a href="mailto:hello@getshelfradar.com?subject=Free%2010-row%20ShelfRadar%20sample&amp;body=Store%20or%20competitor%20to%20read%3A%20%0A%0AWhat%20I%20sell%3A%20">or get 10 free rows on a competitor by email</a></p>
 <p class="small">No card, no call. Rows arrive within 24 hours. If I can't read the store, the $39 audit is refunded in full.</p>
 <p class="loss">On 11 Dec, Steve's Leaves had 124 of its 134 aroid listings sold out (93%). Everyone shopping for those plants that day had to buy somewhere else. If you had them in stock and didn't know, those buyers never heard from you.</p>
 <p class="small">Proof before you pay: <a href="https://getshelfradar.com/">today's live report</a> · <a href="plant-trends-sample.html">5 stores read on 11 Dec</a> · <a href="portfolio.html">portfolio</a> · Kmong <a href="https://kmong.com/gig/894413">#894413</a></p>
@@ -75,7 +77,7 @@ footer{margin-top:50px;font-size:14px;color:#777;border-top:1px solid #e6e1d5;pa
 <p>The easiest way to see if it's useful: <a href="#sample">ask for a free 10-row sample</a>, or go straight to the <a href="https://5210279140780.gumroad.com/l/shelf-radar-audit?utm_source=ivoryrsyc&amp;utm_medium=company_site_top">$39 audit</a>.</p>
 
 <img src="./assets/img/shelfradar-live.png" alt="Screenshot of a ShelfRadar daily report on getshelfradar.com" width="1200" height="630">
-<p class="small">A real daily report from getshelfradar.com. On 9 Dec 2026 it read 10 stores and 5,564 variants.</p>
+<p class="small">A real daily report from getshelfradar.com. On 9 Dec 2026 it read 10 stores and 5,564 product options (sizes, flavours).</p>
 
 <h2>What I look at this week</h2>
 <p>On 11 Dec 2026 I checked 5 US plant and seed stores and wrote down what was sold out. At Steve's Leaves, 124 of 134 aroid listings were gone. Happy Hydro had only 23 of 345 pepper seed listings sold out. The full table is here: <a href="plant-trends-sample.html">the 5-store sold-out table</a>.</p>
@@ -94,7 +96,7 @@ footer{margin-top:50px;font-size:14px;color:#777;border-top:1px solid #e6e1d5;pa
 <p>The audit is on <a href="https://5210279140780.gumroad.com/l/shelf-radar-audit?utm_source=ivoryrsyc&amp;utm_medium=company_site">Gumroad</a>. You can cancel the monthly plan any time.</p>
 
 <h2>How I do it, in plain terms</h2>
-<p>The script asks each store for its public product list, with 2.5 seconds between requests and at most 3 pages per store a day, so it never hammers anyone's server. It compares today with the last good read. If a read comes back suspiciously short, I mark it as suspect and report nothing for that store that day. I never fill in a number I didn't read. If a store fails, the report says FAILED.</p>
+<p>The script asks each store for its public product list, with 2.5 seconds between requests and at most 3 pages per store a day, so it never hammers anyone's server. It compares today with the last good read. If a read comes back suspiciously short, I mark it as suspect and report nothing for that store that day. I never fill in a number I didn't read. If a store fails, the report says "could not read".</p>
 
 <h2 id="other">Other things I made</h2>
 <p>Besides the store tracker, I make small tools for growing plants.</p>

@@ -26,7 +26,7 @@ EU_I18N.register('de', {
 "ask for a free 10-row sample": "eine kostenlose Probe mit 10 Zeilen anfordern",
 ", or go straight to the": ", oder Sie gehen direkt zum",
 "$39 audit": "Audit für $39",
-"A real daily report from getshelfradar.com. On 9 Dec 2026 it read 10 stores and 5,564 variants.": "Ein echter Tagesbericht von getshelfradar.com. Am 9. Dez. 2026 hat er 10 Shops und 5 564 Varianten gelesen.",
+"A real daily report from getshelfradar.com. On 9 Dec 2026 it read 10 stores and 5,564 product options (sizes, flavours).": "Ein echter Tagesbericht von getshelfradar.com. Am 9. Dez. 2026 hat er 10 Shops und 5 564 Produktoptionen (Größen, Sorten) gelesen.",
 "What I look at this week": "Was ich mir diese Woche ansehe",
 "On 11 Dec 2026 I checked 5 US plant and seed stores and wrote down what was sold out. At Steve's Leaves, 124 of 134 aroid listings were gone. Happy Hydro had only 23 of 345 pepper seed listings sold out. The full table is here:": "Am 11. Dez. 2026 habe ich 5 US-Pflanzen- und Saatgutshops geprüft und notiert, was ausverkauft war. Bei Steve's Leaves waren 124 von 134 Aroideen-Angeboten weg. Bei Happy Hydro waren nur 23 von 345 Paprikasaatgut-Angeboten ausverkauft. Die vollständige Tabelle steht hier:",
 "plant-trends-sample.html": "plant-trends-sample.html",
@@ -57,7 +57,7 @@ EU_I18N.register('de', {
 "Gumroad": "Gumroad",
 ". You can cancel the monthly plan any time.": ". Den Monatsplan können Sie jederzeit kündigen.",
 "How I do it, in plain terms": "Wie ich vorgehe, in einfachen Worten",
-"The script asks each store for its public product list, with 2.5 seconds between requests and at most 3 pages per store a day, so it never hammers anyone's server. It compares today with the last good read. If a read comes back suspiciously short, I mark it as suspect and report nothing for that store that day. I never fill in a number I didn't read. If a store fails, the report says FAILED.": "Das Skript fragt bei jedem Shop die öffentliche Produktliste ab, mit 2.5 Sekunden Abstand zwischen den Anfragen und höchstens 3 Seiten pro Shop und Tag, damit es keinen Server belastet. Es vergleicht den heutigen Stand mit der letzten gültigen Abfrage. Kommt eine Abfrage verdächtig kurz zurück, markiere ich sie als fraglich und melde für diesen Shop an dem Tag nichts. Ich trage nie eine Zahl ein, die ich nicht gelesen habe. Fällt ein Shop aus, steht im Bericht FAILED.",
+"The script asks each store for its public product list, with 2.5 seconds between requests and at most 3 pages per store a day, so it never hammers anyone's server. It compares today with the last good read. If a read comes back suspiciously short, I mark it as suspect and report nothing for that store that day. I never fill in a number I didn't read. If a store fails, the report says \"could not read\".": "Das Skript fragt bei jedem Shop die öffentliche Produktliste ab, mit 2.5 Sekunden Abstand zwischen den Anfragen und höchstens 3 Seiten pro Shop und Tag, damit es keinen Server belastet. Es vergleicht den heutigen Stand mit der letzten gültigen Abfrage. Kommt eine Abfrage verdächtig kurz zurück, markiere ich sie als fraglich und melde für diesen Shop an dem Tag nichts. Ich trage nie eine Zahl ein, die ich nicht gelesen habe. Fällt ein Shop aus, steht im Bericht „nicht lesbar“.",
 "Besides the store tracker, I make small tools for growing plants.": "Neben dem Shop-Tracker baue ich kleine Werkzeuge für den Pflanzenbau.",
 "HydroMix Pro": "HydroMix Pro",
 ": an offline file that turns a target ppm into grams of dry salt. Three tiers: $12, $29 and $49. Code SALT20 takes 20% off.": ": eine Offline-Datei, die einen Ziel-ppm-Wert in Gramm Trockensalz umrechnet. Drei Stufen: $12, $29 und $49. Mit dem Code SALT20 gibt es 20% Rabatt.",
@@ -1404,5 +1404,9 @@ EU_I18N.register('de', {
 "Too cold": "Zu kalt",
 "Danger": "Gefahr",
 "In range": "Im Sollbereich",
-"Cool": "Kühl"
+"Cool": "Kühl",
+"See it work in 3 seconds, no email or sign-up:": "In 3 Sekunden sehen, wie es funktioniert, ohne E-Mail oder Anmeldung:",
+"tap the button and you get the sold-out count for an example plant store. Swap in your own store address any time.": "Tippen Sie auf den Button und Sie sehen die Zahl ausverkaufter Artikel eines Beispiel-Pflanzenshops. Ihre eigene Shop-Adresse können Sie jederzeit eintragen.",
+"Try it on an example store (3 sec) →": "An einem Beispielshop testen (3 Sek.) →",
+"or get 10 free rows on a competitor by email": "oder 10 kostenlose Zeilen zu einem Wettbewerber per E-Mail"
 });
