@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenhouse Ventilation &amp; Solar Angle Calculator: Vent Area, Fan Pressure, Sunrise | ShelfRadar</title>
+<meta name="description" content="Free greenhouse engineering calculator. Composite wall R-value and heat loss, natural ventilation (wind + stack effect), fan static pressure vs inlet area, and solar declination, noon sun angle, sunrise, sunset and shadow length. No signup.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ivoryrsyc.github.io/greenhouse-ventilation-solar-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="Greenhouse Ventilation &amp; Solar Angle Calculator">
+<meta property="og:description" content="Roof-vent airflow from wind and stack effect, inlet area for your fans' static pressure, composite wall heat loss, and sun angle, sunrise, sunset and shadows for any latitude. Free, runs in your browser.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/greenhouse-ventilation-solar-calculator.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Greenhouse Ventilation &amp; Solar Angle Calculator">
+<meta name="twitter:description" content="Vent airflow from wind and stack effect, fan static pressure vs inlet area, wall heat loss, and sun angle, sunrise and shadows. Free, runs in your browser.">
+<meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Greenhouse Ventilation & Solar Angle Calculator","url":"https://ivoryrsyc.github.io/greenhouse-ventilation-solar-calculator.html","description":"Composite wall thermal resistance and heat loss, natural ventilation by wind and stack effect, forced ventilation static pressure and inlet sizing, and solar declination, noon altitude, sunrise, sunset and shadow length for commercial greenhouses.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Taegwan Lee"}}</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:16px;color:#1d2a20;line-height:1.5;background:#fff}
+h1{font-size:1.5rem;margin:.2em 0 .3em}
+h2{font-size:1.15rem;margin-top:1.8em;border-bottom:2px solid #cfe3d2;padding-bottom:4px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
+input,select{width:100%;font-size:16px;padding:10px;border:1px solid #9bb5a1;border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.out{background:#eef7ef;border:2px solid #2f7d3c;border-radius:12px;padding:14px;margin-top:18px}
+.big{font-size:1.7rem;font-weight:700;color:#1f5e2b}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid #dbe8dd;text-align:left;vertical-align:top}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.grid td,.grid th{text-align:right;font-variant-numeric:tabular-nums;font-size:.9rem}
+.grid td:first-child,.grid th:first-child{text-align:left}
+.btn{display:block;text-align:center;background:#2f7d3c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:10px 0;border:0;font-size:16px;width:100%;cursor:pointer}
+.btn.alt{background:#fff;color:#2f7d3c;border:2px solid #2f7d3c}
+.btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:.9rem;margin:8px 0}
+small{color:#4d5f52}
+footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
+.next{border:1px solid #d5dfd7;border-radius:14px;padding:18px;margin-top:16px;background:#fff;box-shadow:0 1px 3px rgba(20,40,25,.08)}
+.next .k{font-size:.8rem;font-weight:600;color:#4d5f52;text-transform:uppercase;letter-spacing:.04em}
+.next h3{margin:4px 0 6px;font-size:1.1rem}
+.next p{margin:0 0 12px;font-size:.95rem}
+.next .btn{margin:6px 0 0}
+.top{font-size:.9rem;margin:0 0 10px}
+.top a{color:#2f7d3c;margin-right:12px;display:inline-block}
+.sec{border:1px solid #cfe3d2;border-radius:12px;padding:10px 12px;margin-top:12px;background:#fbfdfb}
+.sechead{display:grid;grid-template-columns:1.6fr 1fr auto;gap:8px;align-items:end}
+.sechead label{margin:0 0 2px;font-size:.85rem}
+.layer{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:8px;align-items:end;margin-top:6px}
+.layer label{margin:0 0 2px;font-size:.8rem;font-weight:600}
+.layer button,.sechead button{border:1px solid #9bb5a1;background:#fff;border-radius:8px;padding:10px 12px;font-size:16px;cursor:pointer}
+code{background:#f1f5f2;padding:1px 4px;border-radius:4px;font-size:.88em}
+.toc{font-size:.92rem}
+.note{background:#fff8e6;border-left:4px solid #b7791f;padding:8px 10px;border-radius:6px;font-size:.92rem;margin-top:10px}
+.scroll{overflow-x:auto}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}.layer{grid-template-columns:1fr 1fr auto}.layer .lm{grid-column:1/-1}.sechead{grid-template-columns:1fr 1fr auto}.sechead .sname{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="./">ShelfRadar home</a><a href="hydro-ec-calculator.html">Hydroponic EC calculator</a><a href="greenhouse-btu-calculator.html">Greenhouse BTU calculator</a><a href="greenhouse-psychrometrics-calculator.html">Psychrometric calculator</a></nav>
+<h1>Greenhouse Ventilation &amp; Solar Angle Calculator</h1>
+<p>Four design checks for commercial greenhouses on one page: how much heat the walls and roof lose, how much air the roof and side vents move on their own, how much inlet area your exhaust fans need, and where the sun will be on any day at your latitude. The formulas are the ones taught in bioenvironmental control engineering courses, with the ASHRAE values noted below. Everything runs in your browser; nothing is sent anywhere.</p>
+<p class="toc">Jump to: <a href="#wall">1. Wall &amp; roof heat loss</a> &middot; <a href="#nat">2. Natural ventilation</a> &middot; <a href="#fan">3. Fans &amp; static pressure</a> &middot; <a href="#sun">4. Sun angle &amp; daylight</a> &middot; <a href="#math">Formulas</a></p>
+
+<h2 id="wall">1. Composite wall and roof heat loss</h2>
+<p>Each section of the envelope (roof, side walls, knee wall) is a stack of layers in <b>series</b>: their resistances add, R = &Sigma;&nbsp;L/k. The sections sit side by side in <b>parallel</b>, so the whole envelope works out as A/R = &Sigma;&nbsp;A<sub>i</sub>/R<sub>i</sub>. Layers go outside to inside.</p>
+<div id="secs"></div>
+<button class="btn alt sm" id="addSec" type="button">+ Add section</button>
+<div class="row">
+<div><label for="films">Surface air films</label>
+<select id="films"><option value="1" selected>Include (R in 0.12, out 0.03 m&sup2;K/W)</option><option value="0">Ignore: layers only</option></select></div>
+<div><label for="gap">Air gap model</label>
+<select id="gap"><option value="real" selected>Realistic: R capped at 0.17</option><option value="cond">Conduction only: R = L/0.026</option></select></div>
+</div>
+<div class="row">
+<div><label for="wti">Inside (&deg;C)</label><input id="wti" type="number" value="18" step="0.5" inputmode="decimal"></div>
+<div><label for="wto">Outside design low (&deg;C)</label><input id="wto" type="number" value="-10" step="0.5" inputmode="decimal"></div>
+</div>
+<div class="out" aria-live="polite">
+<div>Conduction heat loss through the envelope</div>
+<div class="big" id="oWq">-</div>
+<div class="scroll"><table class="grid" id="oSecs"></table></div>
+<table>
+<tr><td>Total area &Sigma;A</td><td id="oWA">-</td></tr>
+<tr><td>Envelope conductance &Sigma;A/R</td><td id="oWUA">-</td></tr>
+<tr><td>Effective resistance R<sub>eff</sub> = &Sigma;A / &Sigma;(A/R)</td><td id="oWR">-</td></tr>
+<tr><td><b>Area-weighted U-value</b></td><td id="oWU">-</td></tr>
+<tr><td>Heat loss in BTU/hr</td><td id="oWbtu">-</td></tr>
+</table>
+<p><small>Conduction only. Air leakage and floor loss come on top; for a full heater size use the <a href="greenhouse-btu-calculator.html">greenhouse BTU calculator</a>. To check whether the covering will drip, use section 4 of the <a href="greenhouse-psychrometrics-calculator.html#cover">psychrometric calculator</a>.</small></p>
+</div>
+
+<h2 id="nat">2. Natural ventilation: wind and stack effect</h2>
+<p>Open vents move air two ways. <b>Wind</b> pushes air in through openings facing it. <b>Stack effect</b> (buoyancy) lets warm air rise out of the roof vents and pull cooler air in at the sides; it only needs a temperature difference and some height between the openings.</p>
+<div class="row">
+<div><label for="nA">Vent opening area (m&sup2;)</label><input id="nA" type="number" value="60" min="0" step="1" inputmode="decimal"></div>
+<div><label for="nV">Wind speed (m/s)</label><input id="nV" type="number" value="2" min="0" step="0.1" inputmode="decimal"></div>
+</div>
+<p><small>Use the free (open) area of the inlet side; the formulas assume the outlets are about the same size. <span id="nVmph"></span></small></p>
+<div class="row">
+<div><label for="nE">Wind effectiveness E</label>
+<select id="nE"><option value="0.35" selected>0.35: wind at an angle (textbook default)</option><option value="0.25">0.25: diagonal, sheltered</option><option value="0.5">0.50: wind straight onto the vents</option><option value="0.6">0.60: perpendicular, open site</option></select></div>
+<div><label for="nAlpha">Discharge coefficient &alpha;</label><input id="nAlpha" type="number" value="0.63" min="0.1" max="1" step="0.01" inputmode="decimal"></div>
+</div>
+<div class="row3">
+<div><label for="nH">Height between side and roof vents (m)</label><input id="nH" type="number" value="3" min="0" step="0.1" inputmode="decimal"></div>
+<div><label for="nTi">Inside (&deg;C)</label><input id="nTi" type="number" value="30" step="0.5" inputmode="decimal"></div>
+<div><label for="nTo">Outside (&deg;C)</label><input id="nTo" type="number" value="25" step="0.5" inputmode="decimal"></div>
+</div>
+<div class="row">
+<div><label for="nFloor">Greenhouse floor area (m&sup2;)</label><input id="nFloor" type="number" value="1000" min="0" step="10" inputmode="decimal"></div>
+<div><label for="nHavg">Average inside height (m)</label><input id="nHavg" type="number" value="4.5" min="0.1" step="0.1" inputmode="decimal"></div>
+</div>
+<div class="out" aria-live="polite">
+<div>Combined natural ventilation</div>
+<div class="big" id="oNq">-</div>
+<table>
+<tr><td>Wind alone, Q = E&middot;V&middot;A</td><td id="oNw">-</td></tr>
+<tr><td>Stack effect alone</td><td id="oNs">-</td></tr>
+<tr><td>Combined, &radic;(Q<sub>wind</sub>&sup2; + Q<sub>stack</sub>&sup2;)</td><td id="oNc">-</td></tr>
+<tr><td>Combined vs the larger one alone</td><td id="oNratio">-</td></tr>
+<tr><td>Per m&sup2; of floor</td><td id="oNper">-</td></tr>
+<tr><td>Air changes per hour</td><td id="oNach">-</td></tr>
+<tr><td>Heat carried out at this &Delta;T</td><td id="oNheat">-</td></tr>
+</table>
+<p id="oNmsg" style="margin:8px 0 0"></p>
+</div>
+
+<h2 id="fan">3. Fans and static pressure (forced ventilation)</h2>
+<p>Exhaust fans pull the house slightly below outside pressure, and that pressure difference is what drives air in through the pads, louvers or inlets. Too little inlet area and the pressure climbs, fan output drops and the doors get hard to open. Agricultural fans are rated at 0.125 in. of water, about <b>3.2&nbsp;mmAq</b>.</p>
+<div class="row3">
+<div><label for="fA">Inlet free area (m&sup2;)</label><input id="fA" type="number" value="12" min="0" step="0.5" inputmode="decimal"></div>
+<div><label for="fdP">Pressure difference (mmAq)</label><input id="fdP" type="number" value="3.2" min="0" step="0.1" inputmode="decimal"></div>
+<div><label for="fAlpha">Discharge coefficient &alpha;</label><input id="fAlpha" type="number" value="0.63" min="0.1" max="1" step="0.01" inputmode="decimal"></div>
+</div>
+<p><small id="fdPconv"></small></p>
+<div class="row3">
+<div><label for="fT">Air temp (&deg;C)</label><input id="fT" type="number" value="25" step="0.5" inputmode="decimal"></div>
+<div><label for="fElev">Elevation (m)</label><input id="fElev" type="number" value="0" step="10" inputmode="decimal"></div>
+<div><label for="fGamma">Air specific weight &gamma; (kgf/m&sup3;)</label><input id="fGamma" type="text" readonly tabindex="-1"></div>
+</div>
+<div class="out" aria-live="polite">
+<div>Airflow through the inlets</div>
+<div class="big" id="oFq">-</div>
+<table>
+<tr><td>Velocity through the opening, &radic;(2g&Delta;P/&gamma;)</td><td id="oFv">-</td></tr>
+<tr><td>Flow Q = &alpha;&middot;A&middot;v</td><td id="oFq2">-</td></tr>
+</table>
+</div>
+<h3 style="font-size:1rem;margin:18px 0 0">Sizing for a summer design rate</h3>
+<div class="row3">
+<div><label for="fFloor">Floor area (m&sup2;)</label><input id="fFloor" type="number" value="1000" min="0" step="10" inputmode="decimal"></div>
+<div><label for="fRate">Design rate (m&sup3;/s per m&sup2;)</label><input id="fRate" type="number" value="0.04" min="0" step="0.005" inputmode="decimal"></div>
+<div><label for="fFan">One fan's rating (CFM at 0.125 in.)</label><input id="fFan" type="number" value="20000" min="1" step="500" inputmode="decimal"></div>
+</div>
+<p><small>0.04&nbsp;m&sup3;/s per m&sup2; is about 8&nbsp;CFM per ft&sup2;, the usual summer rate for a greenhouse below about 300&nbsp;m elevation. Raise it for high elevation, poor shading or very hot sites.</small></p>
+<div class="out" aria-live="polite">
+<div>Inlet area needed at <span id="oFdP2">-</span></div>
+<div class="big" id="oFAreq">-</div>
+<table>
+<tr><td>Design airflow</td><td id="oFQreq">-</td></tr>
+<tr><td>Fans needed (rounded up)</td><td id="oFn">-</td></tr>
+<tr><td>Pressure the inlet area above would need for this airflow</td><td id="oFdPreq">-</td></tr>
+</table>
+<p id="oFmsg" style="margin:8px 0 0"></p>
+</div>
+
+<h2 id="sun">4. Sun angle, sunrise, sunset and shadows</h2>
+<p>Use it to orient a new house, check winter light, and space ridges, shade screens or neighboring buildings so they don't shade the crop.</p>
+<label for="sPreset">Location preset</label>
+<select id="sPreset">
+<option value="">Custom (enter below)</option>
+<option value="40.0,-75.2,-5" selected>Philadelphia, USA</option>
+<option value="36.68,-121.66,-8">Salinas, California, USA</option>
+<option value="42.05,-82.6,-5">Leamington, Ontario, Canada</option>
+<option value="30.27,-97.74,-6">Austin, Texas, USA</option>
+<option value="52.0,4.2,1">Westland, Netherlands</option>
+<option value="36.84,-2.46,1">Almer&iacute;a, Spain</option>
+<option value="37.57,126.98,9">Seoul, South Korea</option>
+<option value="-37.81,144.96,10">Melbourne, Australia</option>
+</select>
+<div class="row3">
+<div><label for="sLat">Latitude (&deg;, N +)</label><input id="sLat" type="number" value="40" min="-90" max="90" step="0.01" inputmode="decimal"></div>
+<div><label for="sLon">Longitude (&deg;, E +)</label><input id="sLon" type="number" value="-75.2" min="-180" max="180" step="0.01" inputmode="decimal"></div>
+<div><label for="sTz">UTC offset (h)</label><input id="sTz" type="number" value="-5" min="-12" max="14" step="0.5" inputmode="decimal"></div>
+</div>
+<div class="row3">
+<div><label for="sDate">Date</label><input id="sDate" type="date" value="2026-12-21"></div>
+<div><label for="sDst">Daylight saving</label><select id="sDst"><option value="0" selected>No (standard time)</option><option value="1">Yes (+1 h)</option></select></div>
+<div><label for="sObj">Obstacle height (m)</label><input id="sObj" type="number" value="5" min="0" step="0.1" inputmode="decimal"></div>
+</div>
+<p><small>Obstacle: a ridge, gutter, shade wall, tree line or neighboring building. Its shadow length is used below.</small></p>
+<div class="out" aria-live="polite">
+<div>Sun at solar noon</div>
+<div class="big" id="oSh0">-</div>
+<table>
+<tr><td>Day number X</td><td id="oSX">-</td></tr>
+<tr><td>Declination &delta; (textbook)</td><td id="oSdec">-</td></tr>
+<tr><td><small>Cross-check: Cooper&rsquo;s formula</small></td><td id="oSdec2">-</td></tr>
+<tr><td>Sunset hour angle t<sub>0</sub></td><td id="oSt0">-</td></tr>
+<tr><td><b>Daylight hours</b></td><td id="oSday">-</td></tr>
+<tr><td>Sunrise / sunset, solar time</td><td id="oSrsSolar">-</td></tr>
+<tr><td>Equation of time</td><td id="oSeot">-</td></tr>
+<tr><td><b>Sunrise / sunset, clock time</b></td><td id="oSrsClock">-</td></tr>
+<tr><td><small>As seen (refraction and sun&rsquo;s disc, &minus;0.833&deg;)</small></td><td id="oSrsApp">-</td></tr>
+<tr><td>Solar noon, clock time</td><td id="oSnoon">-</td></tr>
+<tr><td>Sunrise direction (compass)</td><td id="oSaz">-</td></tr>
+<tr><td>Noon shadow of the obstacle</td><td id="oSshadow">-</td></tr>
+</table>
+<div class="scroll"><table class="grid" id="oShourly"></table></div>
+<p><small>Shadow length is measured on flat ground, away from the sun. Azimuth is a compass bearing: 90&deg; east, 180&deg; south, 270&deg; west.</small></p>
+</div>
+<div class="scroll"><table class="grid" id="oSyear"></table></div>
+<div class="note" id="oSnote"></div>
+
+<div class="next">
+<div class="k">Next step for growers, from $12</div>
+<h3>HydroMix Pro: the grower workbook</h3>
+<p>An offline file that turns a target ppm into grams of each dry salt for your tank, with EC, VPD and DLI in one workbook. Three tiers: $12, $29 and $49. Code SALT20 takes 20% off. Heating a greenhouse this winter? The $5 Winter Greenhouse BTU sheet gives heater size, watts and the electric cost for your coldest night.</p>
+<a class="btn" href="https://5210279140780.gumroad.com/l/hydromix-pro-v1-5?utm_source=ivoryrsyc&amp;utm_medium=vent_solar_calculator">Get HydroMix Pro on Gumroad</a>
+<a class="btn alt" href="https://5210279140780.gumroad.com/l/ebmyqa?utm_source=ivoryrsyc&amp;utm_medium=vent_solar_calculator">Winter Greenhouse BTU sheet, $5</a>
+</div>
+
+<div class="next">
+<div class="k">For greenhouse and grow-supply stores, $39 one time</div>
+<h3>ShelfRadar audit</h3>
+<p>Sell fans, shade cloth, film, hydroponic or seed supplies on Shopify? The audit compares your store with one competitor: what sold out, what came back in stock and what changed price. The first 10 rows are free by <a href="mailto:hello@getshelfradar.com?subject=Free%2010-row%20ShelfRadar%20sample">email</a>.</p>
+<a class="btn" href="https://5210279140780.gumroad.com/l/shelf-radar-audit?utm_source=ivoryrsyc&amp;utm_medium=vent_solar_calculator">Get the $39 ShelfRadar audit</a>
+</div>
+
+<h2 id="math">Formulas used</h2>
+<p><small><b>Composite wall</b>: layers in series, R = R<sub>out</sub> + &Sigma;(L<sub>i</sub>/k<sub>i</sub>) + R<sub>in</sub> (m&sup2;K/W, L in m, k in W/m&middot;K). Sections in parallel, &Sigma;A/R<sub>eff</sub> = &Sigma;(A<sub>i</sub>/R<sub>i</sub>). Heat loss q = A&middot;&Delta;T/R for each section, summed. Surface films R<sub>in</sub> = 0.12 and R<sub>out</sub> = 0.03 m&sup2;K/W (ASHRAE, still inside air and 24&nbsp;km/h wind). Conductivities (W/m&middot;K): glass 1.00, polyethylene film 0.33, polycarbonate 0.20, acrylic 0.19, PVC film 0.16, concrete 1.4, concrete block 0.8, softwood 0.12, extruded polystyrene (XPS) 0.029, expanded polystyrene (EPS) 0.035, mineral wool 0.040, steel 50, aluminum 205, still air 0.026. An air gap thicker than about 4&nbsp;mm convects and passes radiation, so its resistance levels off near 0.17&nbsp;m&sup2;K/W.</small></p>
+<p><small><b>Wind</b>: Q<sub>wind</sub> = E&middot;V&middot;A (m&sup3;/s), V in m/s, A the free inlet area in m&sup2;. E = 0.5&ndash;0.6 for wind straight onto the openings and 0.25&ndash;0.35 for diagonal wind (ASHRAE). <b>Stack effect</b>: Q<sub>stack</sub> = &alpha;&middot;A&middot;&radic;(2&middot;g&middot;H&middot;(T<sub>i</sub> &minus; T<sub>o</sub>)/(273.15 + T<sub>i</sub>)), with &alpha; &asymp; 0.63, g = 9.80665&nbsp;m/s&sup2; and H the height between inlet and outlet. If the outside is warmer, flow reverses and the warmer (outside) temperature goes in the denominator. <b>Combined</b>: wind and stack flows don&rsquo;t simply add. This page uses the ASHRAE root-sum-square, Q = &radic;(Q<sub>wind</sub>&sup2; + Q<sub>stack</sub>&sup2;). The combined flow is always more than the larger one alone, and about 1.4 times either one when they are equal; the older ASHRAE chart reads about 1.4&ndash;1.5 times. Heat carried out = &rho;&middot;c<sub>p</sub>&middot;Q&middot;&Delta;T with &rho; = 1.2&nbsp;kg/m&sup3; and c<sub>p</sub> = 1.006&nbsp;kJ/kg&middot;K.</small></p>
+<p><small><b>Forced ventilation</b>: v = &radic;((2g/&gamma;)&middot;&Delta;P) and Q = &alpha;&middot;A&middot;v, with &Delta;P in mmAq (1&nbsp;mmAq = 1&nbsp;kgf/m&sup2; = 9.807&nbsp;Pa = 0.0394&nbsp;in. of water) and &gamma; the specific weight of air in kgf/m&sup3;, &gamma; = 1.293&middot;273.15/(273.15 + t)&middot;P/101325. Rearranged for design: A = Q/(&alpha;&middot;v) and &Delta;P = &gamma;&middot;(Q/&alpha;A)&sup2;/2g. 1&nbsp;m&sup3;/s = 2118.88&nbsp;CFM.</small></p>
+<p><small><b>Solar geometry</b>: day number X (1 January = 1). Declination &delta; = 23.45&middot;sin(360&middot;(X &minus; 80)/370) degrees, the textbook form; Cooper&rsquo;s &delta; = 23.45&middot;sin(360&middot;(284 + X)/365) is shown as a check. Solar-noon altitude h<sub>0</sub> = 90 &minus; &phi; + &delta; (north of the tropics; in general 90 &minus; |&phi; &minus; &delta;|). Sunset hour angle t<sub>0</sub> = arccos(&minus;tan&nbsp;&phi;&middot;tan&nbsp;&delta;); daylight = 2&middot;t<sub>0</sub>/15 hours; sunrise = 12 &minus; t<sub>0</sub>/15 and sunset = 12 + t<sub>0</sub>/15 in solar time. Clock time = solar time &minus; 4&middot;(longitude &minus; 15&middot;UTC offset)/60 &minus; EoT/60, with equation of time EoT = 9.87&middot;sin&nbsp;2B &minus; 7.53&middot;cos&nbsp;B &minus; 1.5&middot;sin&nbsp;B minutes, B = 360&middot;(X &minus; 81)/364. The &ldquo;as seen&rdquo; times use cos&nbsp;t<sub>0</sub> = (sin(&minus;0.833&deg;) &minus; sin&nbsp;&phi;&middot;sin&nbsp;&delta;)/(cos&nbsp;&phi;&middot;cos&nbsp;&delta;). Hourly altitude: sin&nbsp;h = sin&nbsp;&phi;&middot;sin&nbsp;&delta; + cos&nbsp;&phi;&middot;cos&nbsp;&delta;&middot;cos&nbsp;t, with t = 15&deg; per hour from solar noon. Shadow length = obstacle height / tan&nbsp;h.</small></p>
+
+<h2>Quick examples</h2>
+<p id="examples">At 40&deg;N on 21 December, the textbook declination is &minus;23.4&deg;, so the noon sun stands only 26.6&deg; above the horizon and a 5&nbsp;m obstacle throws a 10&nbsp;m shadow at noon. From sunrise to sunset is 9.2 hours by the textbook formula, or about 9 hours 20 minutes once refraction is counted. A 1000&nbsp;m&sup2; house with 60&nbsp;m&sup2; of vents, 3&nbsp;m between side and roof vents, 30&nbsp;&deg;C inside and 25&nbsp;&deg;C outside, gets about 37&nbsp;m&sup3;/s from stack effect alone, and about 56&nbsp;m&sup3;/s once a 2&nbsp;m/s diagonal wind (42&nbsp;m&sup3;/s on its own) is added. At 3.2&nbsp;mmAq, each square meter of inlet passes about 4.6&nbsp;m&sup3;/s.</p>
+
+<footer><a href="./">ShelfRadar</a> by Taegwan Lee, horticulture student in Korea &middot; <a href="hydro-ec-calculator.html">Hydroponic EC calculator</a> &middot; <a href="greenhouse-btu-calculator.html">Greenhouse BTU calculator</a> &middot; <a href="greenhouse-psychrometrics-calculator.html">Psychrometric calculator</a> &middot; questions: <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a></footer>
+
+<script>
+var GV=(function(){
+ var G=9.80665,D=Math.PI/180;
+ // 1. composite wall
+ function sectionR(layers,films,gapReal){
+  var rs=layers.map(function(l){var r=(l.L/1000)/l.k;if(gapReal&&l.gap){r=Math.min(r,0.17);}return r;});
+  var ri=films?0.12:0,ro=films?0.03:0;
+  return{rs:rs,ri:ri,ro:ro,R:Math.max(ri+ro+rs.reduce(function(s,x){return s+x;},0),1e-6)};
+ }
+ function composite(secs,dT){ // secs: [{A,R}]
+  var A=0,UA=0;secs.forEach(function(s){A+=s.A;UA+=s.A/s.R;});
+  return{A:A,UA:UA,Reff:UA>0?A/UA:0,Ueff:A>0?UA/A:0,q:UA*dT,qs:secs.map(function(s){return s.A*dT/s.R;})};
+ }
+ // 2. natural ventilation
+ function windQ(E,V,A){return E*V*A;}
+ function stackQ(alpha,A,H,Ti,To){
+  var d=Ti-To;if(d===0||H<=0)return 0;
+  var Tw=273.15+Math.max(Ti,To);
+  return alpha*A*Math.sqrt(2*G*H*Math.abs(d)/Tw);
+ }
+ function combineQ(qw,qs){return Math.sqrt(qw*qw+qs*qs);}
+ // 3. forced ventilation (dP in mmAq = kgf/m2, gamma in kgf/m3)
+ function gammaAir(tC,P){return 1.293*273.15/(273.15+tC)*P/101325;}
+ function pAlt(z){return 101325*Math.pow(1-2.25577e-5*z,5.2559);}
+ function vel(dP,gamma){return Math.sqrt(2*G/gamma*Math.max(dP,0));}
+ function forcedQ(alpha,A,dP,gamma){return alpha*A*vel(dP,gamma);}
+ function areaFor(Q,alpha,dP,gamma){var v=vel(dP,gamma);return v>0?Q/(alpha*v):Infinity;}
+ function dPfor(Q,alpha,A,gamma){if(A<=0)return Infinity;var v=Q/(alpha*A);return gamma*v*v/(2*G);}
+ // 4. solar geometry
+ function dayNum(y,m,d){return Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,1))/864e5)+1;}
+ function decl(X){return 23.45*Math.sin((X-80)/370*360*D);}
+ function declCooper(X){return 23.45*Math.sin(360*(284+X)/365*D);}
+ function noonAlt(lat,dec){return 90-Math.abs(lat-dec);}
+ function hourAngle0(lat,dec,h){ // degrees; 180 = sun never sets, 0 = never rises
+  var c=(Math.sin((h||0)*D)-Math.sin(lat*D)*Math.sin(dec*D))/(Math.cos(lat*D)*Math.cos(dec*D));
+  if(!isFinite(c))return lat*dec>0?180:0;
+  if(c<=-1)return 180;if(c>=1)return 0;return Math.acos(c)/D;
+ }
+ function eot(X){var B=360*(X-81)/364*D;return 9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);}
+ function solarToClock(ts,lon,tz,X,dst){return ts-4*(lon-15*tz)/60-eot(X)/60+(dst?1:0);}
+ function position(lat,dec,t){ // t hour angle deg (+ afternoon); returns altitude, compass azimuth
+  var sh=Math.sin(lat*D)*Math.sin(dec*D)+Math.cos(lat*D)*Math.cos(dec*D)*Math.cos(t*D);
+  var h=Math.asin(Math.max(-1,Math.min(1,sh)))/D;
+  var az=Math.atan2(Math.sin(t*D),Math.cos(t*D)*Math.sin(lat*D)-Math.tan(dec*D)*Math.cos(lat*D))/D; // from south, + west
+  return{alt:h,az:(az+180+360)%360};
+ }
+ return{G:G,sectionR:sectionR,composite:composite,windQ:windQ,stackQ:stackQ,combineQ:combineQ,gammaAir:gammaAir,pAlt:pAlt,vel:vel,forcedQ:forcedQ,areaFor:areaFor,dPfor:dPfor,dayNum:dayNum,decl:decl,declCooper:declCooper,noonAlt:noonAlt,hourAngle0:hourAngle0,eot:eot,solarToClock:solarToClock,position:position};
+})();
+if(typeof module!=='undefined'){module.exports=GV;}
+
+if(typeof document!=='undefined'){(function(){
+ var MAT={pe:['Polyethylene film',0.33,0.15],glass:['Glass',1.00,4],pc:['Polycarbonate',0.20,4],pmma:['Acrylic (PMMA)',0.19,4],pvc:['PVC film',0.16,0.15],air:['Air gap',0.026,20],concrete:['Concrete',1.4,150],block:['Concrete block',0.8,200],wood:['Softwood',0.12,20],xps:['XPS foam board',0.029,50],eps:['EPS foam board',0.035,50],wool:['Mineral wool',0.040,100],steel:['Steel',50,1],alu:['Aluminum',205,2],custom:['Custom',0.30,1]};
+ var $=function(id){return document.getElementById(id);};
+ function v(id){var x=parseFloat($(id).value);return isFinite(x)?x:0;}
+ function n(x,d){if(!isFinite(x))return '&ndash;';return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function hm(h){h=((h%24)+24)%24;var m=Math.round(h*60);if(m===1440)m=0;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
+ var DIRS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+ function compass(a){return n(a,0)+'&deg; '+DIRS[Math.round(a/22.5)%16];}
+ function m3(q){return n(q,1)+' m&sup3;/s <small>('+n(q*3600,0)+' m&sup3;/h, '+n(q*2118.88,0)+' CFM)</small>';}
+
+ // ---- 1. sections and layers
+ function addLayer(box,key,L){
+  var d=document.createElement('div');d.className='layer';
+  var opts=Object.keys(MAT).map(function(k){return '<option value="'+k+'"'+(k===key?' selected':'')+'>'+MAT[k][0]+'</option>';}).join('');
+  d.innerHTML='<div class="lm"><label>Material</label><select class="m" aria-label="Layer material">'+opts+'</select></div><div><label>Thickness (mm)</label><input class="L" type="number" step="0.01" min="0" inputmode="decimal" value="'+L+'"></div><div><label>k (W/m&middot;K)</label><input class="k" type="number" step="0.001" min="0.001" inputmode="decimal" value="'+MAT[key][1]+'"></div><div><label>&nbsp;</label><button type="button" aria-label="Remove layer">&times;</button></div>';
+  d.querySelector('.m').addEventListener('change',function(){var m=MAT[this.value];d.querySelector('.k').value=m[1];d.querySelector('.L').value=m[2];calc();});
+  d.querySelector('button').addEventListener('click',function(){if(box.children.length>1){d.remove();calc();}});
+  d.querySelectorAll('input').forEach(function(x){x.addEventListener('input',calc);});
+  box.appendChild(d);
+ }
+ function addSection(name,A,layers){
+  var s=document.createElement('div');s.className='sec';
+  s.innerHTML='<div class="sechead"><div class="sname"><label>Section</label><input class="sn" type="text" value="'+esc(name)+'" aria-label="Section name"></div><div><label>Area (m&sup2;)</label><input class="sa" type="number" min="0" step="1" inputmode="decimal" value="'+A+'" aria-label="Section area"></div><div><label>&nbsp;</label><button type="button" aria-label="Remove section">&times;</button></div></div><div class="ls"></div><button type="button" class="btn alt sm al">+ Add layer</button>';
+  var box=s.querySelector('.ls');
+  layers.forEach(function(l){addLayer(box,l[0],l[1]);});
+  s.querySelector('.al').addEventListener('click',function(){addLayer(box,'pe',0.15);calc();});
+  s.querySelector('.sechead button').addEventListener('click',function(){if($('secs').children.length>1){s.remove();calc();}});
+  s.querySelectorAll('.sechead input').forEach(function(x){x.addEventListener('input',calc);});
+  $('secs').appendChild(s);
+ }
+ function calcWall(){
+  var films=$('films').value==='1',gapReal=$('gap').value==='real',dT=v('wti')-v('wto');
+  var secs=[].slice.call($('secs').children).map(function(s){
+   var layers=[].slice.call(s.querySelectorAll('.layer')).map(function(d){var key=d.querySelector('.m').value;return{gap:key==='air',L:Math.max(parseFloat(d.querySelector('.L').value)||0,0),k:Math.max(parseFloat(d.querySelector('.k').value)||0.001,0.001)};});
+   var r=GV.sectionR(layers,films,gapReal);
+   return{name:s.querySelector('.sn').value||'Section',A:Math.max(parseFloat(s.querySelector('.sa').value)||0,0),R:r.R};
+  });
+  var c=GV.composite(secs,dT);
+  var h='<tr><th>Section</th><th>Area m&sup2;</th><th>R m&sup2;K/W</th><th>U W/m&sup2;K</th><th>Loss kW</th><th>Share</th></tr>';
+  secs.forEach(function(s,i){h+='<tr><td>'+esc(s.name)+'</td><td>'+n(s.A,0)+'</td><td>'+s.R.toFixed(3)+'</td><td>'+(1/s.R).toFixed(2)+'</td><td>'+n(c.qs[i]/1000,1)+'</td><td>'+(c.q?n(100*c.qs[i]/c.q,0):'0')+'%</td></tr>';});
+  $('oSecs').innerHTML=h;
+  $('oWq').innerHTML=n(c.q/1000,1)+' kW';
+  $('oWA').innerHTML=n(c.A,0)+' m&sup2;';
+  $('oWUA').innerHTML=n(c.UA,0)+' W/K';
+  $('oWR').innerHTML=c.Reff.toFixed(3)+' m&sup2;K/W <small>(R-'+(c.Reff*5.678).toFixed(2)+' ft&sup2;&middot;&deg;F&middot;h/BTU)</small>';
+  $('oWU').innerHTML='<b>'+c.Ueff.toFixed(2)+' W/m&sup2;&middot;K</b> <small>('+(c.Ueff/5.678).toFixed(3)+' BTU/hr&middot;ft&sup2;&middot;&deg;F)</small>';
+  $('oWbtu').innerHTML=n(c.q*3.41214,0)+' BTU/hr';
+ }
+ // ---- 2. natural ventilation
+ function calcNat(){
+  var A=Math.max(v('nA'),0),V=Math.max(v('nV'),0),E=parseFloat($('nE').value),al=Math.max(v('nAlpha'),0),H=Math.max(v('nH'),0),Ti=v('nTi'),To=v('nTo');
+  $('nVmph').innerHTML=n(V,1)+' m/s = '+n(V*2.23694,1)+' mph = '+n(V*3.6,1)+' km/h.';
+  var qw=GV.windQ(E,V,A),qs=GV.stackQ(al,A,H,Ti,To),q=GV.combineQ(qw,qs),mx=Math.max(qw,qs);
+  var fl=Math.max(v('nFloor'),0),vol=fl*Math.max(v('nHavg'),0.1);
+  $('oNq').innerHTML=m3(q);$('oNw').innerHTML=m3(qw);$('oNs').innerHTML=m3(qs)+(Ti<To?' <small>(reversed: outside is warmer)</small>':'');$('oNc').innerHTML=m3(q);
+  $('oNratio').innerHTML=mx>0?n(q/mx,2)+'&times;':'&ndash;';
+  $('oNper').innerHTML=fl>0?n(q/fl,3)+' m&sup3;/s&middot;m&sup2; <small>('+n(q*2118.88/(fl*10.7639),1)+' CFM/ft&sup2;)</small>':'&ndash;';
+  $('oNach').innerHTML=vol>0?n(q*3600/vol,0)+' per hour':'&ndash;';
+  $('oNheat').innerHTML=n(1.2*1.006*q*(Ti-To),0)+' kW';
+  var msg='';
+  if(fl>0){var per=q/fl;
+   if(per>=0.04)msg='That meets the usual summer target of about 0.04 m&sup3;/s per m&sup2; of floor (8 CFM/ft&sup2;).';
+   else msg='That is '+n(100*per/0.04,0)+'% of the usual summer target of 0.04 m&sup3;/s per m&sup2; of floor. On a still, hot day you may need more vent area, a taller vent stack, or fans (section 3).';}
+  $('oNmsg').innerHTML=msg;
+ }
+ // ---- 3. forced ventilation
+ function calcFan(){
+  var P=GV.pAlt(v('fElev')),g=GV.gammaAir(v('fT'),P);$('fGamma').value=g.toFixed(3);
+  var dP=Math.max(v('fdP'),0),A=Math.max(v('fA'),0),al=Math.max(v('fAlpha'),0.01);
+  $('fdPconv').innerHTML=n(dP,2)+' mmAq = '+n(dP*9.80665,1)+' Pa = '+n(dP/25.4,3)+' in. of water.';
+  var vv=GV.vel(dP,g),q=GV.forcedQ(al,A,dP,g);
+  $('oFq').innerHTML=m3(q);$('oFv').innerHTML=n(vv,2)+' m/s <small>('+n(vv*196.85,0)+' ft/min)</small>';$('oFq2').innerHTML=m3(q);
+  var Qr=Math.max(v('fFloor'),0)*Math.max(v('fRate'),0),Ar=GV.areaFor(Qr,al,dP,g),fan=Math.max(v('fFan'),1);
+  $('oFdP2').innerHTML=n(dP,1)+' mmAq';
+  $('oFAreq').innerHTML=isFinite(Ar)?n(Ar,1)+' m&sup2; <small>('+n(Ar*10.7639,0)+' ft&sup2;)</small>':'needs a pressure above 0';
+  $('oFQreq').innerHTML=m3(Qr);
+  $('oFn').innerHTML=Qr>0?Math.ceil(Qr*2118.88/fan)+' fans of '+n(fan,0)+' CFM':'&ndash;';
+  var dPr=GV.dPfor(Qr,al,A,g);
+  $('oFdPreq').innerHTML=isFinite(dPr)?n(dPr,2)+' mmAq <small>('+n(dPr*9.80665,0)+' Pa, '+n(dPr/25.4,3)+' in.)</small>':'&ndash;';
+  $('oFmsg').innerHTML=isFinite(dPr)&&dPr>dP?'The '+n(A,1)+' m&sup2; of inlet entered above is too small: to pass the design airflow the house would have to run at '+n(dPr,1)+' mmAq, more than the '+n(dP,1)+' mmAq the fans are rated for. Fan output will fall well short of its rating.':(isFinite(dPr)?'The inlet area entered above can pass the design airflow at '+n(dPr,1)+' mmAq, within the fans&rsquo; '+n(dP,1)+' mmAq rating.':'');
+ }
+ // ---- 4. solar
+ function calcSun(){
+  var lat=Math.max(-89.9,Math.min(89.9,v('sLat'))),lon=v('sLon'),tz=v('sTz'),dst=$('sDst').value==='1',H=Math.max(v('sObj'),0);
+  var ds=($('sDate').value||'2026-12-21').split('-').map(Number),X=GV.dayNum(ds[0],ds[1],ds[2]);
+  var dec=GV.decl(X),h0=GV.noonAlt(lat,dec),t0=GV.hourAngle0(lat,dec,0),t0a=GV.hourAngle0(lat,dec,-0.833),E=GV.eot(X);
+  function clk(ts){return hm(GV.solarToClock(ts,lon,tz,X,dst));}
+  $('oSX').textContent=X;
+  $('oSdec').innerHTML=(dec>=0?'+':'')+dec.toFixed(2)+'&deg;';
+  $('oSdec2').innerHTML='<small>'+(GV.declCooper(X)>=0?'+':'')+GV.declCooper(X).toFixed(2)+'&deg;</small>';
+  $('oSh0').innerHTML=h0>0?h0.toFixed(1)+'&deg; above the horizon':'Below the horizon all day';
+  $('oSt0').innerHTML=t0.toFixed(2)+'&deg;';
+  var polar=t0>=180?'Sun up all day (midnight sun)':(t0<=0?'Sun does not rise (polar night)':null);
+  var dl=2*t0/15,dm=Math.round(dl*60);$('oSday').innerHTML='<b>'+dl.toFixed(2)+' h</b> <small>('+Math.floor(dm/60)+' h '+('0'+dm%60).slice(-2)+' min)</small>';
+  if(polar){['oSrsSolar','oSrsClock','oSrsApp','oSaz'].forEach(function(id){$(id).innerHTML=polar;});}
+  else{
+   $('oSrsSolar').innerHTML=hm(12-t0/15)+' / '+hm(12+t0/15);
+   $('oSrsClock').innerHTML='<b>'+clk(12-t0/15)+' / '+clk(12+t0/15)+'</b>';
+   $('oSrsApp').innerHTML=t0a>=180||t0a<=0?'&ndash;':'<small>'+clk(12-t0a/15)+' / '+clk(12+t0a/15)+'</small>';
+   $('oSaz').innerHTML=compass(GV.position(lat,dec,-t0).az);
+  }
+  $('oSeot').innerHTML=(E>=0?'+':'')+E.toFixed(1)+' min';
+  $('oSnoon').innerHTML=clk(12);
+  $('oSshadow').innerHTML=h0>0?n(H/Math.tan(h0*Math.PI/180),1)+' m <small>('+n(1/Math.tan(h0*Math.PI/180),2)+' &times; height)</small>':'&ndash;';
+  var rows='<tr><th>Solar time</th><th>Clock</th><th>Altitude</th><th>Azimuth</th><th>Shadow (m)</th></tr>';
+  for(var hr=4;hr<=20;hr++){var p=GV.position(lat,dec,(hr-12)*15);if(p.alt<=0)continue;
+   rows+='<tr><td>'+hm(hr)+'</td><td>'+clk(hr)+'</td><td>'+p.alt.toFixed(1)+'&deg;</td><td>'+compass(p.az)+'</td><td>'+n(H/Math.tan(p.alt*Math.PI/180),1)+'</td></tr>';}
+  $('oShourly').innerHTML=rows;
+  var yr='<tr><th>Key dates at '+n(lat,1)+'&deg;</th><th>&delta;</th><th>Noon altitude</th><th>Daylight</th><th>Noon shadow (m)</th></tr>';
+  [['21 Mar',80],['21 Jun',172],['23 Sep',266],['21 Dec',355]].forEach(function(k){var d=GV.decl(k[1]),a=GV.noonAlt(lat,d),t=GV.hourAngle0(lat,d,0);
+   yr+='<tr><td>'+k[0]+'</td><td>'+d.toFixed(1)+'&deg;</td><td>'+(a>0?a.toFixed(1)+'&deg;':'&ndash;')+'</td><td>'+(2*t/15).toFixed(1)+' h</td><td>'+(a>0?n(H/Math.tan(a*Math.PI/180),1):'&ndash;')+'</td></tr>';});
+  $('oSyear').innerHTML=yr;
+  var al=Math.abs(lat),wa=GV.noonAlt(Math.abs(lat),-23.45);
+  $('oSnote').innerHTML='<b>Orientation note for '+n(al,1)+'&deg; '+(lat>=0?'N':'S')+':</b> the winter-solstice noon sun is '+wa.toFixed(1)+'&deg; high. '+(al>=35?'At this latitude a single free-standing house usually lets in more winter light with its ridge running east&ndash;west, so the long '+(lat>=0?'south':'north')+'-facing roof meets the low sun. Gutter-connected blocks are still usually run north&ndash;south, so gutter and ridge shadows sweep across the crop during the day instead of sitting on the same rows.':'Below about 35&deg; the sun is high enough that orientation matters less for light; north&ndash;south ridges, which give an even light spread across the day, are the common choice.');
+ }
+ function calc(){calcWall();calcNat();calcFan();calcSun();}
+ addSection('Roof, double poly',1200,[['pe',0.15],['air',20],['pe',0.15]]);
+ addSection('Side and end walls, polycarbonate',300,[['pc',4]]);
+ addSection('Knee wall, insulated concrete',40,[['concrete',150],['xps',50]]);
+ $('addSec').addEventListener('click',function(){addSection('New section',100,[['pe',0.15]]);calc();});
+ $('sPreset').addEventListener('change',function(){if(this.value){var p=this.value.split(',');$('sLat').value=p[0];$('sLon').value=p[1];$('sTz').value=p[2];}calc();});
+ ['sLat','sLon','sTz'].forEach(function(id){$(id).addEventListener('input',function(){$('sPreset').value='';});});
+ document.querySelectorAll('input,select').forEach(function(x){if(!x.closest('.sec')&&x.id!=='sPreset'){x.addEventListener('input',calc);x.addEventListener('change',calc);}});
+ calc();
+})();}
+</script>
+</body>
+</html>
