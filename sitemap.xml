@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ivoryrsyc.github.io/</loc>
     <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivoryrsyc.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ivoryrsyc.github.io/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ivoryrsyc.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivoryrsyc.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ivoryrsyc.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ivoryrsyc.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivoryrsyc.github.io/"/>
   </url>
   <url>
     <loc>https://ivoryrsyc.github.io/ag-insulation-condensation-calculator.html</loc>
@@ -127,5 +134,60 @@
   <url>
     <loc>https://ivoryrsyc.github.io/guides/tomato-blossom-end-rot-ec-vpd.html</loc>
     <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://ivoryrsyc.github.io/nl/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivoryrsyc.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ivoryrsyc.github.io/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ivoryrsyc.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivoryrsyc.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ivoryrsyc.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ivoryrsyc.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivoryrsyc.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ivoryrsyc.github.io/de/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivoryrsyc.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ivoryrsyc.github.io/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ivoryrsyc.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivoryrsyc.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ivoryrsyc.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ivoryrsyc.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivoryrsyc.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ivoryrsyc.github.io/es/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivoryrsyc.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ivoryrsyc.github.io/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ivoryrsyc.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivoryrsyc.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ivoryrsyc.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ivoryrsyc.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivoryrsyc.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ivoryrsyc.github.io/fr/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivoryrsyc.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ivoryrsyc.github.io/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ivoryrsyc.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivoryrsyc.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ivoryrsyc.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ivoryrsyc.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivoryrsyc.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ivoryrsyc.github.io/it/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivoryrsyc.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ivoryrsyc.github.io/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ivoryrsyc.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivoryrsyc.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ivoryrsyc.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ivoryrsyc.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivoryrsyc.github.io/"/>
   </url>
 </urlset>
