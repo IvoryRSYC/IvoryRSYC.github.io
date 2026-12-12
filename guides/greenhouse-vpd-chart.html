@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenhouse VPD Chart in °C and °F (kPa) + VPD Controller Settings | ShelfRadar</title>
+<meta name="description" content="Greenhouse VPD chart for 16 to 30 °C (61 to 86 °F) and 50 to 90% RH in kPa, the target VPD for propagation, leafy greens and fruiting crops, the formula behind any VPD calculator, and VPD controller setpoints.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Taegwan Lee">
+<link rel="canonical" href="https://ivoryrsyc.github.io/guides/greenhouse-vpd-chart.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="Greenhouse VPD Chart in °C and °F (kPa) + VPD Controller Settings">
+<meta property="og:description" content="Greenhouse VPD chart for 16 to 30 °C (61 to 86 °F) and 50 to 90% RH in kPa, the target VPD for propagation, leafy greens and fruiting crops, the formula behind any VPD calculator, and VPD controller setpoints.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/guides/greenhouse-vpd-chart.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Greenhouse VPD Chart in °C and °F (kPa) + VPD Controller Settings">
+<meta name="twitter:description" content="Greenhouse VPD chart for 16 to 30 °C (61 to 86 °F) and 50 to 90% RH in kPa, the target VPD for propagation, leafy greens and fruiting crops, the formula behind any VPD calculator, and VPD controller setpoints.">
+<meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Greenhouse VPD chart in °C and °F, and how to set a VPD controller", "description": "Greenhouse VPD chart for 16 to 30 °C (61 to 86 °F) and 50 to 90% RH in kPa, the target VPD for propagation, leafy greens and fruiting crops, the formula behind any VPD calculator, and VPD controller setpoints.", "url": "https://ivoryrsyc.github.io/guides/greenhouse-vpd-chart.html", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Taegwan Lee"}, "publisher": {"@type": "Organization", "name": "ShelfRadar", "url": "https://ivoryrsyc.github.io/"}, "keywords": "greenhouse vpd, greenhouse vpd chart, greenhouse vpd controller, dr greenhouse vpd, dr greenhouse vpd chart, dr greenhouse vpd calculator"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://ivoryrsyc.github.io/guides/greenhouse-vpd-chart.html", "mainEntity": [{"@type": "Question", "name": "What VPD should a greenhouse be?", "acceptedAnswer": {"@type": "Answer", "text": "0.8 to 1.2 kPa for most crops in daylight, 0.4 to 0.8 kPa for cuttings and seedlings. Avoid below 0.4 kPa (too humid) and above about 1.5 kPa (stomata close)."}}, {"@type": "Question", "name": "How do I calculate VPD?", "acceptedAnswer": {"@type": "Answer", "text": "SVP (kPa) = 0.6108 x e^(17.27T/(T+237.3)) with T in °C, then VPD = SVP x (1 - RH/100). At 24 °C and 70% RH, VPD is 0.90 kPa."}}, {"@type": "Question", "name": "What humidity gives the right VPD?", "acceptedAnswer": {"@type": "Answer", "text": "At 20 °C (68 °F) aim for 49 to 66% RH; at 24 °C (75 °F) 60 to 73%; at 28 °C (82 °F) 68 to 79%. Warmer air needs higher RH for the same VPD."}}, {"@type": "Question", "name": "Is the Dr Greenhouse VPD chart different from this one?", "acceptedAnswer": {"@type": "Answer", "text": "Any VPD chart uses the same saturation vapour pressure formula. Charts differ in whether they assume the leaf is at air temperature or 1 to 2 °C cooler, which shifts the numbers by roughly 0.2 to 0.3 kPa."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ivoryrsyc.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Grower guides", "item": "https://ivoryrsyc.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "Greenhouse VPD chart in °C and °F, and how to set a VPD controller", "item": "https://ivoryrsyc.github.io/guides/greenhouse-vpd-chart.html"}]}</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:#1d2a20;line-height:1.6;background:#fff}
+h1{font-size:1.55rem;line-height:1.3;margin:.2em 0 .4em}
+h2{font-size:1.18rem;margin-top:1.9em;border-bottom:2px solid #cfe3d2;padding-bottom:4px}
+h3{font-size:1rem;margin:1.2em 0 .2em}
+a{color:#2f7d3c}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.95rem}
+td,th{padding:6px 5px;border-bottom:1px solid #dbe8dd;text-align:left;vertical-align:top}
+th{background:#f3f8f4}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.answer{background:#eef7ef;border:2px solid #2f7d3c;border-radius:12px;padding:12px 16px;margin:14px 0}
+.answer p{margin:.3em 0}
+.btn{display:block;text-align:center;background:#2f7d3c;color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:10px;margin:10px 0}
+.btn.alt{background:#fff;color:#2f7d3c;border:2px solid #2f7d3c}
+.next{border:1px solid #d5dfd7;border-radius:14px;padding:16px 18px;margin-top:20px;background:#fff;box-shadow:0 1px 3px rgba(20,40,25,.08)}
+.next h3{margin:4px 0 6px;font-size:1.08rem}
+.next p{margin:0 0 10px;font-size:.95rem}
+.k{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#4d5f52;font-weight:700}
+.quick{font-size:.95rem;background:#fff8e6;border-left:4px solid #b7791f;padding:8px 12px;border-radius:6px}
+.top{font-size:.88rem;margin:0 0 12px}
+.top a{margin-right:11px;display:inline-block}
+.crumb{font-size:.85rem;color:#4d5f52;margin:0 0 6px}
+small,.small{color:#4d5f52;font-size:.88rem}
+footer{margin-top:34px;font-size:.88rem;color:#4d5f52;border-top:1px solid #dbe8dd;padding-top:12px}
+#faq details{border-top:1px solid #dde5df;padding:.55em 0}#faq summary{cursor:pointer;font-weight:600}#faq p{margin:.4em 0 0}
+svg{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a href="../">ShelfRadar home</a><a href="./">All grower guides</a><a href="../hydro-ec-calculator.html">Hydroponic EC</a><a href="../greenhouse-btu-calculator.html">Greenhouse heating (BTU)</a><a href="../greenhouse-psychrometrics-calculator.html">Psychrometrics</a><a href="../greenhouse-ventilation-solar-calculator.html">Ventilation &amp; sun angle</a><a href="../greenhouse-light-dli-calculator.html">Light &amp; DLI</a><a href="../greenhouse-haf-sensor-calculator.html">HAF fans &amp; sensors</a><a href="../greenhouse-co2-enrichment-calculator.html">CO2 enrichment</a><a href="../cold-storage-precooling-calculator.html">Cold room &amp; precooling</a></nav>
+<p class="crumb"><a href="../">Home</a> / <a href="./">Grower guides</a></p>
+<h1>Greenhouse VPD chart in °C and °F, and how to set a VPD controller</h1>
+<p class="small">By Taegwan Lee, horticulture student. Updated 12 Dec 2026. Metric and US units side by side; UK, Irish, Dutch and Australian terms where they differ.</p>
+<div class="answer">
+<p><b>Short answer:</b> keep greenhouse VPD between 0.8 and 1.2 kPa for most crops in the light (0.4 to 0.8 kPa for cuttings and seedlings). Below 0.4 kPa leaves barely transpire, so calcium disorders and Botrytis follow; above about 1.5 kPa stomata close and growth stalls. At 24 °C (75 °F) that means 60 to 73% RH.</p>
+</div>
+<p class="quick">Want your own numbers? Use the free <a href="https://ivoryrsyc.github.io/hydro-ec-calculator.html?utm_source=guides&amp;utm_medium=guide_greenhouse_vpd_chart_top">Hydroponic EC, ppm and VPD calculator</a>. For the offline version with checklists, see the <a href="https://5210279140780.gumroad.com/l/hydro-troubleshooting-kit?utm_source=ivoryrsyc&amp;utm_medium=guide_greenhouse_vpd_chart_top">Commercial Hydroponic Nutrient &amp; VPD Troubleshooting Kit</a> ($19).</p>
+<h2>Greenhouse VPD chart (air VPD, kPa)</h2>
+<p>Rows are air temperature, columns are relative humidity. Green cells are 0.4 to 1.2 kPa, the darker green band is the 0.8 to 1.2 kPa target, yellow is 1.2 to 1.5, red is above 1.5 and blue is below 0.4.</p>
+<div class="scroll"><table><tr><th>Air temp</th><th class="n">50%</th><th class="n">55%</th><th class="n">60%</th><th class="n">65%</th><th class="n">70%</th><th class="n">75%</th><th class="n">80%</th><th class="n">85%</th><th class="n">90%</th></tr><tr><td>16 °C / 61 °F</td><td class="n" style="background:#dff1e0">0.91</td><td class="n" style="background:#dff1e0">0.82</td><td class="n" style="background:#eef7ef">0.73</td><td class="n" style="background:#eef7ef">0.64</td><td class="n" style="background:#eef7ef">0.55</td><td class="n" style="background:#eef7ef">0.45</td><td class="n" style="background:#dbe7f7">0.36</td><td class="n" style="background:#dbe7f7">0.27</td><td class="n" style="background:#dbe7f7">0.18</td></tr><tr><td>18 °C / 64 °F</td><td class="n" style="background:#dff1e0">1.03</td><td class="n" style="background:#dff1e0">0.93</td><td class="n" style="background:#dff1e0">0.83</td><td class="n" style="background:#eef7ef">0.72</td><td class="n" style="background:#eef7ef">0.62</td><td class="n" style="background:#eef7ef">0.52</td><td class="n" style="background:#eef7ef">0.41</td><td class="n" style="background:#dbe7f7">0.31</td><td class="n" style="background:#dbe7f7">0.21</td></tr><tr><td>20 °C / 68 °F</td><td class="n" style="background:#dff1e0">1.17</td><td class="n" style="background:#dff1e0">1.05</td><td class="n" style="background:#dff1e0">0.94</td><td class="n" style="background:#dff1e0">0.82</td><td class="n" style="background:#eef7ef">0.70</td><td class="n" style="background:#eef7ef">0.58</td><td class="n" style="background:#eef7ef">0.47</td><td class="n" style="background:#dbe7f7">0.35</td><td class="n" style="background:#dbe7f7">0.23</td></tr><tr><td>22 °C / 72 °F</td><td class="n" style="background:#fff3d6">1.32</td><td class="n" style="background:#dff1e0">1.19</td><td class="n" style="background:#dff1e0">1.06</td><td class="n" style="background:#dff1e0">0.93</td><td class="n" style="background:#eef7ef">0.79</td><td class="n" style="background:#eef7ef">0.66</td><td class="n" style="background:#eef7ef">0.53</td><td class="n" style="background:#dbe7f7">0.40</td><td class="n" style="background:#dbe7f7">0.26</td></tr><tr><td>24 °C / 75 °F</td><td class="n" style="background:#fff3d6">1.49</td><td class="n" style="background:#fff3d6">1.34</td><td class="n" style="background:#dff1e0">1.19</td><td class="n" style="background:#dff1e0">1.04</td><td class="n" style="background:#dff1e0">0.90</td><td class="n" style="background:#eef7ef">0.75</td><td class="n" style="background:#eef7ef">0.60</td><td class="n" style="background:#eef7ef">0.45</td><td class="n" style="background:#dbe7f7">0.30</td></tr><tr><td>26 °C / 79 °F</td><td class="n" style="background:#fbe1dc">1.68</td><td class="n" style="background:#fbe1dc">1.51</td><td class="n" style="background:#fff3d6">1.34</td><td class="n" style="background:#dff1e0">1.18</td><td class="n" style="background:#dff1e0">1.01</td><td class="n" style="background:#dff1e0">0.84</td><td class="n" style="background:#eef7ef">0.67</td><td class="n" style="background:#eef7ef">0.50</td><td class="n" style="background:#dbe7f7">0.34</td></tr><tr><td>28 °C / 82 °F</td><td class="n" style="background:#fbe1dc">1.89</td><td class="n" style="background:#fbe1dc">1.70</td><td class="n" style="background:#fbe1dc">1.51</td><td class="n" style="background:#fff3d6">1.32</td><td class="n" style="background:#dff1e0">1.13</td><td class="n" style="background:#dff1e0">0.94</td><td class="n" style="background:#eef7ef">0.76</td><td class="n" style="background:#eef7ef">0.57</td><td class="n" style="background:#dbe7f7">0.38</td></tr><tr><td>30 °C / 86 °F</td><td class="n" style="background:#fbe1dc">2.12</td><td class="n" style="background:#fbe1dc">1.91</td><td class="n" style="background:#fbe1dc">1.70</td><td class="n" style="background:#fff3d6">1.49</td><td class="n" style="background:#fff3d6">1.27</td><td class="n" style="background:#dff1e0">1.06</td><td class="n" style="background:#dff1e0">0.85</td><td class="n" style="background:#eef7ef">0.64</td><td class="n" style="background:#eef7ef">0.42</td></tr></table></div>
+<p class="small">Computed with the Tetens equation: SVP (kPa) = 0.6108 &times; e<sup>17.27T/(T+237.3)</sup>, VPD = SVP &times; (1 &minus; RH/100), T in °C. This is the same physics behind every VPD calculator and chart, including the grow-tent charts people find when they search for the Dr Greenhouse VPD chart. Charts only differ in whether they assume the leaf is at air temperature or cooler.</p>
+
+<h2>Air VPD vs leaf VPD</h2>
+<p>Under sun or lamps, a transpiring leaf is often 1 to 2 °C cooler than the air. A leaf at 22 °C in 24 °C, 70% air has a leaf VPD of about 0.56 kPa, while the air VPD is 0.90 kPa. If you measure leaf temperature with an infrared thermometer, use it; otherwise read the chart above and remember the leaf number is lower. Under HPS lamps, which heat the leaf, the leaf can run warmer than the air instead.</p>
+
+<h2>VPD targets by crop stage</h2>
+<table><tr><th>Stage</th><th class="n">VPD (kPa)</th><th>RH at 24 °C / 75 °F</th></tr>
+<tr><td>Cuttings, seedlings, plugs</td><td class="n">0.4 to 0.8</td><td>73 to 87%</td></tr>
+<tr><td>Leafy greens, vegetative growth</td><td class="n">0.8 to 1.0</td><td>66 to 73%</td></tr>
+<tr><td>Fruiting tomato, pepper, cucumber, strawberry</td><td class="n">0.8 to 1.2</td><td>60 to 73%</td></tr>
+<tr><td>Upper limit before stress</td><td class="n">about 1.5</td><td>about 50%</td></tr></table>
+
+<h2>How to set a greenhouse VPD controller</h2>
+<p>A VPD controller reads temperature and RH, works out VPD and switches a humidifier, fogger, dehumidifier, vents or heating to stay in a band. Settings that work in practice:</p>
+<ul>
+<li><b>Day band:</b> 0.8 to 1.2 kPa for fruiting crops. A band narrower than 0.2 kPa makes equipment cycle on and off.</li>
+<li><b>Too low (humid):</b> first heat plus a small vent gap, which removes moisture and raises temperature together. In a Dutch-style glasshouse this is the "minimum pipe" with a vent crack. Dehumidifiers come second.</li>
+<li><b>Too high (dry):</b> fog or mist, shade screen, then lower the air temperature setpoint. In a dry Australian or US Southwest summer, a pad-and-fan system raises humidity as it cools.</li>
+<li><b>Sensor:</b> place it at plant height in a shaded, aspirated box. A sensor in the sun reads several °C high and the VPD it reports is wrong.</li>
+<li><b>Night:</b> plants do not need a VPD target at night, but they do need the leaf above dew point. Use a dew point margin of at least 2 °C (3.6 °F).</li>
+</ul>
+<h2 id="tools">Work out your own numbers</h2>
+<div class="next"><div class="k">Free calculator, runs in your browser</div>
+<h3>Hydroponic EC, ppm and VPD calculator</h3><p>Target EC, ppm (500 and 700 scale) and pH for 24 crops, plus VPD from your air temperature and humidity.</p>
+<p class="small">Also useful: <a href="https://ivoryrsyc.github.io/greenhouse-psychrometrics-calculator.html?utm_source=guides&amp;utm_medium=guide_greenhouse_vpd_chart">Greenhouse psychrometric calculator</a>. Dew point, condensation (Botrytis) risk, pad-and-fan outlet temperature and covering U-value.</p>
+<a class="btn" href="https://ivoryrsyc.github.io/hydro-ec-calculator.html?utm_source=guides&amp;utm_medium=guide_greenhouse_vpd_chart_bottom">Open the free calculator</a></div>
+<div class="next"><div class="k">Printable kit, $19 one time</div>
+<h3>Commercial Hydroponic Nutrient &amp; VPD Troubleshooting Kit</h3><p>An offline calculator with 7 tools (VPD and dew point, reservoir fix, pH dose, injector check, drift diagnosis, DLI), 21 crop presets with EC, pH, VPD and DLI bands, a 16-problem symptom triage sheet (tipburn and blossom end rot included) and a 1-page daily check SOP.</p>
+<a class="btn alt" href="https://5210279140780.gumroad.com/l/hydro-troubleshooting-kit?utm_source=ivoryrsyc&amp;utm_medium=guide_greenhouse_vpd_chart_bottom">Get the $19 kit on Gumroad</a></div>
+<section id="faq"><h2>Common questions</h2><details><summary>What VPD should a greenhouse be?</summary><p>0.8 to 1.2 kPa for most crops in daylight, 0.4 to 0.8 kPa for cuttings and seedlings. Avoid below 0.4 kPa (too humid) and above about 1.5 kPa (stomata close).</p></details><details><summary>How do I calculate VPD?</summary><p>SVP (kPa) = 0.6108 x e^(17.27T/(T+237.3)) with T in °C, then VPD = SVP x (1 - RH/100). At 24 °C and 70% RH, VPD is 0.90 kPa.</p></details><details><summary>What humidity gives the right VPD?</summary><p>At 20 °C (68 °F) aim for 49 to 66% RH; at 24 °C (75 °F) 60 to 73%; at 28 °C (82 °F) 68 to 79%. Warmer air needs higher RH for the same VPD.</p></details><details><summary>Is the Dr Greenhouse VPD chart different from this one?</summary><p>Any VPD chart uses the same saturation vapour pressure formula. Charts differ in whether they assume the leaf is at air temperature or 1 to 2 °C cooler, which shifts the numbers by roughly 0.2 to 0.3 kPa.</p></details></section>
+<h2>Related guides</h2><ul><li><a href="tomato-blossom-end-rot-ec-vpd.html">Blossom end rot of tomato: the calcium deficiency, and the EC and VPD fix</a></li><li><a href="lettuce-tipburn-vpd-airflow.html">Lettuce tipburn, including tipburn in hydroponic lettuce: VPD, airflow and DLI fixes</a></li><li><a href="cucumber-greenhouse-dewpoint-condensation.html">Greenhouse horizontal airflow fans (HAF) and dew point: stopping condensation on cucumbers</a></li></ul>
+<footer>
+Numbers on this page are rounded textbook and extension values, checked against the formulas shown. Your cultivar, water and climate decide the final setting, so change one thing at a time and log it.<br>
+Taegwan Lee, South Korea &middot; <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a> (email only) &middot; <a href="../">ShelfRadar home</a> &middot; <a href="./">All grower guides</a>
+</footer>
+</body>
+</html>
