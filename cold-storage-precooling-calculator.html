@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Room Refrigeration Load &amp; Produce Precooling Calculator | ShelfRadar</title>
+<meta name="description" content="Free cold storage calculator for fruit and vegetables. Daily refrigeration load (walls, field heat, respiration heat, door air, lights, people, fans), compressor size in kW and refrigeration tons, and precooling time for room, forced-air, hydro, ice and vacuum cooling.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ivoryrsyc.github.io/cold-storage-precooling-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="Cold Room Refrigeration Load &amp; Produce Precooling Calculator">
+<meta property="og:description" content="Size the refrigeration for a produce cold room and see how long precooling takes by method. Free, runs in your browser.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/cold-storage-precooling-calculator.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cold Room Refrigeration Load &amp; Produce Precooling Calculator">
+<meta name="twitter:description" content="Refrigeration load, compressor size and 7/8 cooling time for 20 fruit and vegetable crops. Free, runs in your browser.">
+<meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cold Room Refrigeration Load & Produce Precooling Calculator","url":"https://ivoryrsyc.github.io/cold-storage-precooling-calculator.html","description":"Daily refrigeration load for a fruit and vegetable cold room (transmission through insulated panels, field heat of incoming produce, heat of respiration, door-opening air exchange, lights, people and fans), required compressor capacity in kW, kcal/h, US refrigeration tons and Korean/Japanese refrigeration tons, and precooling half-cooling and seven-eighths cooling time for room cooling, forced-air cooling, hydrocooling, icing and vacuum cooling.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Taegwan Lee"},"publisher":{"@type":"Organization","name":"ShelfRadar","url":"https://ivoryrsyc.github.io/"}}</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:700px;margin:0 auto;padding:16px;color:#1d2a20;line-height:1.5;background:#fff}
+h1{font-size:1.5rem;margin:.2em 0 .3em}
+h2{font-size:1.15rem;margin-top:1.8em;border-bottom:2px solid #cfe3d2;padding-bottom:4px}
+h3{font-size:1rem;margin:1.2em 0 .2em}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
+input,select{width:100%;font-size:16px;padding:10px;border:1px solid #9bb5a1;border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.out{background:#eef7ef;border:2px solid #2f7d3c;border-radius:12px;padding:14px;margin-top:18px}
+.big{font-size:1.7rem;font-weight:700;color:#1f5e2b}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid #dbe8dd;text-align:left;vertical-align:top}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#2f7d3c;border-radius:5px;min-width:2px}
+.btn{display:block;text-align:center;background:#2f7d3c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:10px 0;border:0;font-size:16px;width:100%;cursor:pointer}
+.btn.alt{background:#fff;color:#2f7d3c;border:2px solid #2f7d3c}
+small{color:#4d5f52}
+footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
+.next{border:1px solid #d5dfd7;border-radius:14px;padding:18px;margin-top:22px;background:#fff;box-shadow:0 1px 3px rgba(20,40,25,.08)}
+.next .k{font-size:.8rem;font-weight:600;color:#4d5f52;text-transform:uppercase;letter-spacing:.04em}
+.next h3{margin:4px 0 6px;font-size:1.1rem}
+.next p{margin:0 0 12px;font-size:.95rem}
+.top{font-size:.9rem;margin:0 0 10px}
+.top a{color:#2f7d3c;margin-right:12px;display:inline-block}
+.toc{font-size:.92rem}
+.note{background:#fff8e6;border-left:4px solid #b7791f;padding:8px 10px;border-radius:6px;font-size:.92rem;margin-top:10px}
+.note:empty{display:none}
+.plot{width:100%;height:auto;margin-top:10px;border:1px solid #cfe3d2;border-radius:8px;background:#fbfdfb}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="./">ShelfRadar home</a><a href="greenhouse-btu-calculator.html">Greenhouse heating calculator</a><a href="greenhouse-psychrometrics-calculator.html">Psychrometric calculator</a><a href="greenhouse-haf-sensor-calculator.html">HAF &amp; sensor calculator</a></nav>
+<h1>Cold Room Refrigeration Load &amp; Produce Precooling Calculator</h1>
+<p>A cold room quote usually arrives as one number: so many kilowatts, or so many refrigeration tons. This page shows where that number comes from for a fruit and vegetable store. Part 1 adds up a day of heat: what leaks through the panels, the field heat of warm produce coming in, the heat the produce itself makes by breathing, the warm air that rolls in each time the door opens, and the lights, people and fans. Part 2 shows how long precooling takes by method, and what it does to the room load if you skip it.</p>
+<p>The method follows the produce storage chapter of a bioenvironmental control engineering textbook (respiration and transpiration in storage, and the four precooling methods: hydrocooling, icing, air cooling and vacuum cooling) and its sections on insulation and moist air. Crop data are typical values from USDA Agriculture Handbook 66 and the ASHRAE Refrigeration Handbook, rounded, and you can overwrite every one. Everything runs in your browser and nothing is sent anywhere.</p>
+<p class="toc">Jump to: <a href="#load">1. Daily refrigeration load</a> &middot; <a href="#pre">2. Precooling time</a> &middot; <a href="#math">Formulas</a> &middot; <a href="#ex">Worked example</a></p>
+
+<h2 id="load">1. Daily refrigeration load</h2>
+<h3>Crop</h3>
+<div class="row">
+<div><label for="crop">Crop</label><select id="crop"></select></div>
+<div><label for="tIn">Room temperature (&deg;C)</label><input id="tIn" type="number" step="0.5" value="0"></div>
+</div>
+<div class="row3">
+<div><label for="rhIn">Room RH (%)</label><input id="rhIn" type="number" min="30" max="100" step="1" value="90"></div>
+<div><label for="water">Water content (%)</label><input id="water" type="number" min="5" max="99" step="1" value="84"></div>
+<div><label for="resp">Respiration heat (W/t)</label><input id="resp" type="number" min="0" step="1" value="10"></div>
+</div>
+<p><small id="cropInfo"></small></p>
+
+<h3>Room</h3>
+<div class="row3">
+<div><label for="rL">Length (m)</label><input id="rL" type="number" min="1" step="0.1" value="9"></div>
+<div><label for="rW">Width (m)</label><input id="rW" type="number" min="1" step="0.1" value="6"></div>
+<div><label for="rH">Height (m)</label><input id="rH" type="number" min="1" step="0.1" value="4"></div>
+</div>
+<div class="row3">
+<div><label for="ins">Panel insulation</label><select id="ins"></select></div>
+<div><label for="thk">Thickness (mm)</label><input id="thk" type="number" min="25" step="25" value="100"></div>
+<div><label for="sun">Roof sun allowance (K)</label><input id="sun" type="number" min="0" step="1" value="0"></div>
+</div>
+<div class="row3">
+<div><label for="tOut">Outside design temp (&deg;C)</label><input id="tOut" type="number" step="0.5" value="33"></div>
+<div><label for="rhOut">Outside RH (%)</label><input id="rhOut" type="number" min="5" max="100" step="1" value="60"></div>
+<div><label for="tGnd">Ground under floor (&deg;C)</label><input id="tGnd" type="number" step="0.5" value="15"></div>
+</div>
+<p><small>Roof sun allowance: 0 for a room inside a building or shaded, about 5 K for a light roof in the sun, about 10 K for a dark one. Ground temperature: use the floor slab temperature if the floor is insulated; around 15 &deg;C is a common figure for Korea and similar climates.</small></p>
+
+<h3>Produce</h3>
+<div class="row">
+<div><label for="mSt">Stored in the room (t)</label><input id="mSt" type="number" min="0" step="1" value="40"></div>
+<div><label for="mDay">Brought in per day (t/day)</label><input id="mDay" type="number" min="0" step="0.5" value="8"></div>
+</div>
+<div class="row">
+<div><label for="tProd">Temperature of produce coming in (&deg;C)</label><input id="tProd" type="number" step="0.5" value="25"></div>
+<div><label for="pull">Hours to pull it down to room temp</label><input id="pull" type="number" min="1" step="1" value="24"></div>
+</div>
+
+<h3>Doors, lights, people, fans</h3>
+<div class="row3">
+<div><label for="door">Door use</label><select id="door"><option value="1">Normal</option><option value="2">Heavy (forklift traffic, no strip curtain)</option><option value="0.5">Light, with strip curtain</option></select></div>
+<div><label for="lw">Lights (W)</label><input id="lw" type="number" min="0" step="10" value="400"></div>
+<div><label for="lh">Lights on (h/day)</label><input id="lh" type="number" min="0" max="24" step="1" value="4"></div>
+</div>
+<div class="row3">
+<div><label for="pn">People working inside</label><input id="pn" type="number" min="0" step="1" value="2"></div>
+<div><label for="ph">Hours each (h/day)</label><input id="ph" type="number" min="0" max="24" step="0.5" value="2"></div>
+<div><label for="fan">Evaporator fans (W)</label><input id="fan" type="number" min="0" step="10" value="600"></div>
+</div>
+<div class="row3">
+<div><label for="fk">Forklift / other (kW)</label><input id="fk" type="number" min="0" step="0.5" value="0"></div>
+<div><label for="fh">Hours (h/day)</label><input id="fh" type="number" min="0" max="24" step="0.5" value="0"></div>
+<div><label for="run">Compressor run (h/day)</label><input id="run" type="number" min="8" max="24" step="1" value="18"></div>
+</div>
+<div class="row">
+<div><label for="sf">Safety margin (%)</label><input id="sf" type="number" min="0" max="50" step="5" value="10"></div>
+<div></div>
+</div>
+
+<div class="out">
+<div class="big" id="oCap">-</div>
+<div id="oCapSub"></div>
+<table id="oTab"></table>
+<div class="note" id="oNote"></div>
+</div>
+
+<h2 id="pre">2. Precooling time</h2>
+<p>Precooling takes the field heat out in hours, right after harvest, before the produce goes into storage. The textbook lists four methods: cold water (hydrocooling), ice, cold air and vacuum. Forced-air cooling is cold air pulled through the boxes by a pressure difference, which is far faster than leaving pallets in the room. Every method follows the same curve: each half-cooling time Z halves the gap between the produce and the cooling medium, so three Z gets you seven-eighths of the way. That 7/8 point is the usual end of precooling.</p>
+<div class="row">
+<div><label for="pm">Method</label><select id="pm"></select></div>
+<div><label for="pz">Half-cooling time Z (h)</label><input id="pz" type="number" min="0.02" step="0.05" value="1.5"></div>
+</div>
+<div class="row3">
+<div><label for="pmass">Batch (t)</label><input id="pmass" type="number" min="0.1" step="0.5" value="8"></div>
+<div><label for="pt0">Produce start (&deg;C)</label><input id="pt0" type="number" step="0.5" value="25"></div>
+<div><label for="ptm">Air / water (&deg;C)</label><input id="ptm" type="number" step="0.5" value="-0.5"></div>
+</div>
+<div class="row">
+<div><label for="ptg">Target produce temp (&deg;C)</label><input id="ptg" type="number" step="0.5" value="3"></div>
+<div></div>
+</div>
+<p><small id="pmInfo"></small></p>
+<div class="out">
+<div class="big" id="oPre">-</div>
+<div id="oPreSub"></div>
+<table id="oPreTab"></table>
+<svg class="plot" id="oPlot" viewBox="0 0 640 240" role="img" aria-label="Produce temperature during precooling"></svg>
+<div class="note" id="oPreNote"></div>
+</div>
+
+<div class="next">
+<div class="k">Printable kit, $19 one time</div>
+<h3>Cold Room &amp; Precooling Kit</h3>
+<p>The same method as a spreadsheet you can keep per room, a 20-crop storage and precooling table, a precooling batch log that flags slow loads, a 31-day room log, and a printable SOP with a 30-step commissioning checklist. For farm stores, packhouses and the people who quote them.</p>
+<a class="btn" id="ctaKit" href="https://5210279140780.gumroad.com/l/cold-room-precooling-kit?utm_source=ivoryrsyc&amp;utm_medium=cold_storage_calculator">Get the $19 Cold Room &amp; Precooling Kit</a>
+<a class="btn alt" href="greenhouse-psychrometrics-calculator.html">Check room humidity on the psychrometric calculator</a>
+</div>
+
+<h2 id="math">Formulas</h2>
+<p><small><b>Transmission.</b> Q = U&middot;A&middot;&Delta;T for walls plus ceiling (outside temperature, plus the sun allowance on the ceiling) and for the floor (ground temperature). U = 1/(R<sub>s</sub> + t/k) with R<sub>s</sub> = 0.17 m&sup2;K/W for the two surface films, t the panel thickness and k its conductivity (PUR 0.023, XPS 0.030, EPS 0.037, glass wool 0.040 W/m&middot;K). Panel joints and the door add more, which the safety margin covers.</small></p>
+<p><small><b>Field heat.</b> Q = m&middot;c<sub>p</sub>&middot;(T<sub>in</sub> &minus; T<sub>room</sub>) per day, with c<sub>p</sub> = 0.837 + 3.349&middot;x<sub>w</sub> kJ/kg&middot;K (Siebel), x<sub>w</sub> the water fraction. Spread over the pull-down hours, so a 24 h pull-down adds the whole day's field heat at an even rate and a shorter one shows up as a higher peak.</small></p>
+<p><small><b>Respiration heat.</b> Q = stored mass &times; respiration rate (W per tonne) &times; 24 h. Living produce keeps breathing in storage, and the rate roughly doubles or triples for every 10 &deg;C, which is the main reason to cool fast. Rates in the table are at the listed storage temperature.</small></p>
+<p><small><b>Door air.</b> Air changes per day from the ASHRAE table for rooms above 0 &deg;C (by room volume, log-log interpolation), times the door-use factor. Q = V&middot;n&middot;&rho;&middot;(h<sub>out</sub> &minus; h<sub>in</sub>), with moist-air enthalpy h = 1.006&middot;T + w&middot;(2501 + 1.86&middot;T) kJ/kg and w from the Magnus saturation formula (over ice below 0 &deg;C). This counts the moisture that freezes onto the coil as well as the sensible heat.</small></p>
+<p><small><b>Internal.</b> Lights W &times; hours. People (272 &minus; 6&middot;T<sub>room</sub>) W each, the ASHRAE cold-room figure. Evaporator fan motors run 24 h. Forklifts and other machines by kW &times; hours.</small></p>
+<p><small><b>Equipment size.</b> Capacity = daily total &times; (1 + margin) / compressor run hours. Rooms near 0 &deg;C usually run 16 to 18 h to leave time for defrost. 1 US refrigeration ton = 3.517 kW; 1 Korean/Japanese refrigeration ton = 3,320 kcal/h = 3.86 kW; 1 kW = 860 kcal/h.</small></p>
+<p><small><b>Precooling.</b> T(t) = T<sub>m</sub> + (T<sub>0</sub> &minus; T<sub>m</sub>)&middot;0.5<sup>t/Z</sup>. Seven-eighths cooling time = 3Z. Time to a target T: Z&middot;log<sub>2</sub>[(T<sub>0</sub> &minus; T<sub>m</sub>)/(T &minus; T<sub>m</sub>)]. Heat removed = m&middot;c<sub>p</sub>&middot;(T<sub>0</sub> &minus; T<sub>end</sub>); the removal rate is highest at the start, m&middot;c<sub>p</sub>&middot;(T<sub>0</sub> &minus; T<sub>m</sub>)&middot;ln2/Z, which is what the cooler has to match. Vacuum cooling works by boiling water off the produce: water lost &asymp; c<sub>p</sub>&middot;&Delta;T / 2,480 kJ/kg, about 1 % of the weight for every 6 &deg;C. The Z defaults are rules of thumb for each method. Measure your own with a probe in the slowest box and enter it.</small></p>
+
+<h2 id="ex">Worked example</h2>
+<p id="ex1"></p>
+<p><small>This page gives a design estimate, the same kind a refrigeration contractor starts from. It does not replace the contractor's own calculation, which also covers refrigerant line losses, door heaters, defrost heat and local codes.</small></p>
+
+<footer>Made by Taegwan Lee for ShelfRadar. Crop values are starting points; your own cultivar, harvest maturity and packaging change them. Questions or corrections: use the contact link on the <a href="./">home page</a>. No phone calls; email only.</footer>
+
+<script>
+const DATA = {"items":[{"id":"apple","en":"Apple","ko":"사과","T":0,"rh":"90-95","water":84,"resp":10,"tf":-1.5,"life":"3-8 months (variety, CA)","methods":["room","forced","hydro"]},{"id":"asianpear","en":"Asian pear","ko":"배","T":0,"rh":"90-95","water":88,"resp":8,"tf":-1.6,"life":"4-6 months","methods":["room","forced"]},{"id":"grape","en":"Grape (table)","ko":"포도","T":0,"rh":"90-95","water":81,"resp":6,"tf":-2.0,"life":"1-3 months","methods":["forced"]},{"id":"peach","en":"Peach","ko":"복숭아","T":0,"rh":"90-95","water":89,"resp":15,"tf":-0.9,"life":"2-4 weeks","methods":["forced","hydro"]},{"id":"strawberry","en":"Strawberry","ko":"딸기","T":0,"rh":"90-95","water":91,"resp":45,"tf":-0.8,"life":"5-7 days","methods":["forced"]},{"id":"mandarin","en":"Mandarin / citrus","ko":"감귤","T":4,"rh":"90-95","water":87,"resp":15,"tf":-1.1,"life":"2-6 weeks","methods":["room","forced"]},{"id":"lettuce","en":"Head lettuce","ko":"결구상추","T":0,"rh":"98-100","water":95,"resp":35,"tf":-0.2,"life":"2-3 weeks","methods":["vacuum","forced"]},{"id":"napa","en":"Napa (Chinese) cabbage","ko":"배추","T":0,"rh":"95-100","water":95,"resp":20,"tf":-0.9,"life":"2-3 months","methods":["vacuum","forced","room"]},{"id":"cabbage","en":"Cabbage","ko":"양배추","T":0,"rh":"98-100","water":92,"resp":15,"tf":-0.9,"life":"3-6 weeks","methods":["room","forced","vacuum"]},{"id":"spinach","en":"Spinach","ko":"시금치","T":0,"rh":"95-100","water":93,"resp":50,"tf":-0.3,"life":"10-14 days","methods":["vacuum","hydro","ice"]},{"id":"broccoli","en":"Broccoli","ko":"브로콜리","T":0,"rh":"95-100","water":90,"resp":60,"tf":-0.6,"life":"10-14 days","methods":["ice","hydro","forced"]},{"id":"sweetcorn","en":"Sweet corn","ko":"단옥수수","T":0,"rh":"95-98","water":74,"resp":120,"tf":-0.6,"life":"5-8 days","methods":["hydro","ice","vacuum"]},{"id":"carrot","en":"Carrot (topped)","ko":"당근","T":0,"rh":"98-100","water":88,"resp":25,"tf":-1.4,"life":"4-6 months","methods":["hydro","room"]},{"id":"mushroom","en":"Mushroom","ko":"버섯","T":0,"rh":"95","water":91,"resp":78,"tf":-0.9,"life":"7-9 days","methods":["vacuum","forced"]},{"id":"onion","en":"Onion (dry)","ko":"양파","T":0,"rh":"65-70","water":89,"resp":8,"tf":-0.8,"life":"4-8 months","methods":["room"]},{"id":"garlic","en":"Garlic (dry)","ko":"마늘","T":-1,"rh":"60-70","water":61,"resp":8,"tf":-2.0,"life":"6-7 months","methods":["room"]},{"id":"potato","en":"Potato (table, cured)","ko":"감자","T":7,"rh":"95","water":79,"resp":18,"tf":-0.8,"life":"5-10 months","methods":["room","forced"]},{"id":"tomato","en":"Tomato (mature green)","ko":"토마토(녹숙)","T":12.5,"rh":"90-95","water":94,"resp":40,"tf":-0.5,"life":"1-3 weeks","methods":["forced","room"]},{"id":"cucumber","en":"Cucumber","ko":"오이","T":10,"rh":"95","water":96,"resp":35,"tf":-0.5,"life":"10-14 days","methods":["forced","hydro"]},{"id":"pepper","en":"Bell pepper","ko":"파프리카","T":7.5,"rh":"90-95","water":92,"resp":25,"tf":-0.7,"life":"2-3 weeks","methods":["forced","room"]}],"methods":{"room":{"en":"Room cooling (product stacked in the cold room)","ko":"공기냉각 (저장고 실내 냉각)","Z":8.0,"range":"7/8 cooling 20-72 h"},"forced":{"en":"Forced-air (pressure-differential) cooling","ko":"강제통풍·차압통풍 냉각","Z":1.5,"range":"7/8 cooling 1-10 h"},"hydro":{"en":"Hydrocooling (0-1 °C water)","ko":"냉수냉각","Z":0.25,"range":"7/8 cooling 10 min-1 h"},"ice":{"en":"Package or liquid icing","ko":"빙냉","Z":0.7,"range":"7/8 cooling about 1-3 h"},"vacuum":{"en":"Vacuum cooling (leafy crops)","ko":"진공냉각","Z":0.15,"range":"7/8 cooling 20-40 min"}},"ach24_table":{"_note":"Average air changes per 24 h from door openings and infiltration, rooms held above 0 °C, normal use. Classic ASHRAE Refrigeration Handbook table, converted from ft3 to m3. Heavy use: multiply by 2.","points":[[5.7,44],[14.2,26],[28.3,17.5],[56.6,12],[141.6,7.2],[283.2,4.9],[708,3.0],[1416,2.1],[2832,1.5]]},"insulation":{"pur":{"en":"Polyurethane (PUR/PIR) sandwich panel","k":0.023},"eps":{"en":"EPS (styrofoam) panel","k":0.037},"xps":{"en":"XPS board","k":0.03},"gw":{"en":"Glass wool (site-built)","k":0.04}}};
+const $ = id => document.getElementById(id);
+const v = id => { const x = parseFloat($(id).value); return isFinite(x) ? x : 0; };
+const f = (x, d) => x.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+const P = 101325;
+
+function pws(T) { return T >= 0 ? 610.94 * Math.exp(17.625 * T / (T + 243.04)) : 611.21 * Math.exp(22.587 * T / (T + 273.86)); }
+function hum(T, rh) { const pw = rh / 100 * pws(T); return 0.622 * pw / (P - pw); }
+function enth(T, rh) { const w = hum(T, rh); return 1.006 * T + w * (2501 + 1.86 * T); }
+function rho(T, rh) { const w = hum(T, rh); return P / (287.05 * (T + 273.15)) * (1 + w) / (1 + 1.6078 * w); }
+function cp(water) { return 0.837 + 3.349 * water / 100; }
+function ach24(V) {
+  const p = DATA.ach24_table.points;
+  if (V <= p[0][0]) return p[0][1];
+  if (V >= p[p.length - 1][0]) return p[p.length - 1][1] * Math.pow(p[p.length - 1][0] / V, 0.5);
+  for (let i = 1; i < p.length; i++) {
+    if (V <= p[i][0]) {
+      const t = (Math.log(V) - Math.log(p[i - 1][0])) / (Math.log(p[i][0]) - Math.log(p[i - 1][0]));
+      return Math.exp(Math.log(p[i - 1][1]) + t * (Math.log(p[i][1]) - Math.log(p[i - 1][1])));
+    }
+  }
+}
+function uValue(k, mm) { return 1 / (0.17 + mm / 1000 / k); }
+
+function load(o) {
+  const A_wc = 2 * (o.L + o.W) * o.H + o.L * o.W, A_f = o.L * o.W, V = o.L * o.W * o.H;
+  const U = uValue(o.k, o.thk);
+  const walls = U * (2 * (o.L + o.W) * o.H * (o.tOut - o.tIn) + o.L * o.W * (o.tOut + o.sun - o.tIn)) * 24 / 1000;
+  const floor = U * A_f * (o.tGnd - o.tIn) * 24 / 1000;
+  const c = cp(o.water);
+  const field = Math.max(0, o.mDay * 1000 * c * (o.tProd - o.tIn)) / 3600;
+  const resp = o.mSt * o.resp * 24 / 1000;
+  const n = ach24(V) * o.door;
+  const air = Math.max(0, V * n * rho(o.tIn, o.rhIn) * (enth(o.tOut, o.rhOut) - enth(o.tIn, o.rhIn))) / 3600;
+  const lights = o.lw * o.lh / 1000;
+  const people = o.pn * Math.max(0, 272 - 6 * o.tIn) * o.ph / 1000;
+  const fans = o.fan * 24 / 1000;
+  const other = o.fk * o.fh;
+  const rows = [
+    ['Walls and ceiling', walls], ['Floor', Math.max(0, floor)], ['Field heat of produce coming in', field],
+    ['Respiration heat of stored produce', resp], ['Door air exchange', air], ['Lights', lights],
+    ['People', people], ['Evaporator fans', fans], ['Forklift and other', other]];
+  const total = rows.reduce((s, r) => s + r[1], 0);
+  const cap = total * (1 + o.sf / 100) / o.run;
+  const fieldPeak = o.pull < 24 ? field * 24 / o.pull : field;
+  return {rows, total, cap, U, V, n, A_wc, c, fieldPeak, fieldAvg: field};
+}
+
+function precool(o) {
+  const Z = o.Z, d0 = o.t0 - o.tm;
+  const t78 = 3 * Z, T78 = o.tm + d0 / 8;
+  let tT = NaN;
+  if (o.tg > o.tm && o.tg < o.t0) tT = Z * Math.log2(d0 / (o.tg - o.tm));
+  const tEnd = isFinite(tT) ? Math.max(tT, 0) : t78;
+  const TEnd = o.tm + d0 * Math.pow(0.5, tEnd / Z);
+  const kWh = o.m * 1000 * o.c * (o.t0 - TEnd) / 3600;
+  const peak = o.m * 1000 * o.c * d0 * Math.LN2 / Z / 3600;
+  const avg = tEnd > 0 ? kWh / tEnd : 0;
+  const waterLoss = o.c * (o.t0 - TEnd) / 2480 * 100;
+  return {t78, T78, tT, tEnd, TEnd, kWh, peak, avg, waterLoss};
+}
+
+function hm(h) { if (!isFinite(h)) return '-'; if (h < 1) return f(h * 60, 0) + ' min'; const H = Math.floor(h), M = Math.round((h - H) * 60); return M === 60 ? (H + 1) + ' h' : H + ' h ' + (M ? M + ' min' : ''); }
+
+function crop() { return DATA.items.find(c => c.id === $('crop').value); }
+
+function runLoad() {
+  const c = crop();
+  const o = {L: v('rL'), W: v('rW'), H: v('rH'), k: DATA.insulation[$('ins').value].k, thk: v('thk'), sun: v('sun'),
+    tOut: v('tOut'), rhOut: v('rhOut'), tGnd: v('tGnd'), tIn: v('tIn'), rhIn: v('rhIn'), water: v('water'), resp: v('resp'),
+    mSt: v('mSt'), mDay: v('mDay'), tProd: v('tProd'), pull: Math.max(1, v('pull')), door: parseFloat($('door').value),
+    lw: v('lw'), lh: v('lh'), pn: v('pn'), ph: v('ph'), fan: v('fan'), fk: v('fk'), fh: v('fh'), run: Math.max(1, v('run')), sf: v('sf')};
+  const r = load(o);
+  $('oCap').textContent = f(r.cap, 1) + ' kW of refrigeration';
+  $('oCapSub').innerHTML = f(r.cap * 860, 0) + ' kcal/h &middot; ' + f(r.cap / 3.517, 2) + ' US RT &middot; ' + f(r.cap / 3.86, 2) + ' RT (Korea/Japan, 3,320 kcal/h)<br>Daily heat ' + f(r.total, 0) + ' kWh, run ' + f(o.run, 0) + ' h/day, margin ' + f(o.sf, 0) + ' %. Room ' + f(r.V, 0) + ' m&sup3;, panel U ' + f(r.U, 3) + ' W/m&sup2;K, ' + f(r.n, 1) + ' air changes a day, produce c<sub>p</sub> ' + f(r.c, 2) + ' kJ/kg&middot;K.';
+  const mx = Math.max(...r.rows.map(x => x[1]), 1e-9);
+  let h = '<tr><th>Load</th><th>Share</th><th>kWh/day</th></tr>';
+  r.rows.forEach(([n, q]) => { h += '<tr><td>' + n + '</td><td style="width:35%"><div class="bar" style="width:' + (q / mx * 100).toFixed(1) + '%"></div></td><td>' + f(q, 1) + '</td></tr>'; });
+  h += '<tr><td><b>Total</b></td><td></td><td><b>' + f(r.total, 1) + '</b></td></tr>';
+  $('oTab').innerHTML = h;
+  const notes = [];
+  const fieldShare = r.rows[2][1] / Math.max(r.total, 1e-9);
+  if (fieldShare > 0.4) notes.push('Field heat is ' + f(fieldShare * 100, 0) + ' % of the daily load. A storage room is built to hold temperature, not to pull it down: precool the produce first (part 2) and this room can be sized for the remaining load.');
+  if (o.pull < 24 && r.fieldAvg > 0) notes.push('Pulling the day\'s intake down in ' + f(o.pull, 0) + ' h means removing field heat at ' + f(r.fieldPeak / 24, 1) + ' kW while it lasts, on top of the other loads. Check that the coil and compressor can take that peak, or lengthen the pull-down.');
+  if (c && o.tIn < c.tf + 0.5) notes.push('Room temperature is within 0.5 K of the highest freezing point listed for ' + c.en.toLowerCase() + ' (' + c.tf + ' &deg;C). Coil air leaves colder than the room, so produce near the coil can freeze.');
+  if (c && o.tIn < c.T - 1.5 && c.T >= 4) notes.push(c.en + ' is chilling-sensitive. Below about ' + c.T + ' &deg;C it can develop pitting, browning or uneven ripening after it leaves the store.');
+  if (o.rhIn < 85 && c && parseFloat(c.rh) >= 90) notes.push('Most fresh produce wants 90 to 95 % RH or more. A large coil-to-room temperature difference dries the air; ask for a coil sized for a small TD (about 4 to 6 K) for long storage.');
+  $('oNote').innerHTML = notes.join('<br><br>');
+  return {o, r};
+}
+
+function runPre() {
+  const m = DATA.methods[$('pm').value];
+  const o = {Z: Math.max(0.02, v('pz')), m: v('pmass'), t0: v('pt0'), tm: v('ptm'), tg: v('ptg'), c: cp(v('water'))};
+  const r = precool(o);
+  $('oPre').textContent = '7/8 cooled in ' + hm(r.t78);
+  $('oPreSub').innerHTML = 'Produce reaches ' + f(r.T78, 1) + ' &deg;C at 3Z. ' + (isFinite(r.tT) ? 'Your target of ' + f(o.tg, 1) + ' &deg;C takes ' + hm(r.tT) + '.' : 'The target must sit between the medium temperature and the start temperature.');
+  let h = '<tr><th>Item</th><th>Value</th></tr>';
+  h += '<tr><td>Heat removed from the batch (to ' + f(r.TEnd, 1) + ' &deg;C)</td><td>' + f(r.kWh, 0) + ' kWh</td></tr>';
+  h += '<tr><td>Peak removal rate, first minutes</td><td>' + f(r.peak, 1) + ' kW (' + f(r.peak / 3.517, 1) + ' US RT)</td></tr>';
+  h += '<tr><td>Average rate over the cooling time</td><td>' + f(r.avg, 1) + ' kW</td></tr>';
+  if ($('pm').value === 'vacuum') h += '<tr><td>Water boiled off the produce</td><td>' + f(r.waterLoss, 1) + ' % of weight</td></tr>';
+  $('oPreTab').innerHTML = h;
+  drawPlot(o, r);
+  const notes = [];
+  const c = crop();
+  if (c && c.methods.indexOf($('pm').value) < 0) notes.push(m.en + ' is not one of the usual methods for ' + c.en.toLowerCase() + '. Usual: ' + c.methods.map(x => DATA.methods[x].en.split(' (')[0].toLowerCase()).join(', ') + '.');
+  if ($('pm').value === 'vacuum' && r.waterLoss > 3) notes.push('More than 3 % weight loss shows as wilting on leafy crops. Spray water on the produce before vacuum cooling, or use hydro-vacuum.');
+  if ($('pm').value === 'hydro' && c && ['strawberry', 'grape', 'mushroom', 'onion', 'garlic'].indexOf(c.id) >= 0) notes.push('Wetting ' + c.en.toLowerCase() + ' invites decay. Use cold air instead.');
+  if (o.tm < (c ? c.tf : -1)) notes.push('The cooling medium is colder than the freezing point of the crop. Fine for short forced-air runs if you stop on time, risky for long ones.');
+  if (r.peak > 0) notes.push('Sizing note: a precooler must remove about ' + f(r.peak, 0) + ' kW at the start of each batch. A storage room sized only for holding (part 1) is usually several times smaller.');
+  $('oPreNote').innerHTML = notes.join('<br><br>');
+  return {o, r};
+}
+
+function drawPlot(o, r) {
+  const W = 640, H = 240, L = 46, R = 14, T = 14, B = 34;
+  const tMax = Math.max(r.t78 * 1.25, isFinite(r.tT) ? r.tT * 1.1 : 0, 0.1);
+  const yMin = Math.min(o.tm, o.tg) - 1, yMax = o.t0 + 1;
+  const X = t => L + (W - L - R) * t / tMax, Y = T2 => T + (H - T - B) * (yMax - T2) / (yMax - yMin);
+  let pts = '';
+  for (let i = 0; i <= 80; i++) { const t = tMax * i / 80; pts += X(t).toFixed(1) + ',' + Y(o.tm + (o.t0 - o.tm) * Math.pow(0.5, t / o.Z)).toFixed(1) + ' '; }
+  let s = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#fbfdfb"/>';
+  for (let k = 0; k <= 4; k++) { const t = tMax * k / 4; s += '<line x1="' + X(t) + '" y1="' + T + '" x2="' + X(t) + '" y2="' + (H - B) + '" stroke="#e3ece5"/><text x="' + X(t) + '" y="' + (H - B + 16) + '" font-size="11" text-anchor="' + (k === 0 ? 'start' : k === 4 ? 'end' : 'middle') + '" fill="#4d5f52">' + hm(t) + '</text>'; }
+  for (let k = 0; k <= 4; k++) { const y = yMin + (yMax - yMin) * k / 4; s += '<text x="' + (L - 6) + '" y="' + (Y(y) + 4) + '" font-size="11" text-anchor="end" fill="#4d5f52">' + f(y, 0) + '</text>'; }
+  s += '<line x1="' + L + '" y1="' + Y(o.tm) + '" x2="' + (W - R) + '" y2="' + Y(o.tm) + '" stroke="#5b8fb9" stroke-dasharray="4 4"/><text x="' + (W - R) + '" y="' + (Y(o.tm) - 4) + '" font-size="11" text-anchor="end" fill="#2f5f85">medium ' + f(o.tm, 1) + ' &deg;C</text>';
+  s += '<polyline fill="none" stroke="#2f7d3c" stroke-width="2.5" points="' + pts + '"/>';
+  s += '<circle cx="' + X(r.t78) + '" cy="' + Y(r.T78) + '" r="4" fill="#b7791f"/><text x="' + (X(r.t78) - 6) + '" y="' + (Y(r.T78) - 10) + '" font-size="11" text-anchor="end" fill="#7a4f12">7/8 at ' + hm(r.t78) + '</text>';
+  if (isFinite(r.tT)) s += '<circle cx="' + X(r.tT) + '" cy="' + Y(o.tg) + '" r="4" fill="#a3361f"/><text x="' + (X(r.tT) - 6) + '" y="' + (Y(o.tg) + 16) + '" font-size="11" text-anchor="end" fill="#a3361f">target ' + f(o.tg, 1) + ' &deg;C</text>';
+  s += '<text x="12" y="' + (T + 8) + '" font-size="11" fill="#4d5f52">&deg;C</text>';
+  $('oPlot').innerHTML = s;
+}
+
+function fillCrop(first) {
+  const c = crop();
+  $('tIn').value = c.T; $('rhIn').value = parseFloat(c.rh); $('water').value = c.water; $('resp').value = c.resp;
+  $('cropInfo').innerHTML = c.en + ' (' + c.ko + '): store at ' + c.T + ' &deg;C, ' + c.rh + ' % RH, highest freezing point ' + c.tf + ' &deg;C, typical storage life ' + c.life + '. Usual precooling: ' + c.methods.map(x => DATA.methods[x].en.split(' (')[0].toLowerCase()).join(', ') + '.';
+  if (!first) { $('pm').value = c.methods[0]; fillMethod(); }
+  $('ptm').value = Math.max(c.T - 0.5, c.tf + 0.5);
+}
+
+function fillMethod() {
+  const m = DATA.methods[$('pm').value];
+  $('pz').value = m.Z;
+  $('pmInfo').textContent = m.en + ': default Z = ' + m.Z + ' h (' + m.range + '). Replace it with your own measured value when you have one.';
+}
+
+function init() {
+  DATA.items.forEach(c => { const op = document.createElement('option'); op.value = c.id; op.textContent = c.en + ' / ' + c.ko; $('crop').appendChild(op); });
+  Object.entries(DATA.insulation).forEach(([k, x]) => { const op = document.createElement('option'); op.value = k; op.textContent = x.en; $('ins').appendChild(op); });
+  Object.entries(DATA.methods).forEach(([k, x]) => { const op = document.createElement('option'); op.value = k; op.textContent = x.en; $('pm').appendChild(op); });
+  $('crop').value = 'apple'; $('pm').value = 'forced';
+  fillCrop(true); fillMethod();
+  $('crop').addEventListener('change', () => { fillCrop(false); update(); });
+  $('pm').addEventListener('change', () => { fillMethod(); update(); });
+  document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', update));
+  update();
+}
+
+function update() {
+  const a = runLoad(), b = runPre();
+  const share = a.r.rows[2][1] / Math.max(a.r.total, 1e-9) * 100;
+  $('ex1').innerHTML = 'With the numbers above: a ' + f(a.o.L, 1) + ' &times; ' + f(a.o.W, 1) + ' &times; ' + f(a.o.H, 1) + ' m room holding ' + f(a.o.mSt, 0) + ' t at ' + f(a.o.tIn, 1) + ' &deg;C and taking in ' + f(a.o.mDay, 1) + ' t a day at ' + f(a.o.tProd, 1) + ' &deg;C needs about ' + f(a.r.cap, 1) + ' kW (' + f(a.r.cap / 3.86, 1) + ' Korean RT). Field heat is ' + f(share, 0) + ' % of it. One ' + f(b.o.m, 1) + ' t batch by ' + DATA.methods[$('pm').value].en.split(' (')[0].toLowerCase() + ' with Z = ' + f(b.o.Z, 2) + ' h is 7/8 cooled in ' + hm(b.r.t78) + ', and the precooler has to remove about ' + f(b.r.peak, 0) + ' kW at the start.';
+}
+
+if (typeof document !== 'undefined') init();
+if (typeof module !== 'undefined') module.exports = {load, precool, ach24, cp, enth, uValue, DATA};
+</script>
+</body>
+</html>
