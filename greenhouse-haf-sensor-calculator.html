@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenhouse HAF Fan Layout &amp; Sensor Placement Calculator | ShelfRadar</title>
+<meta name="description" content="Free greenhouse calculator. Horizontal airflow (HAF) fan count, spacing and row layout for your house size, plus sensor placement and calibration checks: shielded aspirated air sensors, 0.1 mm leaf thermocouples, root-zone soil probes, SN ratio in dB and the 10x reference rule.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ivoryrsyc.github.io/greenhouse-haf-sensor-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="Greenhouse HAF Fan Layout &amp; Sensor Placement Calculator">
+<meta property="og:description" content="How many HAF fans, how far apart, one row or two, and where the temperature and soil sensors go. Free, runs in your browser.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/greenhouse-haf-sensor-calculator.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Greenhouse HAF Fan Layout &amp; Sensor Placement Calculator">
+<meta name="twitter:description" content="HAF fan count, spacing and rows for your house, plus sensor placement, SN ratio and calibration checks. Free, runs in your browser.">
+<meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Greenhouse HAF Fan Layout & Sensor Placement Calculator","url":"https://ivoryrsyc.github.io/greenhouse-haf-sensor-calculator.html","description":"Horizontal airflow fan layout for greenhouses (fan count, spacing, one or two opposed rows, end and side clearances, capacity) and a sensor placement and calibration guide: shielded aspirated air temperature, fine-wire leaf and glazing thermocouples, root-zone soil temperature depth, signal-to-noise ratio in dB and the 10x calibration reference rule.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Taegwan Lee"},"publisher":{"@type":"Organization","name":"ShelfRadar","url":"https://ivoryrsyc.github.io/"}}</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:700px;margin:0 auto;padding:16px;color:#1d2a20;line-height:1.5;background:#fff}
+h1{font-size:1.5rem;margin:.2em 0 .3em}
+h2{font-size:1.15rem;margin-top:1.8em;border-bottom:2px solid #cfe3d2;padding-bottom:4px}
+h3{font-size:1rem;margin:1.2em 0 .2em}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
+input,select{width:100%;font-size:16px;padding:10px;border:1px solid #9bb5a1;border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.out{background:#eef7ef;border:2px solid #2f7d3c;border-radius:12px;padding:14px;margin-top:18px}
+.big{font-size:1.7rem;font-weight:700;color:#1f5e2b}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid #dbe8dd;text-align:left;vertical-align:top}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.btn{display:block;text-align:center;background:#2f7d3c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:10px 0;border:0;font-size:16px;width:100%;cursor:pointer}
+.btn.alt{background:#fff;color:#2f7d3c;border:2px solid #2f7d3c}
+small{color:#4d5f52}
+footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
+.next{border:1px solid #d5dfd7;border-radius:14px;padding:18px;margin-top:22px;background:#fff;box-shadow:0 1px 3px rgba(20,40,25,.08)}
+.next .k{font-size:.8rem;font-weight:600;color:#4d5f52;text-transform:uppercase;letter-spacing:.04em}
+.next h3{margin:4px 0 6px;font-size:1.1rem}
+.next p{margin:0 0 12px;font-size:.95rem}
+.top{font-size:.9rem;margin:0 0 10px}
+.top a{color:#2f7d3c;margin-right:12px;display:inline-block}
+.toc{font-size:.92rem}
+.note{background:#fff8e6;border-left:4px solid #b7791f;padding:8px 10px;border-radius:6px;font-size:.92rem;margin-top:10px}
+.ok{color:#1f5e2b;font-weight:700}
+.bad{color:#a3361f;font-weight:700}
+.plan{width:100%;height:auto;margin-top:10px;border:1px solid #cfe3d2;border-radius:8px;background:#fbfdfb}
+ul.tight{margin:.3em 0;padding-left:1.2em}
+ul.tight li{margin:.2em 0}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="./">ShelfRadar home</a><a href="greenhouse-ventilation-solar-calculator.html">Ventilation &amp; solar calculator</a><a href="greenhouse-psychrometrics-calculator.html">Psychrometric calculator</a><a href="hydro-ec-calculator.html">Hydroponic EC calculator</a></nav>
+<h1>Greenhouse HAF Fan Layout &amp; Sensor Placement Calculator</h1>
+<p>Still air in a closed greenhouse stratifies. The top gets hot, the floor stays cold, and leaves sit wet in the corners long enough for botrytis to start. Horizontal airflow (HAF) fans keep the whole air mass turning slowly, and a climate computer can only steer what its sensors actually measure. This page does both jobs: part 1 lays out the fans for your house, part 2 checks where your sensors go and whether your calibration gear is good enough.</p>
+<p>The rules come from a bioenvironmental control engineering textbook (pp. 136-137 for HAF, pp. 226-227 for sensors). Where a number is a common field practice and not from the book, the page says so. It all runs in your browser and nothing is sent anywhere.</p>
+<p class="toc">Jump to: <a href="#haf">1. HAF fan layout</a> &middot; <a href="#sensor">2. Sensor placement</a> &middot; <a href="#sn">3. SN ratio</a> &middot; <a href="#cal">4. Calibration reference</a> &middot; <a href="#math">Rules used</a></p>
+
+<h2 id="haf">1. HAF fan layout</h2>
+<p>HAF fans hang above the crop and push air along the length of the house. Each fan picks up the stream from the one behind it, so they work as a chain spaced 20 to 40 m apart. A house up to 7 m wide gets one row down the middle. Anything wider gets two rows blowing in opposite directions, which turns the air in a long loop: down one side, across the end, back up the other. Keep the fans away from the side and end walls, and aim for about 0.5 m/s of air movement at the plants.</p>
+<div class="row3">
+<div><label for="hL">House length (m)</label><input id="hL" type="number" min="3" step="0.5" value="60"></div>
+<div><label for="hW">House width (m)</label><input id="hW" type="number" min="2" step="0.1" value="9.6"></div>
+<div><label for="hS">Fan spacing (m)</label><input id="hS" type="number" min="5" step="1" value="30"></div>
+</div>
+<div class="row3">
+<div><label for="hE">First fan from end wall (m)</label><input id="hE" type="number" min="0" step="0.5" value="3"></div>
+<div><label for="hV">Target air speed (m/s)</label><input id="hV" type="number" min="0.1" step="0.05" value="0.5"></div>
+<div><label for="hR">Capacity rule (m&sup3;/h per m&sup2;)</label><input id="hR" type="number" min="5" step="1" value="37"></div>
+</div>
+<p><small>Spacing: the book gives 20 to 40 m; 30 m is a middle value. The end-wall gap and the capacity rule are common practice, not from the book. 37 m&sup3;/h per m&sup2; of floor is the widely quoted 2 CFM per square foot.</small></p>
+<div class="out">
+<div class="big" id="oFans">-</div>
+<div id="oFansSub"></div>
+<table id="oHaf"></table>
+<svg class="plan" id="oPlan" viewBox="0 0 640 220" role="img" aria-label="Plan view of the greenhouse with HAF fan positions"></svg>
+<div class="note" id="oHafNote"></div>
+</div>
+
+<h2 id="sensor">2. Sensor placement check</h2>
+<p>A sensor reads its own temperature. The job is to make that the same as the air, leaf or soil you care about. Enter what you have installed and the page flags what will read wrong.</p>
+<h3>Air temperature and humidity</h3>
+<div class="row">
+<div><label for="sShield">Radiation shield</label><select id="sShield"><option value="2">Yes, white or reflective shield</option><option value="0">No shield, sensor in the open</option></select></div>
+<div><label for="sAsp">Forced aspiration (small fan pulling air past the sensor)</label><select id="sAsp"><option value="2">Yes</option><option value="0">No, passive only</option></select></div>
+</div>
+<div class="row">
+<div><label for="sCan">Crop canopy height (m)</label><input id="sCan" type="number" min="0" step="0.1" value="1.8"></div>
+<div><label for="sAir">Sensor height above floor (m)</label><input id="sAir" type="number" min="0" step="0.1" value="1.8"></div>
+</div>
+<h3>Leaf and glazing surface temperature</h3>
+<div class="row">
+<div><label for="sTc">Thermocouple wire diameter (mm)</label><input id="sTc" type="number" min="0.01" step="0.01" value="0.08"></div>
+<div><label for="sTcUse">Measuring</label><select id="sTcUse"><option value="leaf">Leaf surface</option><option value="glaz">Glazing (glass or film) surface</option></select></div>
+</div>
+<h3>Soil and root-zone temperature</h3>
+<div class="row">
+<div><label for="sSoil">Probe depth (cm)</label><input id="sSoil" type="number" min="0" step="1" value="15"></div>
+<div><label for="sArea">Growing area (m&sup2;), for station count</label><input id="sArea" type="number" min="1" step="10" value="576"></div>
+</div>
+<div class="out" id="oSensor"></div>
+
+<h2 id="sn">3. Signal-to-noise ratio</h2>
+<p>Noise is everything in the reading that is not the thing you are measuring: pickup from fan motors and lighting ballasts, a long unshielded cable, a loose ground. Measure the signal and the noise in the same units (mV, or the RMS of a steady reading) and the page converts them to decibels.</p>
+<div class="row">
+<div><label for="nS">Signal</label><input id="nS" type="number" min="0" step="any" value="40"></div>
+<div><label for="nN">Noise</label><input id="nN" type="number" min="0" step="any" value="0.4"></div>
+</div>
+<div class="out"><div class="big" id="oSN">-</div><div id="oSNsub"></div></div>
+
+<h2 id="cal">4. Calibration reference (10x rule)</h2>
+<p>Calibrate against a reference that is at least ten times more accurate than the sensor you are checking. A &plusmn;0.5 &deg;C greenhouse probe needs a reference good to &plusmn;0.05 &deg;C. With a weaker reference you are partly calibrating the reference's own error into the probe.</p>
+<div class="row3">
+<div><label for="cSen">Sensor tolerance (&plusmn;)</label><input id="cSen" type="number" min="0" step="any" value="0.5"></div>
+<div><label for="cRef">Reference uncertainty (&plusmn;)</label><input id="cRef" type="number" min="0" step="any" value="0.1"></div>
+<div><label for="cUnit">Unit</label><select id="cUnit"><option>&deg;C</option><option>% RH</option><option>ppm CO&#8322;</option><option>mS/cm</option><option>pH</option></select></div>
+</div>
+<div class="out"><div class="big" id="oCal">-</div><div id="oCalSub"></div></div>
+
+<div class="next">
+<div class="k">Printable kit, $19 one time</div>
+<h3>HydroMix Greenhouse Toolkit: HAF &amp; Sensor Kit</h3>
+<p>The same rules as a printable install and calibration SOP, a 40-line commissioning checklist (CSV, opens in Excel or Google Sheets), a calibration log with the 10x check built in, and a fan count table for 24 common house sizes. Print it, take it into the house, tick it off.</p>
+<a class="btn" id="ctaKit" href="https://5210279140780.gumroad.com/l/greenhouse-haf-sensor-kit?utm_source=ivoryrsyc&amp;utm_medium=haf_sensor_calculator">Get the $19 HAF &amp; Sensor Kit</a>
+<a class="btn alt" href="https://5210279140780.gumroad.com/l/hydromix-pro-v1-5?utm_source=ivoryrsyc&amp;utm_medium=haf_sensor_calculator">Mixing nutrients too? HydroMix Pro workbook</a>
+</div>
+
+<h2 id="math">Rules used</h2>
+<p><small><b>HAF layout</b> (textbook pp. 136-137): fans in series along the house length, 20 to 40 m apart. Width up to 7 m: one row on the center line. Wider than 7 m: two rows, each centered in its half of the house (a quarter of the width in from each side wall), blowing in opposite directions so the air circulates as a loop. Fans stay clear of side walls and end walls. Target air speed about 0.5 m/s at the crop. <b>Fan count</b> per row n = ceil((L &minus; 2e)/s), where e is the end-wall gap and s your spacing; the page then spreads the n fans evenly, so the actual spacing is (L &minus; 2e)/n and the last fan's throw ends e short of the far wall. <b>Capacity</b> (field practice, not from the book): total fan flow = floor area &times; 37 m&sup3;/h per m&sup2; (2 CFM/ft&sup2;); 1 m&sup3;/h = 0.5886 CFM. Fans move far more air than their rating because the jet drags surrounding air along with it, so check the 0.5 m/s with a hot-wire or vane anemometer at canopy height after you install, rather than trusting catalog numbers.</small></p>
+<p><small><b>Sensors</b> (textbook pp. 226-227): air temperature sensors need a radiation shield and forced aspiration, or sunlight and warm surfaces heat the sensor above the air. Leaf and glazing temperature by thermocouple with wire 0.1 mm or thinner, so the wire does not conduct heat to or from the junction and responds quickly. Soil temperature in the root zone at 10 to 20 cm. <b>SN ratio</b>: SN (dB) = 20&middot;log<sub>10</sub>(signal/noise), for amplitude quantities such as voltage. <b>Calibration</b>: the standard should be at least 10 times more accurate than the instrument being calibrated. The station count (one per 1000 m&sup2; and at least one per climate zone) and the "within 0.3 m of canopy height" check are common practice, not from the book.</small></p>
+
+<h2>Quick example</h2>
+<p>A 60 m by 9.6 m house is wider than 7 m, so it gets two rows. With a 3 m gap at each end and 30 m spacing, each row needs 2 fans, actually 27 m apart: 4 fans in total. The 576 m&sup2; floor calls for about 21,300 m&sup3;/h of HAF capacity, so about 5,330 m&sup3;/h (3,140 CFM) per fan. A thermocouple of 40 mV signal with 0.4 mV of noise has an SN ratio of 40 dB.</p>
+
+<footer><p>Built by ShelfRadar. The textbook rules are design starting points; walk the house with an anemometer and a reference thermometer before you trust any of it. Questions or a wrong number? <a href="mailto:hello@getshelfradar.com?subject=HAF%20and%20sensor%20calculator">Email us</a>.</p></footer>
+
+<script>
+var HAF = (function(){
+ function ceil(x){return Math.ceil(x - 1e-9);}
+ function layout(L, W, s, e, rate){
+  var rows = W > 7 ? 2 : 1;
+  var run = L - 2*e;
+  var perRow = run > 0 ? Math.max(1, ceil(run / s)) : 1;
+  var actual = run > 0 ? run / perRow : 0;
+  var rowY = rows === 1 ? [W/2] : [W/4, 3*W/4];
+  var fans = [];
+  for (var r = 0; r < rows; r++) {
+   for (var i = 0; i < perRow; i++) {
+    var x = r === 0 ? e + i*actual : L - e - i*actual;
+    fans.push({row: r+1, x: x, y: rowY[r], dir: r === 0 ? 1 : -1});
+   }
+  }
+  var total = perRow * rows;
+  var area = L * W;
+  var flow = area * rate;
+  return {rows: rows, perRow: perRow, total: total, actual: actual, run: run, rowY: rowY,
+   sideGap: rowY[0], area: area, flow: flow, perFan: flow / total, fans: fans};
+ }
+ function snDb(sig, noise){ return 20 * Math.log10(sig / noise); }
+ function snRatioFromDb(db){ return Math.pow(10, db / 20); }
+ function calRatio(sensorTol, refTol){ return sensorTol / refTol; }
+ return {layout: layout, snDb: snDb, snRatioFromDb: snRatioFromDb, calRatio: calRatio};
+})();
+if (typeof module !== 'undefined') { module.exports = HAF; }
+
+if (typeof document !== 'undefined') {(function(){
+ function $(id){return document.getElementById(id);}
+ function v(id){var x = parseFloat($(id).value); return isFinite(x) ? x : NaN;}
+ function f(x, d){return x.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});}
+ function tr(a, b){return '<tr><td>' + a + '</td><td>' + b + '</td></tr>';}
+ var OK = '<span class="ok">OK</span> ', BAD = '<span class="bad">Fix</span> ';
+
+ function calcHaf(){
+  var L = v('hL'), W = v('hW'), s = v('hS'), e = v('hE'), sp = v('hV'), rate = v('hR');
+  if (!(L > 0 && W > 0 && s > 0 && e >= 0 && rate > 0)) { $('oFans').textContent = 'Enter positive numbers'; return; }
+  var r = HAF.layout(L, W, s, e, rate);
+  $('oFans').textContent = r.total + (r.total === 1 ? ' fan' : ' fans') + ' in ' + r.rows + (r.rows === 1 ? ' row' : ' rows');
+  $('oFansSub').innerHTML = r.rows === 1
+   ? 'Width ' + f(W,1) + ' m is 7 m or less: one row on the center line.'
+   : 'Width ' + f(W,1) + ' m is over 7 m: two rows blowing in opposite directions, ' + f(r.rowY[0],2) + ' m in from each side wall.';
+  var pos = r.fans.filter(function(x){return x.row === 1;}).map(function(x){return f(x.x,1);}).join(', ');
+  var html = tr('Fans per row', r.perRow)
+   + tr('Actual spacing along the row', r.perRow > 1 ? f(r.actual,1) + ' m' : 'single fan')
+   + tr('Row 1 fan positions from the west end', pos + ' m, blowing east')
+   + (r.rows === 2 ? tr('Row 2 fan positions from the west end', r.fans.filter(function(x){return x.row === 2;}).map(function(x){return f(x.x,1);}).join(', ') + ' m, blowing west') : '')
+   + tr('Floor area', f(r.area,0) + ' m&sup2;')
+   + tr('Total HAF capacity', f(r.flow,0) + ' m&sup3;/h (' + f(r.flow*0.5886,0) + ' CFM)')
+   + tr('Capacity per fan', f(r.perFan,0) + ' m&sup3;/h (' + f(r.perFan*0.5886,0) + ' CFM)')
+   + tr('Air speed to check at canopy', f(sp,2) + ' m/s');
+  $('oHaf').innerHTML = html;
+  var notes = [];
+  if (s < 20 || s > 40) notes.push(BAD + 'Spacing ' + f(s,0) + ' m is outside the 20 to 40 m range in the book. Closer wastes fans; farther lets the stream die before the next fan picks it up.');
+  if (r.perRow > 1 && r.actual > 40) notes.push(BAD + 'Even spacing works out to ' + f(r.actual,1) + ' m, over 40 m. Add a fan per row.');
+  if (r.run <= 0) notes.push(BAD + 'The end-wall gaps use up the whole length. Shorten the gap.');
+  if (e < 1) notes.push(BAD + 'A fan closer than about 1 m to the end wall blows into the wall instead of along the house.');
+  if (r.sideGap < 1) notes.push(BAD + 'The row sits within 1 m of the side wall. Wall friction and cold glazing will eat the stream.');
+  if (sp > 1) notes.push(BAD + 'Above about 1 m/s at the leaves, plants start to dry and close their stomata. The book target is around 0.5 m/s.');
+  if (sp < 0.2) notes.push(BAD + 'Below about 0.2 m/s the air at the leaf barely moves; humid pockets will stay.');
+  if (!notes.length) notes.push(OK + 'Layout is inside the textbook rules. Hang fans above the crop, level, and all pointing straight down the row.');
+  $('oHafNote').innerHTML = notes.join('<br>');
+  drawPlan(L, W, r);
+ }
+
+ function drawPlan(L, W, r){
+  var pad = 24, vw = 640, sc = Math.min((vw - 2*pad)/L, 300/W);
+  var w = L*sc, h = W*sc, vh = h + 2*pad, ox = (vw - w)/2, oy = pad;
+  $('oPlan').setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
+  var svg = '<rect x="' + ox + '" y="' + oy + '" width="' + w + '" height="' + h + '" fill="#fff" stroke="#2f7d3c" stroke-width="2"/>';
+  r.rowY.forEach(function(y){
+   svg += '<line x1="' + ox + '" x2="' + (ox + w) + '" y1="' + (oy + y*sc) + '" y2="' + (oy + y*sc) + '" stroke="#cfe3d2" stroke-dasharray="4 4"/>';
+  });
+  r.fans.forEach(function(fn){
+   var cx = ox + fn.x*sc, cy = oy + fn.y*sc, d = fn.dir;
+   svg += '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#2f7d3c"/>'
+    + '<path d="M' + (cx + d*8) + ' ' + cy + ' l' + (d*18) + ' 0 m' + (-d*6) + ' -5 l' + (d*6) + ' 5 l' + (-d*6) + ' 5" stroke="#2f7d3c" stroke-width="2" fill="none"/>';
+  });
+  svg += '<text x="' + ox + '" y="' + (oy - 6) + '" font-size="11" fill="#4d5f52">' + f(L,1) + ' m &times; ' + f(W,1) + ' m, plan view</text>';
+  $('oPlan').innerHTML = svg;
+ }
+
+ function calcSensor(){
+  var out = [];
+  var shield = $('sShield').value === '2', asp = $('sAsp').value === '2';
+  if (shield && asp) out.push(OK + 'Air sensor is shielded and aspirated. Mount the box in moving air between two HAF fans, not in a fan jet and not in a dead corner.');
+  else {
+   if (!shield) out.push(BAD + 'No radiation shield. On a sunny day an open sensor can read several degrees above the air and the climate computer will over-vent.');
+   if (!asp) out.push(BAD + 'No forced aspiration. Inside a shield the air goes stale and warms up. Add a small fan that pulls air across the sensor.');
+  }
+  var can = v('sCan'), air = v('sAir');
+  if (isFinite(can) && isFinite(air)) {
+   var dz = Math.abs(air - can);
+   out.push((dz <= 0.3 ? OK : BAD) + (dz < 0.005 ? 'Sensor is at canopy height.' : 'Sensor is ' + f(dz,2) + ' m ' + (air > can ? 'above' : 'below') + ' the canopy.') + ' Keep it within about 0.3 m of the canopy and raise it as the crop grows (common practice).');
+  }
+  var tc = v('sTc'), use = $('sTcUse').value;
+  if (tc > 0) out.push((tc <= 0.1 ? OK : BAD) + 'Thermocouple wire ' + f(tc,2) + ' mm. The book limit for ' + (use === 'leaf' ? 'leaf' : 'glazing') + ' surface work is 0.1 mm. '
+   + (tc <= 0.1 ? (use === 'leaf' ? 'Touch the junction to the underside of a sunlit, fully expanded leaf without piercing it.' : 'Tape the junction flat to the inner surface and shade it with a small piece of reflective tape.')
+   : 'Thicker wire carries heat along itself and reads slow and wrong. Use 0.1 mm or finer (type T is common).'));
+  var sd = v('sSoil');
+  if (isFinite(sd)) out.push((sd >= 10 && sd <= 20 ? OK : BAD) + 'Soil probe at ' + f(sd,0) + ' cm. The root zone target is 10 to 20 cm. '
+   + (sd < 10 ? 'Shallower than 10 cm the probe follows the air and the sun, not the roots.' : (sd > 20 ? 'Deeper than 20 cm it lags the root zone by hours.' : 'Bury it horizontally, between plants, away from the drip emitter.')));
+  var area = v('sArea');
+  if (area > 0) {
+   var st = Math.max(1, Math.ceil(area / 1000 - 1e-9));
+   out.push('Plan at least <b>' + st + '</b> air station' + (st > 1 ? 's' : '') + ' for ' + f(area,0) + ' m&sup2; (one per 1000 m&sup2;, and at least one per climate zone; common practice).');
+  }
+  $('oSensor').innerHTML = out.join('<br>');
+ }
+
+ function calcSN(){
+  var s = v('nS'), n = v('nN');
+  if (!(s > 0 && n > 0)) { $('oSN').textContent = 'Enter signal and noise above zero'; $('oSNsub').textContent = ''; return; }
+  var db = HAF.snDb(s, n), pct = 100 * n / s;
+  $('oSN').textContent = f(db,1) + ' dB';
+  var verdict = db >= 40 ? 'Noise is a small part of the reading.' : (db >= 20 ? 'Usable, but average several readings or shorten and shield the cable.' : 'Noise is a large share of the reading. Fix wiring and grounding before you trust it.');
+  $('oSNsub').innerHTML = 'Signal is ' + f(s/n,1) + ' times the noise; noise is ' + f(pct,2) + '% of the signal. ' + verdict + ' Every 20 dB is a factor of 10 in amplitude.';
+ }
+
+ function calcCal(){
+  var a = v('cSen'), b = v('cRef'), u = $('cUnit').value;
+  if (!(a > 0 && b > 0)) { $('oCal').textContent = 'Enter both tolerances above zero'; $('oCalSub').textContent = ''; return; }
+  var ratio = HAF.calRatio(a, b);
+  $('oCal').innerHTML = f(ratio,1) + ' : 1 ' + (ratio >= 10 - 1e-9 ? '<span class="ok">passes 10x</span>' : '<span class="bad">below 10x</span>');
+  $('oCalSub').innerHTML = 'For a &plusmn;' + a + ' ' + u + ' sensor the reference must be &plusmn;' + f(a/10, 3) + ' ' + u + ' or better. '
+   + (ratio >= 10 - 1e-9 ? 'This reference is good enough.' : 'This one is ' + f(10/ratio,1) + ' times too coarse. Send the reference out for calibration, borrow a better one, or accept a wider tolerance on the sensor.');
+ }
+
+ function calc(){calcHaf(); calcSensor(); calcSN(); calcCal();}
+ document.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input', calc); x.addEventListener('change', calc);});
+ calc();
+})();}
+</script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poultry Barn Ventilation &amp; Heat Stress Calculator: Broiler and Layer Fans, Cooling Pads | ShelfRadar</title>
+<meta name="description" content="Free calculator for broiler and layer houses. Target temperature by bird age, heat stress band, airflow in m3/h per kg of bird, fan count at 3.2 mmAq (0.125 in.) static pressure, inlet area, tunnel air speed and an evaporative cooling pad check. No signup.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ivoryrsyc.github.io/poultry-barn-ventilation-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="Poultry Barn Ventilation &amp; Heat Stress Calculator">
+<meta property="og:description" content="How many fans does your broiler or layer house need at 3.2 mmAq, and will the cooling pads bring the air back into range? Free, runs in your browser.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/poultry-barn-ventilation-calculator.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Poultry Barn Ventilation &amp; Heat Stress Calculator">
+<meta name="twitter:description" content="Bird temperature bands, airflow per kg, fan count at 3.2 mmAq and a cooling pad check for broiler and layer houses. Free, runs in your browser.">
+<meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Poultry Barn Ventilation & Heat Stress Calculator","url":"https://ivoryrsyc.github.io/poultry-barn-ventilation-calculator.html","description":"Target temperature and heat stress band for laying hens and broilers by age, ventilation airflow in m3/h per kg of live weight, exhaust fan count at 3.2 mmAq (0.125 in. water) static pressure, inlet area, tunnel air speed and an evaporative cooling pad check with outlet temperature, pad area and water use.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Taegwan Lee"}}</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:16px;color:#1d2a20;line-height:1.5;background:#fff}
+h1{font-size:1.5rem;margin:.2em 0 .3em}
+h2{font-size:1.15rem;margin-top:1.8em;border-bottom:2px solid #cfe3d2;padding-bottom:4px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
+input,select{width:100%;font-size:16px;padding:10px;border:1px solid #9bb5a1;border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.out{background:#eef7ef;border:2px solid #2f7d3c;border-radius:12px;padding:14px;margin-top:18px}
+.big{font-size:1.7rem;font-weight:700;color:#1f5e2b}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid #dbe8dd;text-align:left;vertical-align:top}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.grid td,.grid th{text-align:right;font-variant-numeric:tabular-nums;font-size:.9rem}
+.grid td:first-child,.grid th:first-child{text-align:left}
+.btn{display:block;text-align:center;background:#2f7d3c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:10px 0;border:0;font-size:16px;width:100%;cursor:pointer}
+.btn.alt{background:#fff;color:#2f7d3c;border:2px solid #2f7d3c}
+.btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:.9rem;margin:8px 0}
+small{color:#4d5f52}
+footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
+.next{border:1px solid #d5dfd7;border-radius:14px;padding:18px;margin-top:16px;background:#fff;box-shadow:0 1px 3px rgba(20,40,25,.08)}
+.next .k{font-size:.8rem;font-weight:600;color:#4d5f52;text-transform:uppercase;letter-spacing:.04em}
+.next h3{margin:4px 0 6px;font-size:1.1rem}
+.next p{margin:0 0 12px;font-size:.95rem}
+.next .btn{margin:6px 0 0}
+.top{font-size:.9rem;margin:0 0 10px}
+.top a{color:#2f7d3c;margin-right:12px;display:inline-block}
+.toc{font-size:.92rem}
+.note{background:#fff8e6;border-left:4px solid #b7791f;padding:8px 10px;border-radius:6px;font-size:.92rem;margin-top:10px}
+.scroll{overflow-x:auto}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.95rem}
+.s-cold{background:#e3eefb;color:#1d4f86}
+.s-cool{background:#eaf3fb;color:#2b5f8f}
+.s-ok{background:#dff1e2;color:#1f5e2b}
+.s-warm{background:#fff1d6;color:#8a5a00}
+.s-hot{background:#ffe0cc;color:#9a3a00}
+.s-danger{background:#fbd5d5;color:#8f1010}
+.hint{font-size:.85rem;color:#4d5f52;margin:4px 0 0}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="./">ShelfRadar home</a><a href="greenhouse-ventilation-solar-calculator.html">Greenhouse ventilation</a><a href="greenhouse-psychrometrics-calculator.html">Psychrometric calculator</a><a href="greenhouse-btu-calculator.html">Greenhouse BTU calculator</a></nav>
+
+<h1>Poultry Barn Ventilation &amp; Heat Stress Calculator</h1>
+<p>Laying hens do best between 13 and 24&nbsp;&deg;C and start dying at 38&nbsp;&deg;C. Broiler chicks need 34&ndash;36&nbsp;&deg;C in the first week, and from week 3 to week 8 the target drops to 20&ndash;25&nbsp;&deg;C. This page takes your flock size and weight, works out how much air the house has to move, and turns that into a fan count at 3.2&nbsp;mmAq (0.125&nbsp;in. of water), the static pressure most barn fans are rated at. The last section checks whether your cooling pads can pull hot outside air back into the birds&rsquo; range.</p>
+<p class="toc">Jump to: <a href="#birds">1. Birds &amp; temperature</a> &middot; <a href="#air">2. Airflow</a> &middot; <a href="#fans">3. Fans at 3.2&nbsp;mmAq</a> &middot; <a href="#pad">4. Cooling pad check</a> &middot; <a href="#math">Formulas</a></p>
+
+<h2 id="birds">1. Birds &amp; temperature</h2>
+<div class="row">
+<div><label for="bird">Bird type</label>
+<select id="bird"><option value="layer">Laying hens</option><option value="broiler" selected>Broilers</option></select></div>
+<div id="ageBox"><label for="age">Broiler age (weeks)</label>
+<select id="age"><option value="1">Week 1 (brooding)</option><option value="2">Week 2</option><option value="3">Week 3</option><option value="4">Week 4</option><option value="5">Week 5</option><option value="6" selected>Week 6</option><option value="7">Week 7</option><option value="8">Week 8</option></select></div>
+</div>
+<div class="row">
+<div><label for="count">Number of birds</label><input id="count" type="number" min="1" step="100" value="20000"></div>
+<div><label for="wt">Average live weight (kg)</label><input id="wt" type="number" min="0.03" step="0.05" value="2.95">
+<p class="hint" id="wtHint"></p></div>
+</div>
+<div class="row">
+<div><label for="tin">Temperature at bird height (&deg;C)</label><input id="tin" type="number" step="0.5" value="31"></div>
+<div><label for="rhin">Relative humidity in the house (%)</label><input id="rhin" type="number" min="1" max="100" step="1" value="65"></div>
+</div>
+<div class="out">
+<div>Target range: <span class="big" id="oBand"></span></div>
+<p style="margin:8px 0 0"><span class="badge" id="oStatus"></span></p>
+<p id="oStatusText" style="margin:8px 0 0"></p>
+<div class="note" id="oHumid" hidden></div>
+</div>
+
+<h2 id="air">2. Airflow</h2>
+<p>Ventilation for poultry is sized per kilogram of live weight, because heat and moisture come off the birds in rough proportion to their mass. Pick the weather you are sizing for. For fan sizing, use the hottest week.</p>
+<div class="row">
+<div><label for="season">Weather</label>
+<select id="season">
+<option value="0.75">Cold weather minimum: 0.75 m&sup3;/h per kg</option>
+<option value="2.5">Mild (spring, autumn): 2.5 m&sup3;/h per kg</option>
+<option value="5" selected>Hot weather maximum: 5 m&sup3;/h per kg</option>
+<option value="custom">Your own rate</option>
+</select></div>
+<div><label for="rate">Rate (m&sup3;/h per kg)</label><input id="rate" type="number" min="0.1" step="0.05" value="5"></div>
+</div>
+<div class="out">
+<div>Airflow needed: <span class="big" id="oQ"></span></div>
+<table id="oAir"></table>
+</div>
+
+<h2 id="fans">3. Fans at 3.2&nbsp;mmAq</h2>
+<p>Fan makers and test labs list airflow at several static pressures. Use the figure at 0.125&nbsp;in. of water (31&nbsp;Pa, 3.2&nbsp;mmAq). At 0&nbsp;Pa a fan looks bigger than it will be in a closed house pulling air through inlets or pads.</p>
+<div class="row">
+<div><label for="fanPreset">Fan size</label>
+<select id="fanPreset">
+<option value="17000">36 in. (910 mm) box fan, about 17,000 m&sup3;/h</option>
+<option value="36000" selected>50 in. (1270 mm) box fan, about 36,000 m&sup3;/h</option>
+<option value="42000">54 in. (1370 mm) cone fan, about 42,000 m&sup3;/h</option>
+<option value="custom">Your fan&rsquo;s rating</option>
+</select></div>
+<div><label for="fanQ">Airflow per fan at 3.2 mmAq (m&sup3;/h)</label><input id="fanQ" type="number" min="100" step="500" value="36000"></div>
+</div>
+<div class="row3">
+<div><label for="len">House length (m)</label><input id="len" type="number" min="1" step="1" value="120"></div>
+<div><label for="wid">Width (m)</label><input id="wid" type="number" min="1" step="0.5" value="15"></div>
+<div><label for="hgt">Average height (m)</label><input id="hgt" type="number" min="1" step="0.1" value="3"></div>
+</div>
+<div class="row">
+<div><label for="alpha">Inlet discharge coefficient &alpha;</label><input id="alpha" type="number" min="0.3" max="1" step="0.01" value="0.63"></div>
+<div><label for="inletA">Inlet area you have now (m&sup2;, optional)</label><input id="inletA" type="number" min="0" step="0.5" placeholder="leave blank to skip"></div>
+</div>
+<div class="out">
+<div>Fans to install: <span class="big" id="oFans"></span></div>
+<table id="oFanT"></table>
+<div class="note" id="oFanNote"></div>
+</div>
+
+<h2 id="pad">4. Cooling pad check</h2>
+<p>A wet pad can only cool air toward the outside wet-bulb temperature. On a dry day that is a big drop. On a humid day it is a small one, and the air comes off the pad close to saturated, which makes it harder for birds to lose heat by panting.</p>
+<div class="row3">
+<div><label for="tout">Outside air (&deg;C)</label><input id="tout" type="number" step="0.5" value="34"></div>
+<div><label for="rhout">Outside RH (%)</label><input id="rhout" type="number" min="1" max="100" step="1" value="45"></div>
+<div><label for="elev">Elevation (m)</label><input id="elev" type="number" step="10" value="50"></div>
+</div>
+<div class="row">
+<div><label for="padType">Pad</label>
+<select id="padType">
+<option value="100">100 mm (4 in.) cellulose: 72% at up to 1.25 m/s</option>
+<option value="150" selected>150 mm (6 in.) cellulose: 78% at up to 1.75 m/s</option>
+<option value="custom">Your own numbers</option>
+</select></div>
+<div class="row">
+<div><label for="eff">Saturation efficiency (%)</label><input id="eff" type="number" min="10" max="100" step="1" value="78"></div>
+<div><label for="face">Max face velocity (m/s)</label><input id="face" type="number" min="0.2" step="0.05" value="1.75"></div>
+</div>
+</div>
+<div><label for="padA">Pad area you have now (m&sup2;, optional)</label><input id="padA" type="number" min="0" step="1" placeholder="leave blank to skip"></div>
+<div class="out">
+<div>Air off the pad: <span class="big" id="oPadT"></span></div>
+<p style="margin:8px 0 0"><span class="badge" id="oPadStatus"></span></p>
+<table id="oPadTab"></table>
+<div class="note" id="oPadNote"></div>
+</div>
+
+<div class="next">
+<div class="k">For poultry growers, $19 one time</div>
+<h3>Poultry Barn Ventilation Kit</h3>
+<p>The same math in an offline spreadsheet: one tab per house, so you can size fans and pads for each flock without opening a browser in the barn. It comes with a printable fan and pad checklist for the walk-through before summer.</p>
+<a class="btn" href="https://5210279140780.gumroad.com/l/poultry-barn-vent-kit?utm_source=ivoryrsyc&amp;utm_medium=poultry_vent_calculator">Get the $19 Ventilation Kit</a>
+</div>
+
+<div class="next">
+<div class="k">For farm and poultry-supply stores, $39 one time</div>
+<h3>ShelfRadar audit</h3>
+<p>Sell barn fans, cooling pads, brooders or drinkers on Shopify? The audit compares your store with one competitor: what sold out, what came back in stock and what changed price. The first 10 rows are free by <a href="mailto:hello@getshelfradar.com?subject=Free%2010-row%20ShelfRadar%20sample">email</a>.</p>
+<a class="btn alt" href="https://5210279140780.gumroad.com/l/shelf-radar-audit?utm_source=ivoryrsyc&amp;utm_medium=poultry_vent_calculator">Get the $39 ShelfRadar audit</a>
+</div>
+
+<h2 id="math">Formulas used</h2>
+<p><small><b>Temperature bands</b> (Bioenvironment Control Engineering, pp. 114&ndash;115): laying hens 13&ndash;24&nbsp;&deg;C, with 38&nbsp;&deg;C and above treated as a danger to life. Broilers 34&ndash;36&nbsp;&deg;C while brooding (week 1) and 20&ndash;25&nbsp;&deg;C while growing (weeks 3&ndash;8). Week 2 is shown as 28&ndash;32&nbsp;&deg;C, a step between the two that is common practice, not a book figure. The status label reads: more than 3&nbsp;&deg;C below the range is &ldquo;too cold&rdquo;, up to 6&nbsp;&deg;C above it is &ldquo;warm&rdquo;, beyond that is &ldquo;heat stress&rdquo;, and 38&nbsp;&deg;C or more is &ldquo;danger&rdquo; for any age.</small></p>
+<p><small><b>Live weight by age</b> is a rounded mixed-sex figure for a modern fast-growing broiler at the end of each week (0.19, 0.49, 0.97, 1.6, 2.3, 2.95, 3.6 and 4.2&nbsp;kg for weeks 1&ndash;8). Type your own weigh-scale average over it. Laying hens default to 1.8&nbsp;kg.</small></p>
+<p><small><b>Airflow</b>: Q = N&middot;W&middot;r, with N birds, W average kg and r in m&sup3;/h per kg. The three presets (0.75, 2.5 and 5&nbsp;m&sup3;/h per kg) sit inside the usual ranges for cold-weather minimum and hot-weather maximum ventilation. 1&nbsp;m&sup3;/s = 3600&nbsp;m&sup3;/h = 2118.88&nbsp;CFM.</small></p>
+<p><small><b>Fans and inlets</b> (section 2.3, forced ventilation): v = &radic;((2g/&gamma;)&middot;&Delta;P) and Q = &alpha;&middot;A&middot;v, with &Delta;P in mmAq (1&nbsp;mmAq = 1&nbsp;kgf/m&sup2; = 9.807&nbsp;Pa) and &gamma; the specific weight of the house air in kgf/m&sup3;, &gamma; = 1.293&middot;273.15/(273.15 + t)&middot;P/101325. Inlet area for the design flow at 3.2&nbsp;mmAq is A = Q/(&alpha;&middot;v). For an inlet area you already have, the pressure the fans must pull is &Delta;P = &gamma;&middot;(Q/&alpha;A)&sup2;/2g. Fan count = Q / (one fan&rsquo;s airflow at 3.2&nbsp;mmAq), rounded up. Tunnel air speed = Q / (width &times; height); a full air change takes house volume / Q.</small></p>
+<p><small><b>Cooling pad</b>: outlet temperature t<sub>2</sub> = t<sub>1</sub> &minus; &eta;&middot;(t<sub>1</sub> &minus; t<sub>wb</sub>). Wet-bulb comes from the ASHRAE adiabatic saturation equation, saturation pressure from Hyland&ndash;Wexler, and station pressure from elevation, P = 101325&middot;(1 &minus; 2.25577&times;10<sup>&minus;5</sup>&middot;z)<sup>5.2559</sup>. Enthalpy is held constant across the pad to get the outlet humidity ratio W<sub>2</sub> = (h<sub>1</sub> &minus; 1.006&middot;t<sub>2</sub>)/(2501 + 1.86&middot;t<sub>2</sub>). Water evaporated = dry-air mass flow &times; (W<sub>2</sub> &minus; W<sub>1</sub>); bleed-off and splash are extra. Pad area = Q / face velocity.</small></p>
+
+<h2>Quick example</h2>
+<p id="example">20,000 broilers at week 6 weigh about 2.95&nbsp;kg each, 59&nbsp;tonnes in all. At 5&nbsp;m&sup3;/h per kg that is 295,000&nbsp;m&sup3;/h (82&nbsp;m&sup3;/s, about 174,000&nbsp;CFM), or nine 50&nbsp;in. fans rated 36,000&nbsp;m&sup3;/h at 3.2&nbsp;mmAq. In a 15&nbsp;m by 3&nbsp;m tunnel that moves air at 1.8&nbsp;m/s. On a 34&nbsp;&deg;C, 45% RH afternoon, 150&nbsp;mm pads at 78% bring the air down to about 26&nbsp;&deg;C, which is still above the 20&ndash;25&nbsp;&deg;C target, and they need about 47&nbsp;m&sup2; of face area.</p>
+
+<footer><a href="./">ShelfRadar</a> by Taegwan Lee, horticulture student in Korea &middot; <a href="greenhouse-ventilation-solar-calculator.html">Greenhouse ventilation calculator</a> &middot; <a href="greenhouse-psychrometrics-calculator.html">Psychrometric calculator</a> &middot; questions: <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a><br><small>This page gives first-pass numbers. Check fan ratings against the maker&rsquo;s sheet, and watch the birds: panting, wings held out and birds crowding the walls mean the house is too hot whatever the thermometer says.</small></footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var G = 9.80665, ALPHA_DEFAULT = 0.63, DP_DESIGN = 3.2, CFM_PER_M3S = 2118.88;
+  var BROILER_KG = { 1: 0.19, 2: 0.49, 3: 0.97, 4: 1.6, 5: 2.3, 6: 2.95, 7: 3.6, 8: 4.2 };
+  var LAYER_KG = 1.8;
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmt(x, d) {
+    if (!isFinite(x)) return "–";
+    return x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function f2c(c) { return c * 9 / 5 + 32; }
+  function rows(t, list) {
+    t.innerHTML = list.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("");
+  }
+
+  // ---- psychrometrics (SI, ASHRAE)
+  function pws(t) {
+    var T = t + 273.15, ln;
+    if (t >= 0) {
+      ln = -5.8002206e3 / T + 1.3914993 - 4.8640239e-2 * T + 4.1764768e-5 * T * T - 1.4452093e-8 * T * T * T + 6.5459673 * Math.log(T);
+    } else {
+      ln = -5.6745359e3 / T + 6.3925247 - 9.677843e-3 * T + 6.2215701e-7 * T * T + 2.0747825e-9 * T * T * T - 9.484024e-13 * T * T * T * T + 4.1635019 * Math.log(T);
+    }
+    return Math.exp(ln);
+  }
+  function pressureAt(z) { return 101325 * Math.pow(1 - 2.25577e-5 * z, 5.2559); }
+  function wFromPw(pw, P) { return 0.621945 * pw / (P - pw); }
+  function wFromWetBulb(t, twb, P) {
+    var wsStar = wFromPw(pws(twb), P);
+    return ((2501 - 2.326 * twb) * wsStar - 1.006 * (t - twb)) / (2501 + 1.86 * t - 4.186 * twb);
+  }
+  function wetBulb(t, w, P) {
+    var lo = -40, hi = t;
+    for (var i = 0; i < 80; i++) {
+      var mid = (lo + hi) / 2;
+      if (wFromWetBulb(t, mid, P) > w) hi = mid; else lo = mid;
+    }
+    return (lo + hi) / 2;
+  }
+  function rhFromW(t, w, P) { var pw = w * P / (0.621945 + w); return 100 * pw / pws(t); }
+  function specVol(t, w, P) { return 287.042 * (t + 273.15) * (1 + 1.607858 * w) / P; }
+  function gamma(t, P) { return 1.293 * 273.15 / (273.15 + t) * P / 101325; }
+
+  // ---- bird temperature bands
+  function band() {
+    if ($("bird").value === "layer") return { lo: 13, hi: 24, label: "laying hens" };
+    var a = parseInt($("age").value, 10);
+    if (a <= 1) return { lo: 34, hi: 36, label: "broiler chicks in the brooding week" };
+    if (a === 2) return { lo: 28, hi: 32, label: "week-2 broilers" };
+    return { lo: 20, hi: 25, label: "growing broilers (weeks 3 to 8)" };
+  }
+  function classify(t, b) {
+    if (t >= 38) return { cls: "s-danger", name: "Danger", text: "38 °C or more. Birds die at this temperature within hours. Run every fan and the pads, and add water lines or foggers now." };
+    if (t > b.hi + 6) return { cls: "s-hot", name: "Heat stress", text: "Well above the range for " + b.label + ". Expect panting, less feed eaten, lower gain or fewer eggs, and deaths in the heaviest birds." };
+    if (t > b.hi) return { cls: "s-warm", name: "Warm", text: "Above the range for " + b.label + ". Raise airflow and check that the birds are not panting." };
+    if (t >= b.lo) return { cls: "s-ok", name: "In range", text: "Inside the range for " + b.label + "." };
+    if (t >= b.lo - 3) return { cls: "s-cool", name: "Cool", text: "A little below the range for " + b.label + ". Cut ventilation back to the minimum rate or add heat." };
+    return { cls: "s-cold", name: "Too cold", text: "More than 3 °C below the range for " + b.label + ". Chilled birds huddle, eat more feed per kg of gain and, as chicks, can pile up." };
+  }
+  function setBadge(el, c) { el.className = "badge " + c.cls; el.textContent = c.name; }
+
+  function syncBird() {
+    var layer = $("bird").value === "layer";
+    $("ageBox").style.visibility = layer ? "hidden" : "visible";
+  }
+  function fillWeight() {
+    var kg = $("bird").value === "layer" ? LAYER_KG : BROILER_KG[parseInt($("age").value, 10)];
+    $("wt").value = kg;
+    $("wtHint").textContent = $("bird").value === "layer" ? "Typical hen: 1.8 kg. Change it to your flock's weight." : "Typical for this age. Change it to your scale average.";
+  }
+
+  function calc() {
+    var b = band();
+    var t = num("tin"), rh = num("rhin");
+    $("oBand").textContent = b.lo + "–" + b.hi + " °C";
+    var c = classify(t, b);
+    setBadge($("oStatus"), c);
+    $("oStatusText").textContent = fmt(t, 1) + " °C (" + fmt(f2c(t), 0) + " °F). " + c.text;
+    var humid = $("oHumid");
+    if (t > 28 && rh > 70) {
+      humid.hidden = false;
+      humid.textContent = "At " + fmt(rh, 0) + "% RH, panting removes much less heat. Read the status as one step worse than shown.";
+    } else { humid.hidden = true; }
+
+    // airflow
+    var n = num("count"), w = num("wt"), r = num("rate");
+    var mass = n * w, Qh = mass * r, Qs = Qh / 3600;
+    $("oQ").textContent = fmt(Qh, 0) + " m³/h";
+    rows($("oAir"), [
+      ["Live weight in the house", fmt(mass / 1000, 1) + " t"],
+      ["Airflow", fmt(Qs, 1) + " m³/s"],
+      ["Airflow", fmt(Qs * CFM_PER_M3S, 0) + " CFM"],
+      ["Per bird", fmt(Qh / n, 2) + " m³/h"]
+    ]);
+
+    // fans
+    var fanQ = num("fanQ"), L = num("len"), Wd = num("wid"), H = num("hgt"), alpha = num("alpha");
+    if (!(alpha > 0)) alpha = ALPHA_DEFAULT;
+    var P = pressureAt(num("elev") || 0);
+    var gm = gamma(t, P);
+    var fans = Math.ceil(Qh / fanQ - 1e-9);
+    var v = Math.sqrt(2 * G / gm * DP_DESIGN);
+    var inletNeed = Qs / (alpha * v);
+    var cross = Wd * H, vol = L * Wd * H;
+    var speed = Qs / cross;
+    $("oFans").textContent = isFinite(fans) ? fans + (fans === 1 ? " fan" : " fans") : "–";
+    var fanRows = [
+      ["Installed capacity at 3.2 mmAq", fmt(fans * fanQ, 0) + " m³/h"],
+      ["Air speed through inlets at 3.2 mmAq", fmt(v, 2) + " m/s"],
+      ["Inlet (or pad) open area needed", fmt(inletNeed, 1) + " m²"],
+      ["Tunnel air speed over the birds", fmt(speed, 2) + " m/s"],
+      ["Full air change every", fmt(vol / Qs, 0) + " s"]
+    ];
+    var Ahave = num("inletA"), note = [];
+    if (Ahave > 0) {
+      var dp = gm * Math.pow(Qs / (alpha * Ahave), 2) / (2 * G);
+      fanRows.push(["Static pressure with your " + fmt(Ahave, 1) + " m² inlet", fmt(dp, 1) + " mmAq (" + fmt(dp * 9.80665, 0) + " Pa)"]);
+      if (dp > DP_DESIGN * 1.25) note.push("Your inlets are too small: the fans would have to pull " + fmt(dp, 1) + " mmAq, so they will move less air than their 3.2 mmAq rating. Open about " + fmt(inletNeed, 1) + " m².");
+      else if (dp < DP_DESIGN * 0.5) note.push("Your inlets are large for this airflow (" + fmt(dp, 1) + " mmAq). Air will enter slowly and may drop onto the birds near the walls in cold weather.");
+    }
+    rows($("oFanT"), fanRows);
+    if (b.hi <= 25 && speed < 1.5 && r >= 4) note.push("Below 1.5 m/s the air speed adds little wind chill. Tunnel houses for grown broilers usually aim for 2.5 to 3 m/s.");
+    if (b.lo >= 28 && speed > 0.5) note.push("Young chicks are hurt by drafts. Keep air speed at bird height under about 0.3 m/s in the first two weeks and ventilate at the minimum rate.");
+    $("oFanNote").textContent = note.join(" ") || "Add one spare fan if a single fan failing on a hot day would leave the house short.";
+
+    // pad
+    var to = num("tout"), rho = num("rhout"), eff = num("eff") / 100, face = num("face");
+    var w1 = wFromPw(pws(to) * rho / 100, P);
+    var twb = wetBulb(to, w1, P);
+    var t2 = to - eff * (to - twb);
+    var h1 = 1.006 * to + w1 * (2501 + 1.86 * to);
+    var w2 = (h1 - 1.006 * t2) / (2501 + 1.86 * t2);
+    var rh2 = rhFromW(t2, w2, P);
+    var mDry = Qs / specVol(to, w1, P);
+    var water = mDry * (w2 - w1) * 3600;
+    var padNeed = Qs / face;
+    $("oPadT").textContent = fmt(t2, 1) + " °C";
+    setBadge($("oPadStatus"), classify(t2, b));
+    var padRows = [
+      ["Outside wet-bulb", fmt(twb, 1) + " °C"],
+      ["Cooling across the pad", fmt(to - t2, 1) + " °C"],
+      ["RH of air off the pad", fmt(Math.min(rh2, 100), 0) + "%"],
+      ["Pad face area needed", fmt(padNeed, 1) + " m²"],
+      ["Water evaporated", fmt(water, 0) + " L/h (" + fmt(water * 10 / 1000, 1) + " m³ per 10 h)"]
+    ];
+    var pn = [];
+    var PA = num("padA");
+    if (PA > 0) {
+      var fv = Qs / PA;
+      padRows.push(["Face velocity on your " + fmt(PA, 1) + " m²", fmt(fv, 2) + " m/s"]);
+      if (fv > face) pn.push("Your pads are short by " + fmt(padNeed - PA, 1) + " m². Air going faster than " + fmt(face, 2) + " m/s cools less, carries water droplets and adds static pressure.");
+    }
+    rows($("oPadTab"), padRows);
+    if (t2 > b.hi) pn.push("Even with the pads running, the air enters " + fmt(t2 - b.hi, 1) + " °C above the top of the range. Count on air speed over the birds to make up the rest, or thin the flock.");
+    else pn.push("The pads bring the air inside the range on this day.");
+    if (rh2 > 85) pn.push("Air off the pad is near saturation. Keep litter dry and keep the air moving.");
+    $("oPadNote").textContent = pn.join(" ");
+  }
+
+  $("bird").addEventListener("change", function () { syncBird(); fillWeight(); calc(); });
+  $("age").addEventListener("change", function () { fillWeight(); calc(); });
+  $("season").addEventListener("change", function () {
+    if (this.value !== "custom") $("rate").value = this.value;
+    calc();
+  });
+  $("rate").addEventListener("input", function () { $("season").value = "custom"; calc(); });
+  $("fanPreset").addEventListener("change", function () {
+    if (this.value !== "custom") $("fanQ").value = this.value;
+    calc();
+  });
+  $("fanQ").addEventListener("input", function () { $("fanPreset").value = "custom"; calc(); });
+  $("padType").addEventListener("change", function () {
+    if (this.value === "100") { $("eff").value = 72; $("face").value = 1.25; }
+    if (this.value === "150") { $("eff").value = 78; $("face").value = 1.75; }
+    calc();
+  });
+  ["eff", "face"].forEach(function (id) { $(id).addEventListener("input", function () { $("padType").value = "custom"; calc(); }); });
+  ["count", "wt", "tin", "rhin", "len", "wid", "hgt", "alpha", "inletA", "tout", "rhout", "elev", "padA"].forEach(function (id) {
+    $(id).addEventListener("input", calc);
+  });
+
+  syncBird();
+  $("wtHint").textContent = "Typical for this age. Change it to your scale average.";
+  calc();
+})();
+</script>
+</body>
+</html>
