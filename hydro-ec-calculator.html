@@ -13,6 +13,14 @@
 <meta property="og:description" content="Target EC, ppm and pH for 24 crops, plus live VPD from temp and humidity. Free, no signup, works on a phone.">
 <meta property="og:url" content="https://ivoryrsyc.github.io/hydro-ec-calculator.html">
 <meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free 24-Crop Hydroponic EC/ppm &amp; VPD Target Calculator">
+<meta name="twitter:description" content="Target EC, ppm and pH for 24 crops, plus live VPD from temp and humidity. Free, no signup, works on a phone.">
+<meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"24-Crop Hydroponic EC/ppm & VPD Target Calculator","url":"https://ivoryrsyc.github.io/hydro-ec-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Taegwan Lee"}}</script>
 <style>
 *{box-sizing:border-box}
@@ -40,10 +48,13 @@ footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
 .next p{margin:0 0 12px;font-size:.95rem}
 .next .btn{margin:0}
 .tbl{overflow-x:auto}
+.top{font-size:.9rem;margin:0 0 10px}
+.top a{color:#2f7d3c;margin-right:12px}
 .tbl td,.tbl th{font-size:.9rem;white-space:nowrap}
 </style>
 </head>
 <body>
+<nav class="top"><a href="./">ShelfRadar home</a><a href="greenhouse-btu-calculator.html">Greenhouse BTU calculator</a></nav>
 <h1>Hydroponic EC, ppm and VPD Calculator (24 Crops)</h1>
 <p class="by">By Taegwan Lee, horticulture student. Free, runs in your browser, no signup.</p>
 <p>Pick your crop, its stage and your meter scale. You get the target EC, ppm and pH. Add your room temperature and humidity to see VPD and what to change.</p>
@@ -118,8 +129,8 @@ footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
 <div class="next">
 <div class="k">Next step</div>
 <h3>HydroMix Pro, offline 24-crop nutrient tool</h3>
-<p>This page gives you the target. HydroMix Pro turns it into grams per liter for your own salts and keeps working with no internet. Starter tier from $12, one payment.</p>
-<a class="btn" href="https://5210279140780.gumroad.com/l/hydromix-pro-v1-5?utm_source=ivoryrsyc&amp;utm_medium=hydro_ec_calculator">Get HydroMix Pro on Gumroad</a>
+<p>This page gives you the target. HydroMix Pro turns it into grams per liter for your own salts and keeps working with no internet. Three tiers ($12, $29, $49), one payment each. Code SALT20 takes 20% off.</p>
+<a class="btn" href="https://5210279140780.gumroad.com/l/hydromix-pro-v1-5/SALT20?utm_source=ivoryrsyc&amp;utm_medium=hydro_ec_calculator">Get HydroMix Pro, 20% off</a>
 </div>
 <div class="next">
 <div class="k">Also, $9</div>
@@ -162,11 +173,14 @@ footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
 </table></div>
 <p><small>EC in mS/cm. Leafy crops and herbs do not flower, so the last column is the pre-harvest value for them.</small></p>
 
-<h2>Sell grow supplies online?</h2>
-<p>ShelfRadar checks competitor prices and stock on Shopify stores every morning and sends you one page.</p>
-<a class="btn alt" href="https://getshelfradar.com/?utm_source=hydro_ec_calculator">See ShelfRadar</a>
+<h2>Heating a greenhouse this winter?</h2>
+<p>The <a href="greenhouse-btu-calculator.html">greenhouse BTU calculator</a> works out the heater size for your coldest night. Also free.</p>
 
-<footer>ShelfRadar &middot; <a href="https://getshelfradar.com/">getshelfradar.com</a> &middot; questions: <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a></footer>
+<h2>Sell grow supplies online?</h2>
+<p>ShelfRadar checks competitor prices and stock on Shopify stores every morning and sends you one page. Email the store address to <a href="mailto:hello@getshelfradar.com?subject=Free%2010-row%20ShelfRadar%20sample">hello@getshelfradar.com</a> and I'll send 10 real rows free, or see the <a href="sample-report.html">sample report</a>.</p>
+<a class="btn alt" href="./#price">See ShelfRadar prices ($39 audit, $49 a month)</a>
+
+<footer><a href="./">ShelfRadar</a> by Taegwan Lee &middot; <a href="https://getshelfradar.com/">getshelfradar.com</a> &middot; questions: <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a></footer>
 
 <script>
 var CROPS=[{"n":"Lettuce","g":"L","p":[5.5,6.5],"ec":[0.8,1.2,1.2]},{"n":"Basil","g":"L","p":[5.5,6.5],"ec":[0.8,1.4,1.4]},{"n":"Spinach","g":"L","p":[6.0,7.0],"ec":[1.0,1.8,1.8]},{"n":"Kale","g":"L","p":[5.5,6.5],"ec":[1.0,1.8,2.0]},{"n":"Mint","g":"L","p":[5.5,6.0],"ec":[1.0,2.0,2.0]},{"n":"Cilantro","g":"L","p":[6.0,6.7],"ec":[0.8,1.4,1.4]},{"n":"Arugula","g":"L","p":[6.0,7.0],"ec":[0.8,1.2,1.4]},{"n":"Bok Choy","g":"L","p":[6.0,7.0],"ec":[1.0,1.8,1.8]},{"n":"Swiss Chard","g":"L","p":[6.0,6.5],"ec":[1.0,1.8,2.0]},{"n":"Parsley","g":"L","p":[5.5,6.0],"ec":[0.8,1.4,1.6]},{"n":"Watercress","g":"L","p":[6.5,6.8],"ec":[0.8,1.2,1.2]},{"n":"Microgreens","g":"L","p":[5.5,6.5],"ec":[0.5,0.8,0.8]},{"n":"Chives","g":"L","p":[6.0,6.5],"ec":[1.0,1.5,1.8]},{"n":"Celery","g":"L","p":[6.0,6.5],"ec":[1.0,1.6,1.8]},{"n":"Radish","g":"L","p":[6.0,7.0],"ec":[1.0,1.6,1.6]},{"n":"Tomato","g":"F","p":[5.8,6.3],"ec":[1.5,2.5,3.5]},{"n":"Strawberry","g":"F","p":[5.5,6.2],"ec":[0.8,1.2,1.6]},{"n":"Pepper","g":"F","p":[5.8,6.3],"ec":[1.2,2.0,2.8]},{"n":"Cucumber","g":"F","p":[5.5,6.0],"ec":[1.3,2.0,2.5]},{"n":"Eggplant","g":"F","p":[5.5,6.5],"ec":[1.4,2.2,2.8]},{"n":"Zucchini","g":"F","p":[5.8,6.2],"ec":[1.5,2.0,2.5]},{"n":"Melon","g":"F","p":[5.5,6.0],"ec":[1.5,2.0,2.5]},{"n":"Green Bean","g":"F","p":[6.0,6.5],"ec":[1.0,1.8,2.0]},{"n":"Peas","g":"F","p":[6.0,6.8],"ec":[0.8,1.2,1.5]}];

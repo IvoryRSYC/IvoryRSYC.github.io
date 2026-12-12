@@ -2,10 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ShelfRadar · 48h Stockout Sample Report</title>
+<title>ShelfRadar Sample Report: 48-Hour Sold-Out Check for a Plant Store</title>
+<meta name="description" content="What a ShelfRadar store report looks like: sold-out variants, how long they have been gone and what to do about each one. $39 one-time audit or a free 10-row sample by email.">
+<link rel="canonical" href="https://ivoryrsyc.github.io/sample-report.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="ShelfRadar Sample Report: 48-Hour Sold-Out Check">
+<meta property="og:description" content="The one-page report a plant or seed store gets from a $39 ShelfRadar audit. Free 10-row sample by email.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/sample-report.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ShelfRadar Sample Report: 48-Hour Sold-Out Check">
+<meta name="twitter:description" content="The one-page report a plant or seed store gets from a $39 ShelfRadar audit. Free 10-row sample by email.">
+<meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#0b0d12; color:#e9edf5; margin:0; padding:32px 16px; line-height:1.55; }
   .wrap { max-width: 780px; margin: 0 auto; }
+  a { color:#7dd3fc; }
+  .top { font-size:14px; margin:0 0 18px; }
+  .top a { margin-right:14px; }
   .badge { display:inline-block; background:#1c2538; color:#7dd3fc; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
   h1 { font-size:28px; margin:12px 0 8px; }
   .sub { color:#9aa4b8; margin-bottom:24px; }
@@ -13,47 +32,51 @@
   .card { background:#131823; border:1px solid #232b3d; border-radius:12px; padding:16px; }
   .num { font-size:26px; font-weight:700; color:#fff; }
   .lbl { font-size:12px; color:#9aa4b8; margin-top:4px; }
+  .tbl { overflow-x:auto; }
   table { width:100%; border-collapse:collapse; background:#131823; border:1px solid #232b3d; border-radius:12px; overflow:hidden; }
   th, td { padding:12px 14px; text-align:left; border-bottom:1px solid #1f2738; font-size:14px; }
   th { color:#9aa4b8; font-weight:600; background:#10141e; }
-  .tag { background:#3b1d24; color:#fda4af; padding:2px 8px; border-radius:6px; font-size:12px; }
-  .cta { margin-top:28px; background:#131823; border:1px solid #2f4368; border-radius:14px; padding:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
-  .btn { background:#38bdf8; color:#09111d; text-decoration:none; padding:10px 18px; border-radius:8px; font-weight:700; font-size:14px; }
-  .cta2 { margin-top:16px; background:#131823; border:1px solid #232b3d; border-radius:14px; padding:20px; }
+  .tag { background:#3b1d24; color:#fda4af; padding:2px 8px; border-radius:6px; font-size:12px; white-space:nowrap; }
+  .note { color:#9aa4b8; font-size:13px; margin:10px 0 0; }
+  .cta2 { margin-top:24px; background:#131823; border:1px solid #2f4368; border-radius:14px; padding:20px; }
   .cta2 h3 { margin:0 0 6px; font-size:18px; }
   .cta2 p { margin:0 0 14px; color:#9aa4b8; font-size:14px; }
-  .btn.alt { background:transparent; color:#7dd3fc; border:1px solid #2f4368; margin-left:8px; display:inline-block; }
+  .btn { display:inline-block; background:#38bdf8; color:#09111d; text-decoration:none; padding:10px 18px; border-radius:8px; font-weight:700; font-size:14px; margin:4px 8px 4px 0; }
+  .btn.alt { background:transparent; color:#7dd3fc; border:1px solid #2f4368; }
+  .more { margin-top:28px; font-size:14px; color:#9aa4b8; }
+  @media (max-width:560px) { .grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <span class="badge">Sample Report · 48-Hour Public Catalog Check</span>
-  <h1>Sold-Out SKU Snapshot (Anonymized US Store)</h1>
-  <p class="sub">Generated automatically without Shopify admin login or theme edits. Prepared by ShelfRadar.</p>
+  <nav class="top"><a href="./">ShelfRadar home</a><a href="plant-trends-sample.html">Plant sell-out table</a><a href="./#price">Prices</a></nav>
+  <span class="badge">Sample report · 48-hour public catalog check</span>
+  <h1>Sold-out variants at one plant store, 48 hours</h1>
+  <p class="sub">This is the layout you get. The store and the numbers below are an example, not a real client. Your report uses your store's real public pages, with no Shopify admin login and no theme edits.</p>
   <div class="grid">
-    <div class="card"><div class="num">42</div><div class="lbl">Sold-out variants detected</div></div>
-    <div class="card"><div class="num">$1,840+</div><div class="lbl">Est. 48h missed cart value</div></div>
-    <div class="card"><div class="num">0 min</div><div class="lbl">Store theme code touched</div></div>
+    <div class="card"><div class="num">42</div><div class="lbl">Sold-out variants found</div></div>
+    <div class="card"><div class="num">$1,840</div><div class="lbl">Price total of those variants (one unit each)</div></div>
+    <div class="card"><div class="num">0</div><div class="lbl">Changes made to the store</div></div>
   </div>
+  <div class="tbl">
   <table>
-    <thead><tr><th>Product / Variant</th><th>Price</th><th>Status</th><th>Suggested Action</th></tr></thead>
+    <thead><tr><th>Product / variant</th><th>Price</th><th>Status</th><th>What to do</th></tr></thead>
     <tbody>
-      <tr><td>Cedarwood Refill Pack (500ml)</td><td>$38.00</td><td><span class="tag">Sold out 38h</span></td><td>Restock waitlist + SMS ping</td></tr>
-      <tr><td>Ceramic Pour-Over Dripper (Matte)</td><td>$54.00</td><td><span class="tag">Sold out 48h+</span></td><td>Flag supplier reorder #1</td></tr>
-      <tr><td>Heavyweight Linen Shirt (Size M)</td><td>$92.00</td><td><span class="tag">Sold out 19h</span></td><td>Pause IG ad or swap to Size S/L</td></tr>
-      <tr><td>Matte Black Travel Tumbler</td><td>$34.00</td><td><span class="tag">Sold out 48h+</span></td><td>Collect waitlist emails on page</td></tr>
+      <tr><td>Monstera Thai Constellation (4 in pot)</td><td>$89.00</td><td><span class="tag">Sold out 38h</span></td><td>Add a back-in-stock form</td></tr>
+      <tr><td>Aroid potting mix (10 qt)</td><td>$24.00</td><td><span class="tag">Sold out 48h+</span></td><td>Reorder from supplier</td></tr>
+      <tr><td>Hoya kerrii variegata (cutting)</td><td>$32.00</td><td><span class="tag">Sold out 19h</span></td><td>Pause the ad for this item</td></tr>
+      <tr><td>Carolina Reaper seeds (10 pack)</td><td>$6.50</td><td><span class="tag">Sold out 48h+</span></td><td>Point the page to a similar pepper</td></tr>
     </tbody>
   </table>
+  </div>
+  <p class="note">Each row in a real report links to the product page, so you can check it yourself.</p>
   <div class="cta2">
     <h3>Get this report for your own store: $39, one time</h3>
-    <p>I check your public catalog and send you one page like the one above. No subscription, no login to your store.</p>
+    <p>I read your public catalog and send one page like this within 24 hours. No subscription, no login to your store. If I can't read the store, you get a full refund.</p>
     <a class="btn" href="https://5210279140780.gumroad.com/l/shelf-radar-audit?utm_source=ivoryrsyc&amp;utm_medium=sample_report">Order the $39 audit</a>
-    <a class="btn alt" href="mailto:hello@getshelfradar.com?subject=Free%2010-row%20sample">Or email for a free 10-row sample</a>
+    <a class="btn alt" href="mailto:hello@getshelfradar.com?subject=Free%2010-row%20ShelfRadar%20sample">Or email for a free 10-row sample</a>
   </div>
-  <div class="cta">
-    <div><strong>Want this 48h check on your own store?</strong><br><span style="color:#9aa4b8;font-size:14px;">Reply to my email or message me. I'll run a free 48h test if you leave an honest one-line review.</span></div>
-    <a class="btn" href="mailto:hello@getshelfradar.com?subject=Free%2048h%20ShelfRadar%20Check">Request Free 48h Check</a>
-  </div>
+  <p class="more">Grow your own plants too? There are two free calculators: <a href="hydro-ec-calculator.html">hydroponic EC and VPD</a> and <a href="greenhouse-btu-calculator.html">greenhouse heater BTU</a>. Korean store owners can read <a href="kr-check.html">this page in Korean</a>.</p>
 </div>
 </body>
 </html>
