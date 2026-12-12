@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenhouse Light Calculator: Glazing Transmittance, Shadow Spacing, PPFD &amp; DLI | ShelfRadar</title>
+<meta name="description" content="Free greenhouse light calculator. Glass and film transmittance at any sun angle (Snell and Fresnel), winter shadow length and greenhouse spacing, and supplemental lighting PPFD, DLI, lamp watts and cost for LED, HPS, MH and incandescent. No signup.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ivoryrsyc.github.io/greenhouse-light-dli-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="Greenhouse Light Calculator: Transmittance, Shadow Spacing, PPFD &amp; DLI">
+<meta property="og:description" content="How much sun gets through your glazing at today's sun angle, how far a neighbor's shadow reaches in winter, and how many lamp watts you need to hit your crop's DLI. Free, runs in your browser.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/greenhouse-light-dli-calculator.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Greenhouse Light Calculator: Transmittance, Shadow Spacing, PPFD &amp; DLI">
+<meta name="twitter:description" content="Glazing transmittance at any sun angle, winter shadow spacing, and supplemental lighting PPFD, DLI and lamp cost. Free, runs in your browser.">
+<meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Greenhouse Light Transmission, Shadow and DLI Calculator","url":"https://ivoryrsyc.github.io/greenhouse-light-dli-calculator.html","description":"Glazing transmittance from Snell's law and Fresnel reflection, shadow length and spacing from neighboring greenhouses or buildings, and supplemental lighting PPFD, DLI, lamp power and energy cost for greenhouses and indoor farms.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Taegwan Lee"}}</script>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:16px;color:#1d2a20;line-height:1.5;background:#fff}
+h1{font-size:1.5rem;margin:.2em 0 .3em}
+h2{font-size:1.15rem;margin-top:1.8em;border-bottom:2px solid #cfe3d2;padding-bottom:4px}
+h3{font-size:1rem;margin:1.2em 0 .2em}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
+input,select{width:100%;font-size:16px;padding:10px;border:1px solid #9bb5a1;border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.out{background:#eef7ef;border:2px solid #2f7d3c;border-radius:12px;padding:14px;margin-top:18px}
+.big{font-size:1.7rem;font-weight:700;color:#1f5e2b}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid #dbe8dd;text-align:left;vertical-align:top}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+table.grid td{text-align:right;font-variant-numeric:tabular-nums}
+table.grid td:first-child,table.grid th:first-child{text-align:left}
+table.grid th{text-align:right;font-size:.85rem}
+.btn{display:block;text-align:center;background:#2f7d3c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:10px 0;border:0;font-size:16px;width:100%;cursor:pointer}
+.btn.alt{background:#fff;color:#2f7d3c;border:2px solid #2f7d3c}
+small{color:#4d5f52}
+footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
+.next{border:1px solid #d5dfd7;border-radius:14px;padding:18px;margin-top:16px;background:#fff;box-shadow:0 1px 3px rgba(20,40,25,.08)}
+.next .k{font-size:.8rem;font-weight:600;color:#4d5f52;text-transform:uppercase;letter-spacing:.04em}
+.next h3{margin:4px 0 6px;font-size:1.1rem}
+.next p{margin:0 0 12px;font-size:.95rem}
+.next .btn{margin:6px 0 0}
+.top{font-size:.9rem;margin:0 0 10px}
+.top a{color:#2f7d3c;margin-right:12px;display:inline-block}
+.tag{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;color:#fff}
+.g0{background:#2f7d3c}.g1{background:#b7791f}.g2{background:#c2410c}.g3{background:#b91c1c}
+.sun{background:#fbf8ee;border:1px solid #e6dcb8;border-radius:12px;padding:4px 14px 14px}
+.scroll{overflow-x:auto}
+code{background:#f1f5f2;padding:1px 4px;border-radius:4px;font-size:.88em}
+.toc{font-size:.92rem}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="./">ShelfRadar home</a><a href="hydro-ec-calculator.html">Hydroponic EC calculator</a><a href="greenhouse-btu-calculator.html">Greenhouse BTU calculator</a><a href="greenhouse-psychrometrics-calculator.html">Psychrometric calculator</a><a href="greenhouse-ventilation-solar-calculator.html">Ventilation &amp; solar angle calculator</a></nav>
+<h1>Greenhouse Light Calculator: Transmittance, Shadows, PPFD and DLI</h1>
+<p>Three light checks for greenhouses and indoor farms. How much direct sun your glazing lets through at the real sun angle. How far a neighboring greenhouse or building throws its shadow in winter, so you can space houses without shading the crop. And how many lamp watts you need to reach your crop's daily light integral (DLI). The formulas come from a bioenvironmental control engineering course. Everything runs in your browser; nothing is sent anywhere.</p>
+<p class="toc">Jump to: <a href="#sun">Sun position</a> &middot; <a href="#glaze">1. Glazing transmittance</a> &middot; <a href="#shade">2. Shadow &amp; spacing</a> &middot; <a href="#dli">3. PPFD, DLI &amp; lamps</a> &middot; <a href="#math">Formulas</a></p>
+
+<h2 id="sun">Sun position (used by sections 1 and 2)</h2>
+<div class="sun">
+<div class="row3">
+<div><label for="lat">Latitude (&deg;, north +)</label><input id="lat" type="number" value="37.5" step="0.1" min="-66" max="66" inputmode="decimal"></div>
+<div><label for="date">Date</label><input id="date" type="date" value="2026-12-21"></div>
+<div><label for="hr">Solar time (h)</label><input id="hr" type="number" value="12" step="0.25" min="0" max="24" inputmode="decimal"></div>
+</div>
+<label for="sunmode">Sun angle source</label>
+<select id="sunmode"><option value="calc">Calculate from latitude, date and time</option><option value="manual">Enter altitude and azimuth myself</option></select>
+<div class="row" id="manualSun" hidden>
+<div><label for="mh">Solar altitude h (&deg;)</label><input id="mh" type="number" value="29" step="0.1" min="0.5" max="90" inputmode="decimal"></div>
+<div><label for="mA">Solar azimuth A (&deg; from south, west +)</label><input id="mA" type="number" value="0" step="1" min="-180" max="180" inputmode="decimal"></div>
+</div>
+<table>
+<tr><td>Day of year / declination &delta;</td><td id="oDecl">-</td></tr>
+<tr><td>Solar altitude <i>h</i></td><td id="oAlt">-</td></tr>
+<tr><td>Solar azimuth <i>A</i> (from south, west +)</td><td id="oAz">-</td></tr>
+<tr><td>Noon altitude / day length</td><td id="oNoon">-</td></tr>
+</table>
+<p><small>Solar time is sundial time: 12:00 is when the sun is due south (north in the southern hemisphere). Clock time is usually within 30 to 60 minutes of it.</small></p>
+</div>
+
+<h2 id="glaze">1. Glazing transmittance at the sun's angle</h2>
+<p>Glass lets through about 90% of light that hits it straight on, but much less when the sun is low and the light strikes the roof at a steep angle. This section works out the incidence angle on each side of a gable roof and the direct-beam transmittance of one glazing layer.</p>
+<label for="glz">Glazing</label>
+<select id="glz">
+<option value="glass">Float glass, 3 mm (n 1.526, K 6.851 /m)</option>
+<option value="lowfe">Low-iron horticultural glass, 4 mm (n 1.52, K 1.0 /m)</option>
+<option value="pc">Polycarbonate sheet, 4 mm solid (n 1.586, K 12 /m)</option>
+<option value="pmma">Acrylic (PMMA), 3 mm (n 1.49, K 4 /m)</option>
+<option value="pe">Polyethylene film, 0.15 mm (n 1.51, K 120 /m)</option>
+<option value="custom">Custom</option>
+</select>
+<div class="row3">
+<div><label for="gn">Refractive index n</label><input id="gn" type="number" value="1.526" step="0.001" min="1.0001" inputmode="decimal"></div>
+<div><label for="gK">Extinction K (1/m)</label><input id="gK" type="number" value="6.851" step="0.001" min="0" inputmode="decimal"></div>
+<div><label for="gL">Thickness L (mm)</label><input id="gL" type="number" value="3" step="0.01" min="0" inputmode="decimal"></div>
+</div>
+<div class="row3">
+<div><label for="slope">Roof slope &beta; (&deg;)</label><input id="slope" type="number" value="26" step="0.5" min="0" max="90" inputmode="decimal"></div>
+<div><label for="ridge">Ridge runs</label><select id="ridge"><option value="90">East&ndash;west</option><option value="0">North&ndash;south</option><option value="custom">Other</option></select></div>
+<div><label for="raz">Face 1 points to (&deg; from south)</label><input id="raz" type="number" value="0" step="1" min="-180" max="180" inputmode="decimal"></div>
+</div>
+<div class="row">
+<div><label for="layers">Layers of glazing</label><select id="layers"><option value="1">Single</option><option value="2">Double (two identical layers)</option></select></div>
+<div><label for="thManual">Or test one incidence angle &theta; (&deg;)</label><input id="thManual" type="number" value="30" step="1" min="0" max="89.9" inputmode="decimal"></div>
+</div>
+<div class="out" aria-live="polite">
+<div>Direct-beam transmittance, face 1 (<span id="oF1name">south</span>-facing)</div>
+<div class="big" id="oTau1">-</div>
+<table>
+<tr><td>Incidence angle on face 1 / face 2</td><td id="oTheta">-</td></tr>
+<tr><td>Face 2 (<span id="oF2name">north</span>-facing) transmittance</td><td id="oTau2">-</td></tr>
+<tr><td>Reflectance <i>r</i> per surface / absorption factor <i>a</i> (face 1)</td><td id="oRa">-</td></tr>
+<tr><td>Horizontal-roof comparison (&theta; = 90&deg; &minus; <i>h</i>)</td><td id="oTauH">-</td></tr>
+<tr><td>At your test angle &theta; above</td><td id="oTauM">-</td></tr>
+</table>
+<p><small>Clean glazing, direct beam only. Frames, gutters, dirt and condensation usually take another 10 to 30% off, so whole-house transmittance is often 60 to 75%.</small></p>
+<div class="scroll"><table class="grid" id="oTauTable"></table></div>
+</div>
+
+<h2 id="shade">2. Shadow length and greenhouse spacing</h2>
+<p>A neighboring greenhouse, building, tree line or wall to the sun side of your crop throws a shadow that is longest at the winter solstice. Use the effective height: the obstacle's top minus your crop or bench height.</p>
+<div class="row3">
+<div><label for="H">Obstacle height above crop (m)</label><input id="H" type="number" value="4.5" step="0.1" min="0" inputmode="decimal"></div>
+<div><label for="Ah">Obstacle face points to (&deg; from south)</label><input id="Ah" type="number" value="0" step="1" min="-180" max="180" inputmode="decimal"></div>
+<div><label for="gap">Current gap to your greenhouse (m)</label><input id="gap" type="number" value="8" step="0.1" min="0" inputmode="decimal"></div>
+</div>
+<div class="row">
+<div><label for="win0">Shade-free window from (solar h)</label><input id="win0" type="number" value="9" step="0.5" min="0" max="24" inputmode="decimal"></div>
+<div><label for="win1">to (solar h)</label><input id="win1" type="number" value="15" step="0.5" min="0" max="24" inputmode="decimal"></div>
+</div>
+<div class="out" aria-live="polite">
+<div>Shadow length on flat ground right now</div>
+<div class="big" id="oShadow">-</div>
+<table>
+<tr><td>Reach straight back from the obstacle face (<i>x</i>)</td><td id="oX">-</td></tr>
+<tr><td>Sideways shift along the face (<i>y</i>)</td><td id="oY">-</td></tr>
+<tr><td>Shadow length / height ratio (cot <i>h</i>)</td><td id="oCot">-</td></tr>
+<tr><td>Spacing needed for no shade over the whole window</td><td id="oNeed">-</td></tr>
+<tr><td>Your gap</td><td id="oGap">-</td></tr>
+</table>
+<p id="oGapTxt"></p>
+<div class="scroll"><table class="grid" id="oShTable"></table></div>
+</div>
+
+<h2 id="dli">3. Supplemental lighting: PPFD, DLI and lamp power</h2>
+<p>DLI (mol/m&sup2;/day) is the total number of photosynthetic photons a square meter gets in a day. DLI = PPFD &times; hours &times; 0.0036. Enter what the sun already gives your crop and the lamps make up the rest.</p>
+<div class="row">
+<div><label for="crop">Crop target</label><select id="crop">
+<option value="14">Lettuce and leafy greens (12&ndash;17)</option>
+<option value="12">Seedlings and plugs (10&ndash;12)</option>
+<option value="10">Microgreens (6&ndash;12)</option>
+<option value="17">Basil and herbs (12&ndash;20)</option>
+<option value="17" >Strawberry (15&ndash;20)</option>
+<option value="25" selected>Tomato (20&ndash;30)</option>
+<option value="22">Cucumber (15&ndash;30)</option>
+<option value="25">Pepper (20&ndash;30)</option>
+<option value="15">Cut roses (12&ndash;20)</option>
+<option value="10">Poinsettia, finish (8&ndash;12)</option>
+<option value="0">Custom</option>
+</select></div>
+<div><label for="tDLI">Target DLI (mol/m&sup2;/day)</label><input id="tDLI" type="number" value="25" step="0.5" min="0" inputmode="decimal"></div>
+</div>
+<div class="row3">
+<div><label for="outDLI">Outdoor sunlight</label><input id="outDLI" type="number" value="12" step="0.1" min="0" inputmode="decimal"></div>
+<div><label for="outUnit">Unit</label><select id="outUnit"><option value="mol">DLI, mol/m&sup2;/day</option><option value="mj">Global radiation, MJ/m&sup2;/day</option></select></div>
+<div><label for="ghT">Greenhouse transmittance (%)</label><input id="ghT" type="number" value="65" step="1" min="0" max="100" inputmode="decimal"></div>
+</div>
+<div class="row3">
+<div><label for="lh">Lamp hours per day</label><input id="lh" type="number" value="16" step="0.5" min="0.5" max="24" inputmode="decimal"></div>
+<div><label for="lamp">Lamp type</label><select id="lamp">
+<option value="led">LED, horticultural</option>
+<option value="hps">HPS (high-pressure sodium)</option>
+<option value="mh">Metal halide / CMH</option>
+<option value="inc">Incandescent</option>
+</select></div>
+<div><label for="eff">Efficacy (&micro;mol/J)</label><input id="eff" type="number" value="2.7" step="0.05" min="0.05" inputmode="decimal"></div>
+</div>
+<div class="row3">
+<div><label for="area">Growing area (m&sup2;)</label><input id="area" type="number" value="1000" step="10" min="0" inputmode="decimal"></div>
+<div><label for="price">Electricity ($/kWh)</label><input id="price" type="number" value="0.12" step="0.01" min="0" inputmode="decimal"></div>
+<div><label for="ppfdIn">Or check a PPFD (&micro;mol/m&sup2;/s)</label><input id="ppfdIn" type="number" value="200" step="5" min="0" inputmode="decimal"></div>
+</div>
+<div class="out" aria-live="polite">
+<div>Lamp PPFD needed at crop height</div>
+<div class="big" id="oPPFD">-</div>
+<table>
+<tr><td>Sunlight DLI inside the greenhouse</td><td id="oNat">-</td></tr>
+<tr><td>Supplemental DLI the lamps must add</td><td id="oSupp">-</td></tr>
+<tr><td>Lamp electrical power density</td><td id="oWm2">-</td></tr>
+<tr><td>Power band</td><td id="oBand">-</td></tr>
+<tr><td>Total lamp load for the area</td><td id="oKW">-</td></tr>
+<tr><td>Energy and cost per day / per 30 days</td><td id="oCost">-</td></tr>
+<tr><td>Heat into the house: light / IR / convective</td><td id="oHeat">-</td></tr>
+<tr><td>Your check PPFD over the same hours</td><td id="oCheck">-</td></tr>
+</table>
+<p id="oBandTxt"><small></small></p>
+</div>
+
+<h3>Lamp comparison</h3>
+<div class="scroll"><table class="grid" id="oLampTable"></table></div>
+<p><small>Energy split = share of electrical input that leaves as visible/PAR light, as infrared radiation, and as heat by conduction and convection. The HPS split (50% visible, 12% IR, 38% thermal) is the textbook figure used in this course. The other splits and efficacy defaults are typical published values for current lamps; check your fixture's data sheet (for LEDs, the DLC listing gives measured &micro;mol/J).</small></p>
+<p><small><b>Photoperiod (R/FR) lighting is a different job.</b> To keep long-day crops flowering or short-day crops vegetative, you only need very low light, about 1 to 3 &micro;mol/m&sup2;/s, as a 4-hour night break or day extension. What matters there is the red to far-red ratio, which flips phytochrome between Pr and Pfr. Incandescent lamps are poor for photosynthesis (about 0.2 to 0.3 &micro;mol/J) but rich in far-red, which some long-day plants need to flower well. Red-plus-far-red LED photoperiod lamps do the same job at a fraction of the power.</small></p>
+
+<div class="next">
+<div class="k">Next step for growers, $19</div>
+<h3>HydroMix Pro: nutrient, VPD and DLI workbook</h3>
+<p>An offline workbook that turns a target ppm into grams of each dry salt for your tank, and keeps EC, VPD and DLI for your crop in one place. Heating a greenhouse this winter? The $5 Winter Greenhouse BTU sheet gives heater size, watts and the electric cost for your coldest night.</p>
+<a class="btn" href="https://5210279140780.gumroad.com/l/hydromix-pro?utm_source=ivoryrsyc&amp;utm_medium=light_dli_calculator">Get HydroMix Pro, $19</a>
+<a class="btn alt" href="https://5210279140780.gumroad.com/l/ebmyqa?utm_source=ivoryrsyc&amp;utm_medium=light_dli_calculator">Winter Greenhouse BTU sheet, $5</a>
+</div>
+
+<div class="next">
+<div class="k">For grow-supply stores, $39 one time</div>
+<h3>ShelfRadar audit</h3>
+<p>Sell grow lights, greenhouse or hydroponic supplies on Shopify? The audit compares your store with one competitor: what sold out, what came back in stock and what changed price. The first 10 rows are free by <a href="mailto:hello@getshelfradar.com?subject=Free%2010-row%20ShelfRadar%20sample">email</a>.</p>
+<a class="btn" href="https://5210279140780.gumroad.com/l/shelf-radar-audit?utm_source=ivoryrsyc&amp;utm_medium=light_dli_calculator">Get the $39 ShelfRadar audit</a>
+</div>
+
+<h2 id="math">Formulas used</h2>
+<p><small><b>Sun position.</b> Declination &delta; = 23.45&middot;sin(360&middot;(X &minus; 80)/370), X = day of year. Hour angle t = 15&middot;(solar time &minus; 12). sin <i>h</i> = sin &phi;&middot;sin &delta; + cos &phi;&middot;cos &delta;&middot;cos t. Azimuth from south, west positive: <i>A</i> = atan2(sin t, sin &phi;&middot;cos t &minus; cos &phi;&middot;tan &delta;). Day length = 2&middot;acos(&minus;tan &phi;&middot;tan &delta;)/15 hours.</small></p>
+<p><small><b>Incidence angle on a tilted surface</b> with slope &beta; facing azimuth <i>A<sub>w</sub></i>: cos &theta; = sin <i>h</i>&middot;cos &beta; + cos <i>h</i>&middot;sin &beta;&middot;cos(<i>A</i> &minus; <i>A<sub>w</sub></i>). The beam on that surface is <i>I</i><sub>DN</sub>&middot;cos &theta;; if cos &theta; &le; 0 the sun is behind the face.</small></p>
+<p><small><b>Transmittance</b> (Snell + Fresnel). Refraction angle &theta;<sub>p</sub> from n = sin &theta; / sin &theta;<sub>p</sub>. Reflectance of one surface r = &frac12;[sin&sup2;(&theta; &minus; &theta;<sub>p</sub>)/sin&sup2;(&theta; + &theta;<sub>p</sub>) + tan&sup2;(&theta; &minus; &theta;<sub>p</sub>)/tan&sup2;(&theta; + &theta;<sub>p</sub>)]; at &theta; = 0 it becomes ((n &minus; 1)/(n + 1))&sup2;. Absorption a = exp(&minus;K&middot;L / cos &theta;<sub>p</sub>). Transmittance with multiple internal reflections &tau; = (1 &minus; r)&sup2;&middot;a / (1 &minus; r&sup2;&middot;a&sup2;). Check: n 1.526, K 6.851 /m, L 3 mm, &theta; 30&deg; gives &tau; = 0.894. Double layer uses the two-sheet series &tau;<sub>12</sub> = &tau;&sup2;/(1 &minus; &rho;&sup2;), with &rho; the reflectance of one sheet.</small></p>
+<p><small><b>Shadow.</b> Length on flat ground L<sub>s</sub> = H&middot;cot <i>h</i>. Per unit height, relative to an obstacle face pointing at <i>A<sub>h</sub></i>: x<sub>c</sub> = &minus;cot <i>h</i>&middot;cos(<i>A</i> &minus; <i>A<sub>h</sub></i>), y<sub>c</sub> = cot <i>h</i>&middot;sin(<i>A</i> &minus; <i>A<sub>h</sub></i>). A negative x<sub>c</sub> means the shadow falls behind the face, away from the sun; that reach, H&middot;|x<sub>c</sub>|, is the spacing you need.</small></p>
+<p><small><b>Light.</b> DLI (mol/m&sup2;/day) = PPFD (&micro;mol/m&sup2;/s) &times; hours &times; 3600 / 10<sup>6</sup> = PPFD &times; hours &times; 0.0036. Outdoor DLI from global radiation: about 2.0 mol per MJ (PAR is roughly 45 to 50% of global radiation, and 1 J of sunlight PAR is about 4.57 &micro;mol). Lamp power W/m&sup2; = PPFD / efficacy (&micro;mol/J). All lamp electricity ends up as heat in the house.</small></p>
+<p><small><b>Power bands</b> (installed lamp power per m&sup2; of growing area): under 24 W/m&sup2; is low supplemental lighting, enough for seedlings, maintenance or photoperiod work; 24 to 50 W/m&sup2; is moderate supplemental lighting; 50 W/m&sup2; and above is high-intensity production lighting, where lamp heat becomes a real part of the greenhouse heat balance.</small></p>
+
+<h2>Quick examples</h2>
+<p>At latitude 37.5&deg;N on 21 December the noon sun is only about 29&deg; high. A 4.5 m tall neighbor then casts a shadow about 8.1 m long, and at 9:00 or 15:00 solar time the reach straight back is longer still, so keeping winter crops in full sun from 9 to 15 needs a gap of about 12 m. Clean 3 mm glass passes 89.4% of direct light at 30&deg; incidence but only 57% at 75&deg;. A tomato crop targeting 25 mol/m&sup2;/day under 65% greenhouse transmittance on a 12 mol outdoor day needs about 17.2 mol from lamps: around 300 &micro;mol/m&sup2;/s for 16 hours, or roughly 110 W/m&sup2; of LED at 2.7 &micro;mol/J.</p>
+
+<footer><a href="./">ShelfRadar</a> by Taegwan Lee, horticulture student in Korea &middot; <a href="hydro-ec-calculator.html">Hydroponic EC calculator</a> &middot; <a href="greenhouse-btu-calculator.html">Greenhouse BTU calculator</a> &middot; <a href="greenhouse-psychrometrics-calculator.html">Psychrometric calculator</a> &middot; <a href="greenhouse-ventilation-solar-calculator.html">Ventilation &amp; solar angle calculator</a> &middot; questions: <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a></footer>
+
+<script>
+var GL=(function(){
+ var D=Math.PI/180;
+ function dayOfYear(y,m,d){return Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5);}
+ function decl(X){return 23.45*Math.sin(((X-80)/370)*360*D);}
+ function sun(lat,dec,hr){ // returns altitude h and azimuth A (deg from south, west +)
+  var p=lat*D,d=dec*D,t=15*(hr-12)*D;
+  var sh=Math.sin(p)*Math.sin(d)+Math.cos(p)*Math.cos(d)*Math.cos(t);
+  var h=Math.asin(Math.max(-1,Math.min(1,sh)))/D;
+  var A=Math.atan2(Math.sin(t),Math.sin(p)*Math.cos(t)-Math.cos(p)*Math.tan(d))/D;
+  return{h:h,A:A};
+ }
+ function dayLength(lat,dec){var x=-Math.tan(lat*D)*Math.tan(dec*D);if(x<=-1)return 24;if(x>=1)return 0;return 2*Math.acos(x)/D/15;}
+ function incidence(h,A,beta,Aw){ // deg; >=90 means sun behind face
+  var c=Math.sin(h*D)*Math.cos(beta*D)+Math.cos(h*D)*Math.sin(beta*D)*Math.cos((A-Aw)*D);
+  return Math.acos(Math.max(-1,Math.min(1,c)))/D;
+ }
+ function glazing(theta,n,K,L){ // theta deg, L in m
+  var t=theta*D,r,tp;
+  if(theta<1e-6){tp=0;r=Math.pow((n-1)/(n+1),2);}
+  else{tp=Math.asin(Math.sin(t)/n);
+   r=0.5*(Math.pow(Math.sin(t-tp),2)/Math.pow(Math.sin(t+tp),2)+Math.pow(Math.tan(t-tp),2)/Math.pow(Math.tan(t+tp),2));}
+  var a=Math.exp(-K*L/Math.cos(tp));
+  var tau=(1-r)*(1-r)*a/(1-r*r*a*a);
+  var rho=r+r*(1-r)*(1-r)*a*a/(1-r*r*a*a); // reflectance of the whole sheet
+  return{thetaP:tp/D,r:r,a:a,tau:tau,rho:rho};
+ }
+ function glazing2(g){return g.tau*g.tau/(1-g.rho*g.rho);}
+ function shadow(H,h,A,Ah){
+  var ct=1/Math.tan(h*D);
+  var xc=-ct*Math.cos((A-Ah)*D),yc=ct*Math.sin((A-Ah)*D);
+  return{cot:ct,len:H*ct,xc:xc,yc:yc,x:H*xc,y:H*yc};
+ }
+ function dli(ppfd,hours){return ppfd*hours*0.0036;}
+ function ppfdFor(dliVal,hours){return dliVal/(hours*0.0036);}
+ var LAMPS={
+  led:{name:'LED, horticultural',eff:2.7,vis:55,ir:3,th:42,note:'Most efficient; little radiant heat, so leaves run cooler. Spectrum can include red and far-red for R/FR control.'},
+  hps:{name:'HPS',eff:1.7,vis:50,ir:12,th:38,note:'Greenhouse standard for decades. The radiant heat warms the crop, useful in winter.'},
+  mh:{name:'Metal halide / CMH',eff:1.5,vis:25,ir:25,th:50,note:'Bluer, broad spectrum. Used for vegetative growth; lower photon efficacy than HPS.'},
+  inc:{name:'Incandescent',eff:0.25,vis:8,ir:72,th:20,note:'Useless for photosynthetic lighting. Used only for low-intensity photoperiod (far-red rich) night breaks.'}
+ };
+ function band(w){if(w<24)return 0;if(w<50)return 1;return 2;}
+ return{dayOfYear:dayOfYear,decl:decl,sun:sun,dayLength:dayLength,incidence:incidence,glazing:glazing,glazing2:glazing2,shadow:shadow,dli:dli,ppfdFor:ppfdFor,LAMPS:LAMPS,band:band};
+})();
+if(typeof module!=='undefined'){module.exports=GL;}
+
+if(typeof document!=='undefined'){(function(){
+ var $=function(id){return document.getElementById(id);};
+ function v(id){var x=parseFloat($(id).value);return isFinite(x)?x:0;}
+ function n(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+ function pct(x){return (100*x).toFixed(1)+'%';}
+ function m2ft(m){return n(m*3.28084,1)+' ft';}
+ function dirName(az){az=((az%360)+540)%360-180;var names=['south','southwest','west','northwest','north','northeast','east','southeast'];return names[((Math.round(az/45)%8)+8)%8];}
+ var GLZ={glass:[1.526,6.851,3],lowfe:[1.52,1.0,4],pc:[1.586,12,4],pmma:[1.49,4,3],pe:[1.51,120,0.15]};
+ function getSun(){
+  var lat=Math.max(-66,Math.min(66,v('lat'))),parts=($('date').value||'2026-12-21').split('-');
+  var X=GL.dayOfYear(+parts[0],+parts[1],+parts[2]);if(!isFinite(X))X=355;
+  var dec=GL.decl(X),s;
+  if($('sunmode').value==='manual'){s={h:Math.max(0.5,Math.min(90,v('mh'))),A:v('mA')};}
+  else{s=GL.sun(lat,dec,v('hr'));}
+  return{lat:lat,X:X,dec:dec,h:s.h,A:s.A};
+ }
+ function calc(){
+  var S=getSun();
+  $('manualSun').hidden=$('sunmode').value!=='manual';
+  $('oDecl').innerHTML='day '+S.X+' / '+S.dec.toFixed(2)+'&deg;';
+  $('oAlt').innerHTML=S.h>0?'<b>'+S.h.toFixed(1)+'&deg;</b>':'<b>sun is below the horizon</b>';
+  $('oAz').innerHTML=S.A.toFixed(1)+'&deg; ('+dirName(S.A)+')';
+  var noon=GL.sun(S.lat,S.dec,12);
+  $('oNoon').innerHTML=noon.h.toFixed(1)+'&deg; / '+GL.dayLength(S.lat,S.dec).toFixed(2)+' h';
+  var up=S.h>0.5;
+
+  // 1. glazing
+  var gn=Math.max(1.0001,v('gn')),gK=Math.max(0,v('gK')),gL=Math.max(0,v('gL'))/1000,two=$('layers').value==='2';
+  function T(th){var g=GL.glazing(th,gn,gK,gL);return{g:g,t:two?GL.glazing2(g):g.tau};}
+  var beta=Math.max(0,Math.min(90,v('slope'))),Aw=v('raz'),Aw2=Aw+180;
+  $('oF1name').textContent=dirName(Aw);$('oF2name').textContent=dirName(Aw2);
+  if(up){
+   var th1=GL.incidence(S.h,S.A,beta,Aw),th2=GL.incidence(S.h,S.A,beta,Aw2);
+   var r1=th1<89.9?T(th1):null,r2=th2<89.9?T(th2):null;
+   $('oTau1').innerHTML=r1?pct(r1.t):'sun is behind this face';
+   $('oTheta').innerHTML=th1.toFixed(1)+'&deg; / '+th2.toFixed(1)+'&deg;';
+   $('oTau2').innerHTML=r2?pct(r2.t):'sun is behind this face';
+   $('oRa').innerHTML=r1?r1.g.r.toFixed(4)+' / '+r1.g.a.toFixed(4):'-';
+   var thH=90-S.h;$('oTauH').innerHTML=thH<89.9?pct(T(thH).t)+' at &theta; = '+thH.toFixed(1)+'&deg;':'-';
+  }else{['oTau1','oTheta','oTau2','oRa','oTauH'].forEach(function(id){$(id).textContent='sun below horizon';});}
+  var thm=Math.max(0,Math.min(89.9,v('thManual'))),rm=T(thm);
+  $('oTauM').innerHTML='<b>'+pct(rm.t)+'</b> (r '+rm.g.r.toFixed(4)+', a '+rm.g.a.toFixed(4)+', &theta;<sub>p</sub> '+rm.g.thetaP.toFixed(1)+'&deg;)';
+  var html='<tr><th>&theta;</th>';var angs=[0,15,30,45,60,70,75,80,85];
+  angs.forEach(function(a){html+='<th>'+a+'&deg;</th>';});html+='</tr><tr><td>&tau;</td>';
+  angs.forEach(function(a){html+='<td>'+(100*T(a).t).toFixed(1)+'</td>';});
+  $('oTauTable').innerHTML=html+'</tr>';
+
+  // 2. shadow
+  var H=Math.max(0,v('H')),Ah=v('Ah'),gap=Math.max(0,v('gap'));
+  if(up){
+   var sh=GL.shadow(H,S.h,S.A,Ah);
+   $('oShadow').innerHTML=n(sh.len,2)+' m <small>('+m2ft(sh.len)+')</small>';
+   $('oX').innerHTML=sh.x<0?n(-sh.x,2)+' m behind the face':'0 m (shadow falls in front, toward the sun side)';
+   $('oY').innerHTML=n(Math.abs(sh.y),2)+' m'+(Math.abs(sh.y)>0.005?(sh.y>0?' (y +)':' (y &minus;)'):'');
+   $('oCot').innerHTML=sh.cot.toFixed(3);
+  }else{['oShadow','oX','oY','oCot'].forEach(function(id){$(id).textContent='sun below horizon';});}
+  var w0=Math.min(v('win0'),v('win1')),w1=Math.max(v('win0'),v('win1')),need=0,worst=null,rows='<tr><th>Solar time</th><th>Altitude</th><th>Azimuth</th><th>Shadow</th><th>Reach back</th></tr>';
+  for(var hr=Math.ceil(w0*2)/2;hr<=w1+1e-9;hr+=0.5){
+   var s2=GL.sun(S.lat,S.dec,hr);
+   if(s2.h<=0.5){need=Infinity;worst=hr;if(hr%1===0)rows+='<tr><td>'+hr.toFixed(1)+'</td><td colspan="4">sun below 0.5&deg;</td></tr>';continue;}
+   var q=GL.shadow(H,s2.h,s2.A,Ah),reach=Math.max(0,-q.x);
+   if(reach>need){need=reach;worst=hr;}
+   if(hr%1===0)rows+='<tr><td>'+hr.toFixed(1)+'</td><td>'+s2.h.toFixed(1)+'&deg;</td><td>'+s2.A.toFixed(0)+'&deg;</td><td>'+n(q.len,1)+' m</td><td>'+n(reach,1)+' m</td></tr>';
+  }
+  $('oShTable').innerHTML=rows;
+  if(need===Infinity){$('oNeed').innerHTML='not possible: sun is down during part of the window';$('oGapTxt').innerHTML='<small>Shorten the window to daylight hours for this date.</small>';}
+  else{
+   $('oNeed').innerHTML='<b>'+n(need,2)+' m</b> <small>('+m2ft(need)+', worst at '+(worst===null?'-':worst.toFixed(1))+' h)</small>';
+   var ok=gap>=need;
+   $('oGapTxt').innerHTML='<span class="tag '+(ok?'g0':'g2')+'">'+(ok?'No shade in window':'Shaded part of the day')+'</span> <small>'+(ok?'Your '+n(gap,1)+' m gap clears the shadow on this date from '+w0+' to '+w1+' h solar time.':'Your '+n(gap,1)+' m gap is '+n(need-gap,1)+' m short. Move the house back, lower the obstacle, or accept shade at the edges of the day.')+'</small>';
+  }
+  $('oGap').innerHTML=n(gap,2)+' m';
+
+  // 3. DLI and lamps
+  var hrs=Math.max(0.5,Math.min(24,v('lh'))),tgt=Math.max(0,v('tDLI'));
+  var out=Math.max(0,v('outDLI'));if($('outUnit').value==='mj')out*=2.0;
+  var nat=out*Math.max(0,Math.min(100,v('ghT')))/100,supp=Math.max(0,tgt-nat);
+  var ppfd=GL.ppfdFor(supp,hrs),eff=Math.max(0.05,v('eff')),W=ppfd/eff,A=Math.max(0,v('area')),kW=W*A/1000;
+  var kwh=kW*hrs,price=Math.max(0,v('price'));
+  var L=GL.LAMPS[$('lamp').value];
+  $('oPPFD').innerHTML=supp>0?n(ppfd,0)+' &micro;mol/m&sup2;/s <small>for '+hrs+' h</small>':'0 <small>(sunlight already meets the target)</small>';
+  $('oNat').innerHTML=n(nat,1)+' mol/m&sup2;/day';
+  $('oSupp').innerHTML=n(supp,1)+' mol/m&sup2;/day';
+  $('oWm2').innerHTML='<b>'+n(W,0)+' W/m&sup2;</b> <small>('+n(W/10.764,1)+' W/ft&sup2;)</small>';
+  var b=GL.band(W),BT=[['Low, under 24 W/m&sup2;','g0','Low supplemental lighting. Fine for seedlings, maintenance light or photoperiod control; it will not move a fruiting crop much in dark months.'],['Moderate, 24 to 50 W/m&sup2;','g1','Moderate supplemental lighting. Typical for leafy crops and ornamentals topping up winter light.'],['High, 50 W/m&sup2; and above','g2','High-intensity production lighting. Lamp heat now matters in the heat balance: plan for less boiler heat on lit nights, and for ventilation or dehumidification.']];
+  $('oBand').innerHTML='<span class="tag '+BT[b][1]+'">'+BT[b][0]+'</span>';
+  $('oBandTxt').innerHTML='<small>'+BT[b][2]+'</small>';
+  $('oKW').innerHTML=n(kW,1)+' kW <small>('+n(kW*3412.14,0)+' BTU/hr of heat)</small>';
+  $('oCost').innerHTML=n(kwh,0)+' kWh, $'+n(kwh*price,2)+' / $'+n(kwh*price*30,0);
+  $('oHeat').innerHTML=n(W*L.vis/100,0)+' / '+n(W*L.ir/100,0)+' / '+n(W*L.th/100,0)+' W/m&sup2;';
+  var cp=Math.max(0,v('ppfdIn'));$('oCheck').innerHTML=n(GL.dli(cp,hrs),2)+' mol/m&sup2;/day <small>('+n(cp/eff,0)+' W/m&sup2;)</small>';
+  // lamp table at the same PPFD
+  var P=supp>0?ppfd:cp,t2='<tr><th>Lamp</th><th>&micro;mol/J</th><th>Visible / IR / thermal</th><th>W/m&sup2; for '+n(P,0)+' &micro;mol</th><th>$ per 30 days</th></tr>';
+  Object.keys(GL.LAMPS).forEach(function(k){var l=GL.LAMPS[k],w=P/l.eff,c=w*A/1000*hrs*price*30;
+   t2+='<tr><td>'+l.name+'</td><td>'+l.eff+'</td><td>'+l.vis+' / '+l.ir+' / '+l.th+'%</td><td>'+n(w,0)+'</td><td>$'+n(c,0)+'</td></tr>';});
+  $('oLampTable').innerHTML=t2;
+ }
+ $('glz').addEventListener('change',function(){var g=GLZ[this.value];if(g){$('gn').value=g[0];$('gK').value=g[1];$('gL').value=g[2];}calc();});
+ ['gn','gK','gL'].forEach(function(id){$(id).addEventListener('input',function(){$('glz').value='custom';});});
+ $('ridge').addEventListener('change',function(){if(this.value!=='custom'){$('raz').value=this.value==='90'?0:-90;}calc();});
+ $('raz').addEventListener('input',function(){$('ridge').value='custom';});
+ $('crop').addEventListener('change',function(){if(this.value!=='0'){$('tDLI').value=this.value;}calc();});
+ $('tDLI').addEventListener('input',function(){$('crop').value='0';});
+ $('lamp').addEventListener('change',function(){$('eff').value=GL.LAMPS[this.value].eff;calc();});
+ document.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',calc);x.addEventListener('change',calc);});
+ calc();
+})();}
+</script>
+</body>
+</html>
