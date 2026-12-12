@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenhouse Psychrometric Calculator: Dew Point, Pad-and-Fan, U-Value | ShelfRadar</title>
+<meta name="description" content="Free greenhouse psychrometric calculator. Humidity ratio, enthalpy, dew point and condensation (Botrytis) risk, pad-and-fan cooling outlet temp and water use, and covering U-value heat loss. No signup.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ivoryrsyc.github.io/greenhouse-psychrometrics-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="Greenhouse Psychrometric Calculator: Dew Point, Pad-and-Fan, U-Value">
+<meta property="og:description" content="Dew point and condensation risk, pad-and-fan outlet temperature and water use, and covering heat loss from layer thickness and conductivity. Free, runs in your browser.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/greenhouse-psychrometrics-calculator.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Greenhouse Psychrometric Calculator: Dew Point, Pad-and-Fan, U-Value">
+<meta name="twitter:description" content="Dew point and condensation risk, pad-and-fan outlet temperature and water use, and covering heat loss. Free, runs in your browser.">
+<meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Greenhouse Psychrometric Calculator","url":"https://ivoryrsyc.github.io/greenhouse-psychrometrics-calculator.html","description":"Psychrometrics, dew point and condensation risk, pad-and-fan evaporative cooling and multi-layer covering heat loss for commercial greenhouses and indoor farms.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Taegwan Lee"}}</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:16px;color:#1d2a20;line-height:1.5;background:#fff}
+h1{font-size:1.5rem;margin:.2em 0 .3em}
+h2{font-size:1.15rem;margin-top:1.8em;border-bottom:2px solid #cfe3d2;padding-bottom:4px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
+input,select{width:100%;font-size:16px;padding:10px;border:1px solid #9bb5a1;border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.out{background:#eef7ef;border:2px solid #2f7d3c;border-radius:12px;padding:14px;margin-top:18px}
+.big{font-size:1.7rem;font-weight:700;color:#1f5e2b}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid #dbe8dd;text-align:left;vertical-align:top}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.btn{display:block;text-align:center;background:#2f7d3c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:10px 0;border:0;font-size:16px;width:100%;cursor:pointer}
+.btn.alt{background:#fff;color:#2f7d3c;border:2px solid #2f7d3c}
+.btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:.9rem;margin:8px 0}
+small{color:#4d5f52}
+footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
+.next{border:1px solid #d5dfd7;border-radius:14px;padding:18px;margin-top:16px;background:#fff;box-shadow:0 1px 3px rgba(20,40,25,.08)}
+.next .k{font-size:.8rem;font-weight:600;color:#4d5f52;text-transform:uppercase;letter-spacing:.04em}
+.next h3{margin:4px 0 6px;font-size:1.1rem}
+.next p{margin:0 0 12px;font-size:.95rem}
+.next .btn{margin:6px 0 0}
+.top{font-size:.9rem;margin:0 0 10px}
+.top a{color:#2f7d3c;margin-right:12px;display:inline-block}
+.risk{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;color:#fff}
+.r0{background:#2f7d3c}.r1{background:#b7791f}.r2{background:#c2410c}.r3{background:#b91c1c}
+.layer{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:8px;align-items:end;margin-top:6px}
+.layer label{margin:0 0 2px;font-size:.8rem;font-weight:600}
+.layer button{border:1px solid #9bb5a1;background:#fff;border-radius:8px;padding:10px 12px;font-size:16px;cursor:pointer}
+code{background:#f1f5f2;padding:1px 4px;border-radius:4px;font-size:.88em}
+.toc{font-size:.92rem}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}.layer{grid-template-columns:1fr 1fr auto}.layer .lm{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="./">ShelfRadar home</a><a href="hydro-ec-calculator.html">Hydroponic EC calculator</a><a href="greenhouse-btu-calculator.html">Greenhouse BTU calculator</a></nav>
+<h1>Greenhouse Psychrometric Calculator</h1>
+<p>Four engineering checks for commercial greenhouses and indoor farms, in one page: air properties, dew point and condensation risk, pad-and-fan cooling, and covering heat loss. It uses the same formulas taught in bioenvironmental control engineering courses. Everything runs in your browser; nothing is sent anywhere.</p>
+<p class="toc">Jump to: <a href="#air">1. Air properties</a> &middot; <a href="#dew">2. Dew point &amp; condensation</a> &middot; <a href="#pad">3. Pad-and-fan</a> &middot; <a href="#cover">4. Covering heat loss</a> &middot; <a href="#math">Formulas</a></p>
+
+<h2 id="air">1. Greenhouse air</h2>
+<div class="row3">
+<div><label for="t">Dry-bulb temp (&deg;C)</label><input id="t" type="number" value="24" step="0.1" inputmode="decimal"></div>
+<div><label for="rh">Relative humidity (%)</label><input id="rh" type="number" value="80" min="0" max="100" step="0.5" inputmode="decimal"></div>
+<div><label for="elev">Elevation (m)</label><input id="elev" type="number" value="0" step="10" inputmode="decimal"></div>
+</div>
+<div class="out" aria-live="polite">
+<div>Humidity ratio</div>
+<div class="big" id="oW">-</div>
+<table>
+<tr><td>Barometric pressure <i>P</i></td><td id="oP">-</td></tr>
+<tr><td>Saturation vapor pressure <i>P<sub>ws</sub></i></td><td id="oPws">-</td></tr>
+<tr><td>Vapor pressure <i>P<sub>w</sub></i></td><td id="oPw">-</td></tr>
+<tr><td>Vapor pressure deficit (VPD, air)</td><td id="oVPD">-</td></tr>
+<tr><td>Enthalpy <i>h</i></td><td id="oH">-</td></tr>
+<tr><td>Specific volume <i>v</i></td><td id="oV">-</td></tr>
+<tr><td>Wet-bulb temperature</td><td id="oTwb">-</td></tr>
+<tr><td>Dew point <i>t<sub>d</sub></i></td><td id="oTd">-</td></tr>
+</table>
+</div>
+
+<h2 id="dew">2. Dew point and condensation / Botrytis risk</h2>
+<p>Water condenses on any surface colder than the dew point of the air around it. At night, leaves cool below air temperature by radiating to a cold roof (often 1&ndash;3&nbsp;&deg;C on clear nights), and the covering's inner face is colder still. Free water on leaves for a few hours is what <i>Botrytis cinerea</i> (gray mold) and downy mildew need to infect.</p>
+<div class="row">
+<div><label for="ts">Leaf or glass surface temp (&deg;C)</label><input id="ts" type="number" value="20" step="0.1" inputmode="decimal"></div>
+<div><label>&nbsp;</label><button class="btn alt sm" id="useCover" type="button">Use inner covering temp from section 4</button></div>
+</div>
+<div class="out" aria-live="polite">
+<div>Margin above dew point</div>
+<div class="big" id="oMargin">-</div>
+<p style="margin:6px 0"><span class="risk" id="oRisk">-</span></p>
+<p id="oRiskTxt" style="margin:0"></p>
+<table>
+<tr><td>Air dew point</td><td id="oTd2">-</td></tr>
+<tr><td>RH that would condense on this surface</td><td id="oRHc">-</td></tr>
+<tr><td>Max RH to keep a 2&nbsp;&deg;C safety margin</td><td id="oRHsafe">-</td></tr>
+</table>
+</div>
+
+<h2 id="pad">3. Pad-and-fan evaporative cooling</h2>
+<p>Uses the outside air entering the pad. Defaults: a hot, fairly dry afternoon.</p>
+<div class="row3">
+<div><label for="pt">Outside dry-bulb (&deg;C)</label><input id="pt" type="number" value="35" step="0.1" inputmode="decimal"></div>
+<div><label for="prh">Outside RH (%)</label><input id="prh" type="number" value="40" min="0" max="100" step="0.5" inputmode="decimal"></div>
+<div><label for="eff">Pad efficiency (%)</label><input id="eff" type="number" value="80" min="0" max="100" step="1" inputmode="decimal"></div>
+</div>
+<div class="row">
+<div><label for="q">Fan airflow (m&sup3;/s)</label><input id="q" type="number" value="20" min="0" step="0.5" inputmode="decimal"></div>
+<div><label>Same airflow in CFM</label><input id="qcfm" type="text" readonly tabindex="-1"></div>
+</div>
+<div class="out" aria-live="polite">
+<div>Air leaving the pad</div>
+<div class="big" id="oTout">-</div>
+<table>
+<tr><td>Outside wet-bulb</td><td id="oPwb">-</td></tr>
+<tr><td>Cooling (dry-bulb drop)</td><td id="oDrop">-</td></tr>
+<tr><td>RH leaving the pad</td><td id="oPrh">-</td></tr>
+<tr><td>Dry-air mass flow (<i>Q</i> / <i>v</i>)</td><td id="oMda">-</td></tr>
+<tr><td>Humidity ratio in &rarr; out</td><td id="oWio">-</td></tr>
+<tr><td><b>Water evaporated</b></td><td id="oWater">-</td></tr>
+<tr><td>Same per 10-hour cooling day</td><td id="oWaterDay">-</td></tr>
+<tr><td>Sensible cooling delivered</td><td id="oSens">-</td></tr>
+</table>
+<p><small>Water evaporated only. Add bleed-off (often 5&ndash;20% extra) to size make-up water.</small></p>
+</div>
+
+<h2 id="cover">4. Covering heat loss (multi-layer U-value)</h2>
+<p>Build the covering from the outside in. Each layer adds a resistance <i>L/k</i>.</p>
+<div id="layers"></div>
+<p><small>Realistic air gap: a still-air gap thicker than ~4 mm starts to convect and pass radiation, so its resistance levels off near 0.17 m&sup2;K/W (ASHRAE air-space data). Pure conduction would overstate it.</small></p>
+<button class="btn alt sm" id="addLayer" type="button">+ Add layer</button>
+<label for="films">Surface air films</label>
+<select id="films">
+<option value="1" selected>Include (R in 0.12, out 0.03 m&sup2;K/W)</option>
+<option value="0">Ignore: pure conduction, U = 1/&Sigma;(L/k)</option>
+</select>
+<label for="gap">Air gap model</label>
+<select id="gap">
+<option value="real" selected>Realistic: k 0.026, R capped at 0.17</option>
+<option value="cond">Conduction only: R = L/0.026</option>
+</select>
+<div class="row3">
+<div><label for="area">Covering area (m&sup2;)</label><input id="area" type="number" value="1000" min="0" inputmode="decimal"></div>
+<div><label for="cti">Inside (&deg;C)</label><input id="cti" type="number" value="18" step="0.5" inputmode="decimal"></div>
+<div><label for="cto">Outside (&deg;C)</label><input id="cto" type="number" value="-5" step="0.5" inputmode="decimal"></div>
+</div>
+<div class="out" aria-live="polite">
+<div>Heat loss through the covering</div>
+<div class="big" id="oQ">-</div>
+<table id="oLayers"></table>
+<table>
+<tr><td>Total resistance &Sigma;R</td><td id="oR">-</td></tr>
+<tr><td><b>U-value</b></td><td id="oU">-</td></tr>
+<tr><td>Same in BTU/hr&middot;ft&sup2;&middot;&deg;F</td><td id="oUip">-</td></tr>
+<tr><td>Heat loss in BTU/hr</td><td id="oQbtu">-</td></tr>
+<tr><td>Inner covering surface temp</td><td id="oTsi">-</td></tr>
+<tr><td>Condensation on the inside of the covering?</td><td id="oCond">-</td></tr>
+</table>
+<p><small>Covering conduction only. Air leakage, ground loss and night radiation are extra; for a full heater size use the <a href="greenhouse-btu-calculator.html">greenhouse BTU calculator</a>.</small></p>
+</div>
+
+<div class="next">
+<div class="k">Next step for growers, from $12</div>
+<h3>HydroMix Pro: the grower workbook</h3>
+<p>An offline file that turns a target ppm into grams of each dry salt for your tank, with EC, VPD and DLI in one workbook. Three tiers: $12, $29 and $49. Code SALT20 takes 20% off. Heating a greenhouse this winter? The $5 Winter Greenhouse BTU sheet gives heater size, watts and the electric cost for your coldest night.</p>
+<a class="btn" href="https://5210279140780.gumroad.com/l/hydromix-pro-v1-5?utm_source=ivoryrsyc&amp;utm_medium=psychro_calculator">Get HydroMix Pro on Gumroad</a>
+<a class="btn alt" href="https://5210279140780.gumroad.com/l/ebmyqa?utm_source=ivoryrsyc&amp;utm_medium=psychro_calculator">Winter Greenhouse BTU sheet, $5</a>
+</div>
+
+<div class="next">
+<div class="k">For grow-supply stores, $39 one time</div>
+<h3>ShelfRadar audit</h3>
+<p>Sell greenhouse, hydroponic or seed supplies on Shopify? The audit compares your store with one competitor: what sold out, what came back in stock and what changed price. The first 10 rows are free by <a href="mailto:hello@getshelfradar.com?subject=Free%2010-row%20ShelfRadar%20sample">email</a>.</p>
+<a class="btn" href="https://5210279140780.gumroad.com/l/shelf-radar-audit?utm_source=ivoryrsyc&amp;utm_medium=psychro_calculator">Get the $39 ShelfRadar audit</a>
+</div>
+
+<h2 id="math">Formulas used</h2>
+<p><small><b>Saturation vapor pressure</b> (ASHRAE Handbook of Fundamentals, Hyland&ndash;Wexler), <i>T</i> in K, <i>P<sub>ws</sub></i> in Pa. Over water (0&ndash;200&nbsp;&deg;C): ln&nbsp;<i>P<sub>ws</sub></i> = C8/T + C9 + C10&middot;T + C11&middot;T&sup2; + C12&middot;T&sup3; + C13&middot;ln&nbsp;T, with C8 = &minus;5.8002206&times;10&sup3;, C9 = 1.3914993, C10 = &minus;4.8640239&times;10<sup>&minus;2</sup>, C11 = 4.1764768&times;10<sup>&minus;5</sup>, C12 = &minus;1.4452093&times;10<sup>&minus;8</sup>, C13 = 6.5459673. Below 0&nbsp;&deg;C the over-ice equation (C1&ndash;C7) is used.</small></p>
+<p><small><b>Air properties</b>: <i>P<sub>w</sub></i> = <i>P<sub>ws</sub></i>&middot;RH/100; <i>W</i> = 0.62198&middot;<i>P<sub>w</sub></i>/(<i>P</i> &minus; <i>P<sub>w</sub></i>) kg/kg dry air; <i>h</i> = 1.006&middot;t + <i>W</i>&middot;(2501 + 1.805&middot;t) kJ/kg dry air; <i>v</i> = 287.055&middot;<i>T</i>&middot;(1 + 1.6078&middot;<i>W</i>)/<i>P</i> m&sup3;/kg dry air. Pressure from elevation <i>Z</i>: <i>P</i> = 101325&middot;(1 &minus; 2.25577&times;10<sup>&minus;5</sup>&middot;Z)<sup>5.2559</sup>.</small></p>
+<p><small><b>Dew point</b> (0&ndash;70&nbsp;&deg;C): <i>t<sub>d</sub></i> = &minus;35.957 &minus; 1.8726&middot;ln&nbsp;<i>P<sub>w</sub></i> + 1.1689&middot;(ln&nbsp;<i>P<sub>w</sub></i>)&sup2;, <i>P<sub>w</sub></i> in Pa. Below 0&nbsp;&deg;C (frost point, &minus;60&ndash;0&nbsp;&deg;C): <i>t<sub>d</sub></i> = &minus;60.45 + 7.0322&middot;ln&nbsp;<i>P<sub>w</sub></i> + 0.3700&middot;(ln&nbsp;<i>P<sub>w</sub></i>)&sup2;. Risk bands on the surface margin <i>t<sub>s</sub></i> &minus; <i>t<sub>d</sub></i>: &le;0 condensing, 0&ndash;1 high, 1&ndash;3 moderate, &gt;3&nbsp;&deg;C low.</small></p>
+<p><small><b>Pad-and-fan</b>: wet-bulb <i>t*</i> is solved from the adiabatic saturation relation <i>W</i> = [(2501 &minus; 2.326&middot;t*)&middot;<i>W<sub>s</sub></i>* &minus; 1.006&middot;(t &minus; t*)] / (2501 + 1.86&middot;t &minus; 4.186&middot;t*). Outlet <i>t</i><sub>2</sub> = <i>t</i><sub>1</sub> &minus; &eta;&middot;(<i>t</i><sub>1</sub> &minus; <i>t*</i>). The process follows constant enthalpy, so <i>W</i><sub>2</sub> = (<i>h</i><sub>1</sub> &minus; 1.006&middot;<i>t</i><sub>2</sub>)/(2501 + 1.805&middot;<i>t</i><sub>2</sub>). Dry-air flow <i>m</i> = <i>Q</i>/<i>v</i><sub>1</sub>; water = <i>m</i>&middot;(<i>W</i><sub>2</sub> &minus; <i>W</i><sub>1</sub>)&middot;3600 kg/h (&asymp; L/h).</small></p>
+<p><small><b>Covering</b>: 1/<i>U</i> = R<sub>in</sub> + &Sigma;(<i>L<sub>i</sub></i>/<i>k<sub>i</sub></i>) + R<sub>out</sub>; <i>q</i> = <i>U</i>&middot;<i>A</i>&middot;&Delta;T. Conductivities (W/m&middot;K): glass 1.00, polyethylene film 0.33, PVC film 0.16, EVA film 0.35, polycarbonate 0.20, acrylic (PMMA) 0.19, still air 0.026. Plastic films fall in the 0.13&ndash;0.42 range; check your supplier's sheet. Inner surface temp = t<sub>in</sub> &minus; U&middot;R<sub>in</sub>&middot;(t<sub>in</sub> &minus; t<sub>out</sub>). Thin plastic films are partly transparent to long-wave radiation, so real single and double poly lose somewhat more than this model at night (measured U about 6&ndash;8 and 4&ndash;5 W/m&sup2;K).</small></p>
+
+<h2>Quick examples</h2>
+<p>Air at 24&nbsp;&deg;C and 80% RH at sea level holds 0.0150 kg of water per kg of dry air, and its dew point is about 20.2&nbsp;&deg;C. A leaf at 20&nbsp;&deg;C is just below that and will get wet. Outside air at 35&nbsp;&deg;C and 40% RH has a wet-bulb near 23.9&nbsp;&deg;C, so an 80% pad delivers about 26.1&nbsp;&deg;C air; at 20&nbsp;m&sup3;/s it evaporates roughly 290 L of water an hour.</p>
+
+<footer><a href="./">ShelfRadar</a> by Taegwan Lee, horticulture student in Korea &middot; <a href="hydro-ec-calculator.html">Hydroponic EC calculator</a> &middot; <a href="greenhouse-btu-calculator.html">Greenhouse BTU calculator</a> &middot; questions: <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a></footer>
+
+<script>
+var GH=(function(){
+ function pws(tC){ // Pa, ASHRAE Hyland-Wexler
+  var T=tC+273.15;
+  if(tC>=0){return Math.exp(-5.8002206e3/T+1.3914993-4.8640239e-2*T+4.1764768e-5*T*T-1.4452093e-8*T*T*T+6.5459673*Math.log(T));}
+  return Math.exp(-5.6745359e3/T+6.3925247-9.677843e-3*T+6.2215701e-7*T*T+2.0747825e-9*T*T*T-9.484024e-13*T*T*T*T+4.1635019*Math.log(T));
+ }
+ function pAlt(z){return 101325*Math.pow(1-2.25577e-5*z,5.2559);}
+ function W(pw,P){return 0.62198*pw/(P-pw);}
+ function h(t,w){return 1.006*t+w*(2501+1.805*t);}
+ function vol(t,w,P){return 287.055*(t+273.15)*(1+1.6078*w)/P;}
+ function dew(pw){var a=Math.log(pw);var td=-35.957-1.8726*a+1.1689*a*a;if(td<0){td=-60.45+7.0322*a+0.37*a*a;}return td;}
+ function wetBulb(t,w,P){ // bisection on adiabatic saturation equation
+  var lo=-40,hi=t,m,i;
+  for(i=0;i<80;i++){m=(lo+hi)/2;var ws=W(pws(m),P);var wc=((2501-2.326*m)*ws-1.006*(t-m))/(2501+1.86*t-4.186*m);if(wc>w){hi=m;}else{lo=m;}}
+  return (lo+hi)/2;
+ }
+ function air(t,rh,P){var s=pws(t),pw=s*rh/100,w=W(pw,P);return{P:P,pws:s,pw:pw,W:w,h:h(t,w),v:vol(t,w,P),vpd:s-pw,td:dew(pw),twb:wetBulb(t,w,P)};}
+ function risk(margin){if(margin<=0)return 3;if(margin<=1)return 2;if(margin<=3)return 1;return 0;}
+ function pad(t,rh,eff,Q,P){
+  var a=air(t,rh,P);var t2=t-eff/100*(t-a.twb);var w2=(a.h-1.006*t2)/(2501+1.805*t2);
+  var m=Q/a.v;var water=m*(w2-a.W)*3600;var rh2=Math.min(100,100*(w2*P/(0.62198+w2))/pws(t2));
+  var cpa=1.006+1.86*a.W;return{a:a,t2:t2,w2:w2,rh2:rh2,mda:m,water:water,sensible:m*cpa*(t-t2)};
+ }
+ function cover(layers,films,gapReal){
+  var rs=layers.map(function(l){var r=(l.L/1000)/l.k;if(gapReal&&l.gap){r=Math.min(r,0.17);}return r;});
+  var ri=films?0.12:0,ro=films?0.03:0;var R=ri+ro+rs.reduce(function(s,x){return s+x;},0);
+  return{rs:rs,ri:ri,ro:ro,R:R,U:1/R};
+ }
+ return{pws:pws,pAlt:pAlt,W:W,h:h,vol:vol,dew:dew,wetBulb:wetBulb,air:air,risk:risk,pad:pad,cover:cover};
+})();
+if(typeof module!=='undefined'){module.exports=GH;}
+
+if(typeof document!=='undefined'){(function(){
+ var MAT={glass:['Glass',1.00,4],pe:['Polyethylene film',0.33,0.15],pvc:['PVC film',0.16,0.15],eva:['EVA film',0.35,0.15],pc:['Polycarbonate',0.20,4],pmma:['Acrylic (PMMA)',0.19,4],air:['Air gap',0.026,20],custom:['Custom',0.30,1]};
+ var $=function(id){return document.getElementById(id);};
+ function v(id){var x=parseFloat($(id).value);return isFinite(x)?x:0;}
+ function F(c){return (c*9/5+32).toFixed(1)+' &deg;F';}
+ function C(c){return c.toFixed(1)+' &deg;C <small>('+F(c)+')</small>';}
+ function n(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+ var RISK=[['Low','r0','Surface is well above the dew point. No free water expected.'],['Moderate','r1','Within 3 &deg;C of the dew point. A clear night or a drop in heating can push it over. Consider a small heat bump or venting to dump moisture.'],['High','r2','Within 1 &deg;C. Expect dew on leaves or the covering soon. Raise heat, dehumidify, or run horizontal airflow fans now.'],['Condensing','r3','Surface is at or below the dew point: water is forming. Leaf wetness this long is enough for Botrytis and downy mildew to infect.']];
+ var lastTsi=null;
+ function addLayer(key,L){
+  var d=document.createElement('div');d.className='layer';
+  var opts=Object.keys(MAT).map(function(k){return '<option value="'+k+'"'+(k===key?' selected':'')+'>'+MAT[k][0]+'</option>';}).join('');
+  d.innerHTML='<div class="lm"><label>Material</label><select class="m">'+opts+'</select></div><div><label>Thickness (mm)</label><input class="L" type="number" step="0.01" min="0" inputmode="decimal" value="'+L+'"></div><div><label>k (W/m&middot;K)</label><input class="k" type="number" step="0.001" min="0.001" inputmode="decimal" value="'+MAT[key][1]+'"></div><div><label>&nbsp;</label><button type="button" aria-label="Remove layer">&times;</button></div>';
+  d.querySelector('.m').addEventListener('change',function(){var m=MAT[this.value];d.querySelector('.k').value=m[1];d.querySelector('.L').value=m[2];calc();});
+  d.querySelector('button').addEventListener('click',function(){if($('layers').children.length>1){d.remove();calc();}});
+  d.querySelectorAll('input').forEach(function(x){x.addEventListener('input',calc);});
+  $('layers').appendChild(d);
+ }
+ function calc(){
+  var P=GH.pAlt(v('elev')),t=v('t'),rh=Math.min(Math.max(v('rh'),0.1),100);
+  var a=GH.air(t,rh,P);
+  $('oW').innerHTML=a.W.toFixed(5)+' kg/kg <small>('+(a.W*1000).toFixed(2)+' g/kg dry air)</small>';
+  $('oP').innerHTML=n(P/1000,2)+' kPa';
+  $('oPws').innerHTML=n(a.pws,0)+' Pa';
+  $('oPw').innerHTML=n(a.pw,0)+' Pa';
+  $('oVPD').innerHTML=(a.vpd/1000).toFixed(2)+' kPa';
+  $('oH').innerHTML=a.h.toFixed(2)+' kJ/kg dry air';
+  $('oV').innerHTML=a.v.toFixed(4)+' m&sup3;/kg dry air';
+  $('oTwb').innerHTML=C(a.twb);
+  $('oTd').innerHTML=C(a.td);
+  // condensation
+  var ts=v('ts'),mg=ts-a.td,r=GH.risk(mg);
+  $('oMargin').innerHTML=(mg>=0?'+':'')+mg.toFixed(1)+' &deg;C';
+  $('oRisk').className='risk '+RISK[r][1];$('oRisk').textContent=RISK[r][0]+' risk';
+  $('oRiskTxt').innerHTML=RISK[r][2];
+  $('oTd2').innerHTML=C(a.td);
+  $('oRHc').innerHTML=Math.min(100,100*GH.pws(ts)/a.pws).toFixed(0)+'%';
+  $('oRHsafe').innerHTML=Math.min(100,100*GH.pws(ts-2)/a.pws).toFixed(0)+'%';
+  // pad and fan
+  var Q=Math.max(v('q'),0);$('qcfm').value=n(Q*2118.88,0)+' CFM';
+  var p=GH.pad(v('pt'),Math.min(Math.max(v('prh'),0.1),100),Math.min(Math.max(v('eff'),0),100),Q,P);
+  $('oTout').innerHTML=C(p.t2);
+  $('oPwb').innerHTML=C(p.a.twb);
+  $('oDrop').innerHTML=(v('pt')-p.t2).toFixed(1)+' &deg;C';
+  $('oPrh').innerHTML=p.rh2.toFixed(0)+'%';
+  $('oMda').innerHTML=p.mda.toFixed(2)+' kg/s';
+  $('oWio').innerHTML=(p.a.W*1000).toFixed(2)+' &rarr; '+(p.w2*1000).toFixed(2)+' g/kg';
+  $('oWater').innerHTML='<b>'+n(p.water,0)+' L/hr</b> <small>('+n(p.water/3.785,0)+' US gal/hr)</small>';
+  $('oWaterDay').innerHTML=n(p.water*10/1000,1)+' m&sup3;';
+  $('oSens').innerHTML=n(p.sensible,0)+' kW';
+  // covering
+  var rows=[].slice.call($('layers').children).map(function(d){var key=d.querySelector('.m').value;return{name:MAT[key][0],gap:key==='air',L:Math.max(parseFloat(d.querySelector('.L').value)||0,0),k:Math.max(parseFloat(d.querySelector('.k').value)||0.001,0.001)};});
+  var c=GH.cover(rows,$('films').value==='1',$('gap').value==='real');
+  var html='<tr><th>Layer</th><th style="text-align:right">R = L/k (m&sup2;K/W)</th></tr>';
+  if(c.ro)html+='<tr><td>Outside air film</td><td>'+c.ro.toFixed(3)+'</td></tr>';
+  rows.forEach(function(l,i){html+='<tr><td>'+l.name+', '+l.L+' mm, k '+l.k+'</td><td>'+c.rs[i].toFixed(4)+'</td></tr>';});
+  if(c.ri)html+='<tr><td>Inside air film</td><td>'+c.ri.toFixed(3)+'</td></tr>';
+  $('oLayers').innerHTML=html;
+  var ti=v('cti'),to=v('cto'),A=Math.max(v('area'),0),q=c.U*A*(ti-to);
+  $('oQ').innerHTML=n(q/1000,1)+' kW';
+  $('oR').innerHTML=c.R.toFixed(4)+' m&sup2;K/W';
+  $('oU').innerHTML='<b>'+c.U.toFixed(2)+' W/m&sup2;&middot;K</b>';
+  $('oUip').innerHTML=(c.U/5.678).toFixed(3);
+  $('oQbtu').innerHTML=n(q*3.41214,0)+' BTU/hr';
+  if(c.ri){lastTsi=ti-c.U*c.ri*(ti-to);$('oTsi').innerHTML=C(lastTsi);
+   var mc=lastTsi-a.td;$('oCond').innerHTML=mc<=0?'<b>Yes</b>, '+(-mc).toFixed(1)+' &deg;C below dew point of section 1 air':'No, '+mc.toFixed(1)+' &deg;C above dew point';}
+  else{lastTsi=null;$('oTsi').textContent='needs surface films';$('oCond').textContent='-';}
+ }
+ addLayer('pe',0.15);addLayer('air',20);addLayer('pe',0.15);
+ $('addLayer').addEventListener('click',function(){addLayer('pe',0.15);calc();});
+ $('useCover').addEventListener('click',function(){if(lastTsi!==null){$('ts').value=lastTsi.toFixed(1);calc();}});
+ document.querySelectorAll('input,select').forEach(function(x){if(!x.closest('.layer')){x.addEventListener('input',calc);x.addEventListener('change',calc);}});
+ calc();
+})();}
+</script>
+</body>
+</html>
