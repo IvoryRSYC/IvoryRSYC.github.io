@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barn &amp; Cold Room Insulation and Condensation Calculator: R-Value, Surface Temperature, Dew Point | ShelfRadar</title>
+<meta name="description" content="Free insulation and condensation calculator for livestock barns and cold rooms. R-value and U-value of a wall, roof or panel, inner surface temperature against dew point, the minimum R-value and insulation thickness that stop surface condensation, and where the dew point falls inside the wall.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ivoryrsyc.github.io/ag-insulation-condensation-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="Barn &amp; Cold Room Insulation and Condensation Calculator">
+<meta property="og:description" content="Will this barn wall or cold room panel sweat? Surface temperature against dew point, and the insulation thickness that stops it. Free, runs in your browser.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/ag-insulation-condensation-calculator.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Barn &amp; Cold Room Insulation and Condensation Calculator">
+<meta name="twitter:description" content="R-value, surface temperature vs dew point and the minimum insulation that stops condensation. Free, runs in your browser.">
+<meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Barn & Cold Room Insulation and Condensation Calculator","url":"https://ivoryrsyc.github.io/ag-insulation-condensation-calculator.html","description":"Thermal resistance and U-value of a layered wall, roof or insulated panel for livestock barns and produce cold rooms, warm-side surface temperature against the dew point of the warm-side air, the condensation-free maximum U-value and minimum insulation thickness, the critical relative humidity and outside temperature, and the temperature profile through the layers with the position of the dew-point plane.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Taegwan Lee"},"publisher":{"@type":"Organization","name":"ShelfRadar","url":"https://ivoryrsyc.github.io/"}}</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:700px;margin:0 auto;padding:16px;color:#1d2a20;line-height:1.5;background:#fff}
+h1{font-size:1.5rem;margin:.2em 0 .3em}
+h2{font-size:1.15rem;margin-top:1.8em;border-bottom:2px solid #cfe3d2;padding-bottom:4px}
+h3{font-size:1rem;margin:1.2em 0 .2em}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
+input,select{width:100%;font-size:16px;padding:10px;border:1px solid #9bb5a1;border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lay{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.out{background:#eef7ef;border:2px solid #2f7d3c;border-radius:12px;padding:14px;margin-top:18px}
+.out.bad{background:#fdeeee;border-color:#a3361f}
+.out.warn{background:#fff8e6;border-color:#b7791f}
+.big{font-size:1.6rem;font-weight:700;color:#1f5e2b}
+.out.bad .big{color:#8a2a17}
+.out.warn .big{color:#7a4f12}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid #dbe8dd;text-align:left;vertical-align:top}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hi td{background:#fff3d6}
+.btn{display:block;text-align:center;background:#2f7d3c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:10px 0;border:0;font-size:16px;width:100%;cursor:pointer}
+.btn.alt{background:#fff;color:#2f7d3c;border:2px solid #2f7d3c}
+small{color:#4d5f52}
+footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
+.next{border:1px solid #d5dfd7;border-radius:14px;padding:18px;margin-top:22px;background:#fff;box-shadow:0 1px 3px rgba(20,40,25,.08)}
+.next h3{margin:4px 0 6px;font-size:1.1rem}
+.next p{margin:0 0 12px;font-size:.95rem}
+.top{font-size:.9rem;margin:0 0 10px}
+.top a{color:#2f7d3c;margin-right:12px;display:inline-block}
+.toc{font-size:.92rem}
+.note{background:#fff8e6;border-left:4px solid #b7791f;padding:8px 10px;border-radius:6px;font-size:.92rem;margin-top:10px}
+.note:empty{display:none}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="./">ShelfRadar home</a><a href="livestock-barn-ventilation-calculator.html">Pig &amp; dairy barn ventilation</a><a href="cold-storage-precooling-calculator.html">Cold room load</a><a href="greenhouse-psychrometrics-calculator.html">Psychrometric calculator</a></nav>
+<h1>Barn &amp; Cold Room Insulation and Condensation Calculator</h1>
+<p>Water dripping from a barn ceiling in January and a cold room panel sweating in July are the same problem. A surface on the warm side of a wall has dropped below the dew point of the air touching it. What decides it is how much of the temperature difference the surface air film takes compared with the whole wall. Add insulation and the surface stays closer to room temperature.</p>
+<p>This page builds the wall layer by layer, gives its R-value and U-value, and checks the warm-side surface against the dew point. It also works out the most heat-conductive wall (highest U) that still stays dry, then the insulation you would have to add to get there. The method is the condensation check in the insulation chapter of a bioenvironmental control engineering textbook (insulation and condensation in livestock housing). Material conductivities are typical values from ASHRAE Fundamentals; surface resistances follow ISO 6946 and ISO 13788. Everything runs in your browser.</p>
+<p class="toc">Jump to: <a href="#in">Wall and conditions</a> &middot; <a href="#res">Result</a> &middot; <a href="#prof">Temperature through the wall</a> &middot; <a href="#math">Formulas</a> &middot; <a href="#ex">Worked example</a></p>
+
+<h2 id="in">Wall and conditions</h2>
+<label for="preset">Start from</label>
+<select id="preset"></select>
+
+<h3>Air on each side</h3>
+<p><small>The warm side is where condensation forms. In a winter barn it is the inside. On a cold room it is the outside of the panel, facing the packhouse or the summer air.</small></p>
+<div class="row3">
+<div><label for="Tw">Warm side air (&deg;C)</label><input id="Tw" type="number" step="0.5" value="18"></div>
+<div><label for="RH">Warm side RH (%)</label><input id="RH" type="number" min="5" max="99" step="1" value="80"></div>
+<div><label for="Tc">Cold side air (&deg;C)</label><input id="Tc" type="number" step="0.5" value="-15"></div>
+</div>
+<div class="row">
+<div><label for="RsiK">Warm side surface</label><select id="RsiK"><option value="0.10">Ceiling or roof, heat flowing up (0.10)</option><option value="0.13">Wall (0.13)</option><option value="0.17">Floor, heat flowing down (0.17)</option><option value="0.25">Corner, or behind pens or stacked boxes (0.25)</option><option value="custom">Custom</option></select></div>
+<div><label for="Rsi">R<sub>si</sub> warm side film (m&sup2;K/W)</label><input id="Rsi" type="number" min="0.02" step="0.01" value="0.13"></div>
+</div>
+<div class="row">
+<div><label for="RseK">Cold side surface</label><select id="RseK"><option value="0.04">Outdoors, wind (0.04)</option><option value="0.10">Inside a cold room with coil fans (0.10)</option><option value="0.13">Still indoor air (0.13)</option><option value="custom">Custom</option></select></div>
+<div><label for="Rse">R<sub>se</sub> cold side film (m&sup2;K/W)</label><input id="Rse" type="number" min="0" step="0.01" value="0.04"></div>
+</div>
+
+<h3>Layers, warm side first</h3>
+<div id="layers"></div>
+<div class="row">
+<div><label for="ins">Insulation to add if needed</label><select id="ins"></select></div>
+<div><label for="margin">Safety margin above dew point (K)</label><input id="margin" type="number" min="0" max="5" step="0.5" value="1"></div>
+</div>
+<p><small>The margin covers dirty surfaces, slower air at the ceiling and small thermal bridges. 1 K is a common choice; use more where steel purlins or panel joints cross the insulation.</small></p>
+
+<h2 id="res">Result</h2>
+<div class="out" id="oBox">
+<div class="big" id="oBig">-</div>
+<div id="oSub"></div>
+<table id="oTab"></table>
+<div class="note" id="oNote"></div>
+</div>
+
+<h2 id="prof">Temperature through the wall</h2>
+<p><small>Temperature at each face, warm side to cold side. Faces below the warm-side dew point are highlighted. Warm-side moist air that leaks or diffuses past that point condenses inside the wall, which is why the vapour retarder goes on the warm side of the insulation.</small></p>
+<table id="oProf"></table>
+
+<div class="next">
+<h3>Related calculators</h3>
+<p>Use the U-value from here for the winter heat balance of a barn, or the panel load of a cold room.</p>
+<a class="btn" href="livestock-barn-ventilation-calculator.html">Pig &amp; dairy barn ventilation calculator</a>
+<a class="btn alt" href="cold-storage-precooling-calculator.html">Cold room refrigeration load calculator</a>
+</div>
+
+<h2 id="math">Formulas</h2>
+<p><small><b>Resistance.</b> Each layer R = thickness / k. Total R<sub>T</sub> = R<sub>si</sub> + &Sigma;R + R<sub>se</sub>, U = 1/R<sub>T</sub>, heat flow q = U&middot;(T<sub>warm</sub> &minus; T<sub>cold</sub>) W/m&sup2;. Thin steel or aluminium skins add almost nothing, so a sandwich panel's R is its core.</small></p>
+<p><small><b>Surface temperature.</b> The same heat crosses every layer, so the temperature drop across each is in proportion to its R: T<sub>s</sub> = T<sub>warm</sub> &minus; (T<sub>warm</sub> &minus; T<sub>cold</sub>)&middot;R<sub>si</sub>/R<sub>T</sub>.</small></p>
+<p><small><b>Dew point.</b> T<sub>d</sub> = 243.04&middot;&gamma;/(17.625 &minus; &gamma;), &gamma; = ln(RH/100) + 17.625&middot;T/(243.04 + T) (Magnus, Alduchov and Eskridge 1996). The surface condenses when T<sub>s</sub> &lt; T<sub>d</sub>.</small></p>
+<p><small><b>Condensation-free limit.</b> Setting T<sub>s</sub> = T<sub>d</sub> + margin gives the textbook's condensation-free heat transmission coefficient: U<sub>max</sub> = (T<sub>warm</sub> &minus; T<sub>d</sub> &minus; margin) / [R<sub>si</sub>&middot;(T<sub>warm</sub> &minus; T<sub>cold</sub>)], or R<sub>T,min</sub> = 1/U<sub>max</sub>. Insulation to add = (R<sub>T,min</sub> &minus; R<sub>T</sub>) &times; k.</small></p>
+<p><small><b>Critical values.</b> The RH at which the present wall starts to sweat is p<sub>ws</sub>(T<sub>s</sub>)/p<sub>ws</sub>(T<sub>warm</sub>). The coldest cold-side temperature it tolerates at the present RH is T<sub>warm</sub> &minus; (T<sub>warm</sub> &minus; T<sub>d</sub>)&middot;R<sub>T</sub>/R<sub>si</sub>.</small></p>
+<p><small><b>Limits.</b> This is a steady one-dimensional check, the dew-point method of ASHRAE Fundamentals. It does not follow vapour diffusion through the layers (the Glaser method of ISO 13788), heat stored in heavy walls, or thermal bridges at purlins, bolts and panel joints. Those bridges are where a barn ceiling usually drips first.</small></p>
+
+<h2 id="ex">Worked example</h2>
+<p id="ex1"></p>
+
+<footer>Made by Taegwan Lee for ShelfRadar. Conductivities are typical values; use the figure on your panel's data sheet when you have it. Questions or corrections: use the contact link on the <a href="./">home page</a>. No phone calls; email only.</footer>
+
+<script>
+const DATA = {"mat":{"none":{"en":"(none)","k":0},"pur":{"en":"Polyurethane / PIR panel core","k":0.023},"spf":{"en":"Spray polyurethane foam","k":0.026},"xps":{"en":"Extruded polystyrene (XPS)","k":0.029},"eps":{"en":"Expanded polystyrene (EPS)","k":0.036},"rockwool":{"en":"Mineral (rock) wool","k":0.038},"glasswool":{"en":"Glass wool batt","k":0.04},"wood":{"en":"Softwood or plywood","k":0.12},"gypsum":{"en":"Gypsum board","k":0.16},"brick":{"en":"Clay brick","k":0.72},"plaster":{"en":"Cement mortar or plaster","k":0.72},"concrete":{"en":"Concrete, normal weight","k":1.4},"steel":{"en":"Steel sheet","k":50.0},"alu":{"en":"Aluminium sheet","k":160.0}},"presets":{"pigwall":{"en":"Pig barn wall, winter (sandwich panel, 50 mm EPS)","Tw":18,"RH":80,"Tc":-15,"Rsi":0.13,"Rse":0.04,"layers":[["steel",0.5],["eps",50],["steel",0.5],["none",0]],"ins":"eps"},"pigceil":{"en":"Pig barn ceiling, winter (plywood, 100 mm glass wool)","Tw":18,"RH":80,"Tc":-12,"Rsi":0.1,"Rse":0.04,"layers":[["wood",9],["glasswool",100],["none",0],["none",0]],"ins":"glasswool"},"dairyroof":{"en":"Dairy barn roof, winter (steel panel, 50 mm PUR)","Tw":8,"RH":85,"Tc":-12,"Rsi":0.1,"Rse":0.04,"layers":[["steel",0.5],["pur",50],["steel",0.5],["none",0]],"ins":"pur"},"block":{"en":"Uninsulated concrete barn wall, winter","Tw":15,"RH":80,"Tc":-10,"Rsi":0.13,"Rse":0.04,"layers":[["concrete",150],["none",0],["none",0],["none",0]],"ins":"xps"},"coldroom":{"en":"Cold room panel at 0 C, summer packhouse outside","Tw":30,"RH":80,"Tc":0,"Rsi":0.13,"Rse":0.1,"layers":[["steel",0.5],["pur",100],["steel",0.5],["none",0]],"ins":"pur"},"freezer":{"en":"Freezer panel at -20 C, summer packhouse outside","Tw":30,"RH":80,"Tc":-20,"Rsi":0.13,"Rse":0.1,"layers":[["steel",0.5],["pur",150],["steel",0.5],["none",0]],"ins":"pur"}}};
+
+function pws(t) { return t >= 0 ? 610.94 * Math.exp(17.625 * t / (t + 243.04)) : 611.21 * Math.exp(22.587 * t / (t + 273.86)); }
+function dewPoint(t, rh) { const g = Math.log(rh / 100) + 17.625 * t / (243.04 + t); return 243.04 * g / (17.625 - g); }
+
+function insulation(o) {
+  const lay = [];
+  o.layers.forEach(([key, mm]) => {
+    const k = DATA.mat[key].k;
+    if (key === 'none' || mm <= 0 || k <= 0) return;
+    lay.push({key, mm, R: mm / 1000 / k});
+  });
+  const Rl = lay.reduce((s, x) => s + x.R, 0);
+  const Rt = o.Rsi + Rl + o.Rse, dT = o.Tw - o.Tc, q = dT / Rt;
+  const Ts = o.Tw - q * o.Rsi, Td = dewPoint(o.Tw, o.RH), lim = Td + o.margin;
+  const r = {Rl, Rt, U: 1 / Rt, q, Ts, Td, gap: Ts - Td};
+  r.cond = Ts < Td;
+  r.marginal = !r.cond && Ts < lim;
+  if (o.Tw - lim <= 0) {
+    Object.assign(r, {possible: false, Rmin: Infinity, Umax: 0, addR: Infinity, addmm: Infinity});
+  } else {
+    r.possible = true;
+    const Rmin = dT > 0 ? o.Rsi * dT / (o.Tw - lim) : 0;
+    r.Rmin = Rmin;
+    r.Umax = Rmin > 0 ? 1 / Rmin : Infinity;
+    r.addR = Math.max(0, Rmin - Rt);
+    r.addmm = r.addR * DATA.mat[o.ins].k * 1000;
+  }
+  r.RHcrit = Math.min(100, 100 * pws(Ts) / pws(o.Tw));
+  r.Tccrit = o.Tw - (o.Tw - Td) * Rt / o.Rsi;
+  const temps = [Ts];
+  let t = Ts;
+  lay.forEach(x => { t -= q * x.R; temps.push(t); });
+  r.temps = temps;
+  r.dewLayer = -1;
+  r.dewFrac = NaN;
+  if (Ts > Td) {
+    for (let i = 0; i < lay.length; i++) {
+      if (temps[i + 1] < Td) { r.dewLayer = i; r.dewFrac = (temps[i] - Td) / (temps[i] - temps[i + 1]); break; }
+    }
+  }
+  r.lay = lay;
+  return r;
+}
+
+const el = id => document.getElementById(id);
+const v = id => { const x = parseFloat(el(id).value); return isFinite(x) ? x : 0; };
+const f = (x, d) => isFinite(x) ? x.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d}) : '-';
+const NL = 4;
+
+function read() {
+  const layers = [];
+  for (let i = 0; i < NL; i++) layers.push([el('m' + i).value, Math.max(0, v('t' + i))]);
+  return {Tw: v('Tw'), RH: Math.min(99.9, Math.max(1, v('RH'))), Tc: v('Tc'), Rsi: Math.max(0.01, v('Rsi')), Rse: Math.max(0, v('Rse')),
+    margin: Math.max(0, v('margin')), layers, ins: el('ins').value};
+}
+
+function update() {
+  const o = read(), r = insulation(o), box = el('oBox');
+  const warmIsInside = o.Tw >= o.Tc;
+  box.className = 'out' + (r.cond ? ' bad' : r.marginal ? ' warn' : '');
+  el('oBig').textContent = !warmIsInside ? 'Swap the sides' : r.cond ? 'Condensation: surface ' + f(r.Ts, 1) + ' °C, dew point ' + f(r.Td, 1) + ' °C' : r.marginal ? 'Marginal: surface only ' + f(r.gap, 1) + ' K above the dew point' : 'Dry: surface ' + f(r.gap, 1) + ' K above the dew point';
+  el('oSub').innerHTML = 'Warm-side surface ' + f(r.Ts, 1) + ' &deg;C, dew point of the warm-side air ' + f(r.Td, 1) + ' &deg;C. Wall R ' + f(r.Rt, 2) + ' m&sup2;K/W (U ' + f(r.U, 3) + ' W/m&sup2;K, R-' + f(r.Rt * 5.678, 1) + ' in US units).';
+  const add = !r.possible ? 'Not reachable: the warm-side air is within the margin of saturation' : r.addR <= 0 ? 'None' : f(r.addmm, 0) + ' mm of ' + DATA.mat[o.ins].en.toLowerCase() + ' (R ' + f(r.addR, 2) + ')';
+  const rows = [
+    ['Total thermal resistance R<sub>T</sub>', f(r.Rt, 3) + ' m&sup2;K/W'],
+    ['U-value', f(r.U, 3) + ' W/m&sup2;K'],
+    ['Heat flow through the wall', f(r.q, 1) + ' W/m&sup2;'],
+    ['Warm-side surface temperature', f(r.Ts, 2) + ' &deg;C'],
+    ['Dew point of warm-side air', f(r.Td, 2) + ' &deg;C'],
+    ['Highest U that stays dry (with ' + f(o.margin, 1) + ' K margin)', r.possible ? f(r.Umax, 3) + ' W/m&sup2;K' : '-'],
+    ['Lowest R<sub>T</sub> that stays dry', r.possible ? f(r.Rmin, 3) + ' m&sup2;K/W' : '-'],
+    ['Insulation to add', add],
+    ['Warm-side RH at which this wall starts to sweat', f(r.RHcrit, 0) + ' %'],
+    ['Coldest cold-side temperature it handles at ' + f(o.RH, 0) + ' % RH', r.Tccrit < -50 ? 'below -50 &deg;C' : f(r.Tccrit, 1) + ' &deg;C']];
+  el('oTab').innerHTML = '<tr><th>Item</th><th>Value</th></tr>' + rows.map(x => '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('');
+
+  const notes = [];
+  if (!warmIsInside) notes.push('The cold side is warmer than the warm side. Enter the humid, warmer air as the warm side; for a cold room that is the air outside the panel.');
+  if (r.cond) notes.push('The surface sits ' + f(-r.gap, 1) + ' K below the dew point and will run wet whenever these conditions hold. ' + (r.possible ? 'Bring R<sub>T</sub> up to at least ' + f(r.Rmin, 2) + ' m&sup2;K/W, or lower the warm-side humidity with more ventilation (the barn calculator shows the rate).' : ''));
+  if (r.marginal) notes.push('Dry on paper but inside your ' + f(o.margin, 1) + ' K margin. Expect drips at purlins, bolts and panel joints first, where the insulation is thinner or bridged by steel.');
+  if (r.dewLayer >= 0) {
+    const L = r.lay[r.dewLayer];
+    notes.push('The dew point is reached ' + f(r.dewFrac * 100, 0) + ' % of the way into layer ' + (r.dewLayer + 1) + ' (' + DATA.mat[L.key].en.toLowerCase() + '). Moist air must not reach that point: ' + (['steel', 'alu'].indexOf(r.lay[0].key) >= 0 ? 'the metal skin on the warm side already stops vapour, so seal the panel joints and fixings.' : 'put a sealed vapour retarder (polyethylene film or foil facing) on the warm side of the insulation and keep the cold side open to drying.'));
+  }
+  if (o.RH >= 90) notes.push('At ' + f(o.RH, 0) + ' % RH the dew point is within ' + f(o.Tw - r.Td, 1) + ' K of the air, so almost any cold surface will sweat. In a barn this usually means too little winter ventilation; insulation alone will not fix it.');
+  if (r.lay.length === 0) notes.push('No layers entered: the result is for the two air films alone, roughly a single sheet of steel or glass.');
+  el('oNote').innerHTML = notes.join('<br><br>');
+
+  let p = '<tr><th>Position</th><th>R from warm air</th><th>&deg;C</th></tr>';
+  let acc = o.Rsi;
+  p += '<tr><td>Warm-side air</td><td class="n">0.000</td><td>' + f(o.Tw, 2) + '</td></tr>';
+  p += '<tr' + (r.temps[0] < r.Td ? ' class="hi"' : '') + '><td>Warm-side surface</td><td class="n">' + f(acc, 3) + '</td><td>' + f(r.temps[0], 2) + '</td></tr>';
+  r.lay.forEach((x, i) => { acc += x.R; p += '<tr' + (r.temps[i + 1] < r.Td ? ' class="hi"' : '') + '><td>After layer ' + (i + 1) + ': ' + f(x.mm, 1) + ' mm ' + DATA.mat[x.key].en.toLowerCase() + '</td><td class="n">' + f(acc, 3) + '</td><td>' + f(r.temps[i + 1], 2) + '</td></tr>'; });
+  p += '<tr><td>Cold-side air</td><td class="n">' + f(r.Rt, 3) + '</td><td>' + f(o.Tc, 2) + '</td></tr>';
+  el('oProf').innerHTML = p;
+
+  el('ex1').innerHTML = 'With the numbers above: the layers add R ' + f(r.Rl, 3) + '; with films of ' + f(o.Rsi, 2) + ' and ' + f(o.Rse, 2) + ', R<sub>T</sub> = ' + f(r.Rt, 3) + ' m&sup2;K/W. Across ' + f(o.Tw - o.Tc, 1) + ' K the heat flow is ' + f(o.Tw - o.Tc, 1) + ' / ' + f(r.Rt, 3) + ' = ' + f(r.q, 2) + ' W/m&sup2;, and the warm-side film drops ' + f(r.q, 2) + ' &times; ' + f(o.Rsi, 2) + ' = ' + f(r.q * o.Rsi, 2) + ' K, so the surface is at ' + f(r.Ts, 2) + ' &deg;C. Air at ' + f(o.Tw, 1) + ' &deg;C and ' + f(o.RH, 0) + ' % RH has a dew point of ' + f(r.Td, 2) + ' &deg;C. ' + (r.possible ? 'To keep the surface ' + f(o.margin, 1) + ' K above it, R<sub>T</sub> must be at least ' + f(o.Rsi, 2) + ' &times; ' + f(o.Tw - o.Tc, 1) + ' / (' + f(o.Tw, 1) + ' &minus; ' + f(r.Td + o.margin, 2) + ') = ' + f(r.Rmin, 3) + ' m&sup2;K/W, a U-value of ' + f(r.Umax, 3) + ' or less.' : '');
+}
+
+function loadPreset() {
+  const p = DATA.presets[el('preset').value];
+  el('Tw').value = p.Tw; el('RH').value = p.RH; el('Tc').value = p.Tc;
+  el('Rsi').value = p.Rsi; el('Rse').value = p.Rse;
+  el('RsiK').value = ['0.10', '0.13', '0.17', '0.25'].find(x => parseFloat(x) === p.Rsi) || 'custom';
+  el('RseK').value = ['0.04', '0.10', '0.13'].find(x => parseFloat(x) === p.Rse) || 'custom';
+  p.layers.forEach(([k, mm], i) => { el('m' + i).value = k; el('t' + i).value = mm; });
+  el('ins').value = p.ins;
+}
+
+function init() {
+  let h = '';
+  for (let i = 0; i < NL; i++) h += '<div class="lay"><div><label for="m' + i + '">Layer ' + (i + 1) + '</label><select id="m' + i + '"></select></div><div><label for="t' + i + '">Thickness (mm)</label><input id="t' + i + '" type="number" min="0" step="1" value="0"></div></div>';
+  el('layers').innerHTML = h;
+  const opts = sel => Object.entries(DATA.mat).forEach(([k, x]) => { if (sel === 'ins' && (x.k === 0 || x.k > 0.1)) return; const op = document.createElement('option'); op.value = k; op.textContent = x.en + (x.k ? ', k ' + x.k : ''); el(sel).appendChild(op); });
+  for (let i = 0; i < NL; i++) opts('m' + i);
+  opts('ins');
+  Object.entries(DATA.presets).forEach(([k, x]) => { const op = document.createElement('option'); op.value = k; op.textContent = x.en; el('preset').appendChild(op); });
+  el('preset').value = 'pigwall';
+  loadPreset();
+  el('preset').addEventListener('change', () => { loadPreset(); update(); });
+  el('RsiK').addEventListener('change', () => { if (el('RsiK').value !== 'custom') el('Rsi').value = el('RsiK').value; update(); });
+  el('RseK').addEventListener('change', () => { if (el('RseK').value !== 'custom') el('Rse').value = el('RseK').value; update(); });
+  el('Rsi').addEventListener('input', () => { el('RsiK').value = 'custom'; });
+  el('Rse').addEventListener('input', () => { el('RseK').value = 'custom'; });
+  document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', update));
+  update();
+}
+
+if (typeof document !== 'undefined') init();
+</script>
+</body>
+</html>

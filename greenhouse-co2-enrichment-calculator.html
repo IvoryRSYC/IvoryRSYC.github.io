@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenhouse CO2 Enrichment Calculator: kg/h Dosing, Burner Size &amp; Cost | ShelfRadar</title>
+<meta name="description" content="Free greenhouse CO2 enrichment calculator. CO2 dose in kg per hour from ventilation loss and crop uptake, for an 800 to 1,200 ppm target with a 1,500 ppm ceiling. Burner size, LPG, natural gas, kerosene or liquid CO2 use and cost per hour, day and month.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ivoryrsyc.github.io/greenhouse-co2-enrichment-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="Greenhouse CO2 Enrichment Calculator: kg/h Dosing, Burner Size &amp; Cost">
+<meta property="og:description" content="How many kg of CO2 per hour a greenhouse needs to hold 800 to 1,200 ppm, what that means in LPG or liquid CO2, and what it costs. Free, runs in your browser.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/greenhouse-co2-enrichment-calculator.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Greenhouse CO2 Enrichment Calculator">
+<meta name="twitter:description" content="CO2 dose in kg/h from leakage and crop uptake, burner size, fuel use and cost. Free, runs in your browser.">
+<meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Greenhouse CO2 Enrichment Calculator","url":"https://ivoryrsyc.github.io/greenhouse-co2-enrichment-calculator.html","description":"Steady-state CO2 mass balance for a greenhouse: kilograms of CO2 per hour needed to hold a target concentration (800 to 1,200 ppm, 1,500 ppm ceiling) against ventilation and leakage loss plus crop uptake. Converts the dose to LPG (propane or butane), natural gas, kerosene or liquid CO2 consumption, burner heat output, water vapour and cost per hour, day and month, and shows the concentration an installed CO2 supply can hold.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Taegwan Lee"},"publisher":{"@type":"Organization","name":"ShelfRadar","url":"https://ivoryrsyc.github.io/"}}</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:700px;margin:0 auto;padding:16px;color:#1d2a20;line-height:1.5;background:#fff}
+h1{font-size:1.5rem;margin:.2em 0 .3em}
+h2{font-size:1.15rem;margin-top:1.8em;border-bottom:2px solid #cfe3d2;padding-bottom:4px}
+h3{font-size:1rem;margin:1.2em 0 .2em}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
+input,select{width:100%;font-size:16px;padding:10px;border:1px solid #9bb5a1;border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.out{background:#eef7ef;border:2px solid #2f7d3c;border-radius:12px;padding:14px;margin-top:18px}
+.big{font-size:1.7rem;font-weight:700;color:#1f5e2b}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid #dbe8dd;text-align:left;vertical-align:top}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hi td{background:#fff3d6}
+.btn{display:block;text-align:center;background:#2f7d3c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:10px 0;border:0;font-size:16px;width:100%;cursor:pointer}
+.btn.alt{background:#fff;color:#2f7d3c;border:2px solid #2f7d3c}
+small{color:#4d5f52}
+footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
+.next{border:1px solid #d5dfd7;border-radius:14px;padding:18px;margin-top:22px;background:#fff;box-shadow:0 1px 3px rgba(20,40,25,.08)}
+.next h3{margin:4px 0 6px;font-size:1.1rem}
+.next p{margin:0 0 12px;font-size:.95rem}
+.top{font-size:.9rem;margin:0 0 10px}
+.top a{color:#2f7d3c;margin-right:12px;display:inline-block}
+.toc{font-size:.92rem}
+.note{background:#fff8e6;border-left:4px solid #b7791f;padding:8px 10px;border-radius:6px;font-size:.92rem;margin-top:10px}
+.note:empty{display:none}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="./">ShelfRadar home</a><a href="greenhouse-ventilation-solar-calculator.html">Greenhouse ventilation</a><a href="greenhouse-btu-calculator.html">Greenhouse heating calculator</a><a href="greenhouse-psychrometrics-calculator.html">Psychrometric calculator</a></nav>
+<h1>Greenhouse CO2 Enrichment Calculator</h1>
+<p>Plants in a closed greenhouse can pull CO2 down below 200 ppm on a bright morning, well under the outdoor level, and photosynthesis slows with it. Enrichment puts it back. This page works out how much CO2 you have to supply each hour to hold your target, where it goes (out through gaps and vents, or into the crop), what that comes to in LPG, natural gas, kerosene or liquid CO2, and what it costs.</p>
+<p>The targets follow the air environment section of a bioenvironmental control engineering textbook: 800 to 1,200 ppm is the standard enrichment range and more than 1,500 ppm is not recommended. The same section warns that frequent ventilation wipes out the benefit, which is why the leakage rate is the input that matters most here. Air-exchange presets come from ASABE EP406. Everything runs in your browser; nothing is sent anywhere.</p>
+<p class="toc">Jump to: <a href="#calc">Calculator</a> &middot; <a href="#supply">What your equipment can hold</a> &middot; <a href="#vent">Dose against ventilation</a> &middot; <a href="#math">Formulas</a> &middot; <a href="#ex">Worked example</a></p>
+
+<h2 id="calc">CO2 dose</h2>
+<h3>Greenhouse</h3>
+<div class="row3">
+<div><label for="A">Floor area (m&sup2;)</label><input id="A" type="number" min="10" step="10" value="1000"></div>
+<div><label for="H">Mean height (m)</label><input id="H" type="number" min="1" step="0.1" value="4.5"></div>
+<div><label for="T">Air temperature (&deg;C)</label><input id="T" type="number" step="0.5" value="22"></div>
+</div>
+<p><small>Mean height is volume divided by floor area. For a gutter-connected house, take the gutter height plus about half the roof rise.</small></p>
+<div class="row">
+<div><label for="leak">Air exchange</label><select id="leak"></select></div>
+<div><label for="N">Air changes per hour</label><input id="N" type="number" min="0" step="0.05" value="0.75"></div>
+</div>
+<p><small>With vents shut, this is leakage through laps, doors and gaps. ASABE EP406 gives 0.5 to 1.0 per hour for new double poly, 0.75 to 1.5 for new glass, and 1 to 4 for older glass. Wind speed pushes these up. Measure your own with the decay test under Formulas.</small></p>
+
+<h3>Concentration</h3>
+<div class="row3">
+<div><label for="Ct">Target (ppm)</label><input id="Ct" type="number" min="300" max="3000" step="50" value="1000"></div>
+<div><label for="Co">Outdoor CO2 (ppm)</label><input id="Co" type="number" min="250" max="600" step="5" value="420"></div>
+<div><label for="elev">Elevation (m)</label><input id="elev" type="number" min="0" max="4000" step="50" value="0"></div>
+</div>
+<p><small>The textbook quotes about 350 ppm outdoors; that was the figure when it was written. The global mean passed 420 ppm in 2023 and is still climbing. Use what your outdoor sensor reads.</small></p>
+
+<h3>Crop</h3>
+<div class="row">
+<div><label for="upk">Crop uptake</label><select id="upk"><option value="1.0">Young crop or dull light (1.0)</option><option value="2.5" selected>Full canopy, moderate light (2.5)</option><option value="4.0">Full canopy, bright light (4.0)</option><option value="custom">Custom</option></select></div>
+<div><label for="u">Net uptake (g CO2/m&sup2;&middot;h)</label><input id="u" type="number" min="0" step="0.1" value="2.5"></div>
+</div>
+<p><small>Net CO2 uptake of a full tomato, cucumber or sweet pepper canopy runs from about 1 g/m&sup2; per hour under dull light to 3 or 4 in bright light at enriched levels (Nederhoff 1994). Uptake is zero at night, so dosing in the dark is wasted.</small></p>
+
+<h3>CO2 source and cost</h3>
+<div class="row">
+<div><label for="fuel">Source</label><select id="fuel"></select></div>
+<div><label for="price">Price per <span id="unitLbl">kg</span></label><input id="price" type="number" min="0" step="0.01" value="1.00"></div>
+</div>
+<div class="row">
+<div><label for="hours">Dosing hours per day</label><input id="hours" type="number" min="0" max="24" step="0.5" value="6"></div>
+<div><label for="days">Dosing days per month</label><input id="days" type="number" min="0" max="31" step="1" value="30"></div>
+</div>
+<p><small id="fuelInfo"></small></p>
+
+<div class="out">
+<div class="big" id="oDose">-</div>
+<div id="oDoseSub"></div>
+<table id="oTab"></table>
+<div class="note" id="oNote"></div>
+</div>
+
+<h2 id="supply">What your equipment can hold</h2>
+<p>Enter the CO2 output of the generator, burner or liquid CO2 line you have (or are quoting). The page works out the steady concentration it can hold at the air exchange above, and how long it takes to climb from the outdoor level to your target after the vents close.</p>
+<div class="row">
+<div><label for="cap">Installed CO2 supply (kg CO2/h)</label><input id="cap" type="number" min="0" step="0.5" value="10"></div>
+<div></div>
+</div>
+<p><small id="capInfo"></small></p>
+<div class="out">
+<div class="big" id="oCap">-</div>
+<div id="oCapSub"></div>
+<div class="note" id="oCapNote"></div>
+</div>
+
+<h2 id="vent">Dose against ventilation</h2>
+<p>Same greenhouse and target, with only the air exchange changed. Once the vents are open more than a crack, most of the CO2 goes straight outside. Many growers then stop enriching and only dose enough to keep the house from dropping below the outdoor level; the last row shows what that costs.</p>
+<table id="oSweep"></table>
+
+<div class="next">
+<h3>Related calculators</h3>
+<p>Air exchange drives the dose, so check what your vents and fans move first. Burner heat also counts toward the heating load on cold mornings.</p>
+<a class="btn" href="greenhouse-ventilation-solar-calculator.html">Greenhouse ventilation calculator</a>
+<a class="btn alt" href="greenhouse-btu-calculator.html">Greenhouse heating (BTU) calculator</a>
+</div>
+
+<h2 id="math">Formulas</h2>
+<p><small><b>Mass balance.</b> At a steady concentration, the CO2 you add each hour equals what leaves with the air plus what the crop takes up: S = N&middot;V&middot;(C<sub>in</sub> &minus; C<sub>out</sub>)&middot;10<sup>&minus;6</sup>&middot;&rho;<sub>CO2</sub> + A&middot;u/1000, in kg/h. N is air changes per hour, V the greenhouse volume in m&sup3;, C in ppm by volume, A the floor area and u the net crop uptake in g/m&sup2;&middot;h.</small></p>
+<p><small><b>CO2 density.</b> &rho;<sub>CO2</sub> = M&middot;P/(R&middot;T) = 44.01 &times; P / (8,314 &times; (t + 273.15)) kg/m&sup3;, about 1.83 kg/m&sup3; at 20 &deg;C at sea level. Pressure drops with elevation by the standard atmosphere (ASHRAE Fundamentals, chapter 1). One ppm in 1 m&sup3; of air is 10<sup>&minus;6</sup> m&sup3; of CO2.</small></p>
+<p><small><b>Fuel.</b> Complete combustion: propane C<sub>3</sub>H<sub>8</sub> gives 3 &times; 44.01/44.10 = 2.99 kg CO2 and 1.63 kg water per kg; butane 3.03 and 1.55 kg/kg; methane (natural gas) 1.97 kg CO2 and 1.61 kg water per normal m&sup3;; kerosene about 3.15 kg CO2 per kg (IPCC default carbon content), 2.52 kg per litre. Heat release uses the lower heating value: propane 46.35 MJ/kg, butane 45.75 MJ/kg, natural gas 35.9 MJ/m&sup3;, kerosene 34.5 MJ/L. Burner size (kW) = fuel per hour &times; LHV / 3.6.</small></p>
+<p><small><b>Rise to target.</b> With a supply S running from the outdoor level, C(t) = C<sub>out</sub> + (C<sub>ss</sub> &minus; C<sub>out</sub>)&middot;(1 &minus; e<sup>&minus;N&middot;t</sup>), where C<sub>ss</sub> = C<sub>out</sub> + (S &minus; uptake)/(N&middot;V&middot;&rho;<sub>CO2</sub>&middot;10<sup>&minus;6</sup>) is the level it settles at.</small></p>
+<p><small><b>Measure your own air exchange.</b> Close everything at night, dose to about 1,000 ppm, stop, and log the reading every 10 minutes for an hour or two. With no crop uptake in the dark, N = ln[(C<sub>1</sub> &minus; C<sub>out</sub>)/(C<sub>2</sub> &minus; C<sub>out</sub>)] / (t<sub>2</sub> &minus; t<sub>1</sub>) per hour. Crop respiration at night adds a little CO2, so this slightly understates N.</small></p>
+
+<h2 id="ex">Worked example</h2>
+<p id="ex1"></p>
+<p><small>This is a design estimate. Wind, vent opening and light change the real dose hour by hour, which is why enrichment is run from a CO2 sensor and a controller, not a fixed timer.</small></p>
+
+<footer>Made by Taegwan Lee for ShelfRadar. Fuel prices are examples; enter what you pay. Questions or corrections: use the contact link on the <a href="./">home page</a>. No phone calls; email only.</footer>
+
+<script>
+const DATA = {"fuels":{"liquid":{"en":"Bottled or bulk liquid CO2","unit":"kg","co2":1.0,"lhv":0.0,"water":0.0,"price":0.20},"propane":{"en":"LPG, propane (burner)","unit":"kg","co2":2.994,"lhv":46.35,"water":1.634,"price":1.00},"butane":{"en":"LPG, butane (burner)","unit":"kg","co2":3.029,"lhv":45.75,"water":1.550,"price":1.00},"natgas":{"en":"Natural gas (burner)","unit":"m³","co2":1.968,"lhv":35.88,"water":1.611,"price":0.40},"kerosene":{"en":"Kerosene (CO2 generator)","unit":"L","co2":2.52,"lhv":34.5,"water":1.01,"price":1.05}},"leak":{"poly2":{"en":"Double poly, new (EP406: 0.5 to 1.0)","n":0.75},"glass_new":{"en":"Glass or polycarbonate, new (0.75 to 1.5)","n":1.1},"glass_good":{"en":"Older glass, well kept (1 to 2)","n":1.5},"glass_poor":{"en":"Older glass, poor upkeep (2 to 4)","n":3.0},"vents":{"en":"Vents partly open","n":6.0}},"sweep":[0.5,1,2,4,8,15,30]};
+const P0 = 101325, R_UNIV = 8314.462, M_CO2 = 44.0095;
+
+function patm(z) { return P0 * Math.pow(1 - 2.25577e-5 * z, 5.2559); }
+function co2Density(t, p) { return M_CO2 * p / (R_UNIV * (t + 273.15)); }
+
+function co2Dose(o) {
+  const p = patm(o.elev), rho = co2Density(o.T, p), V = o.A * o.H;
+  const k = o.N * V * rho * 1e-6;
+  const vent = Math.max(0, k * (o.Ct - o.Co));
+  const upt = o.A * o.u / 1000;
+  const dose = vent + upt;
+  const fu = DATA.fuels[o.fuel];
+  const units = dose / fu.co2;
+  const r = {rho, V, k, vent, upt, dose, gm2h: dose / o.A * 1000, kgha: dose / o.A * 1e4,
+    units, heat: units * fu.lhv / 3.6, water: units * fu.water,
+    costh: units * o.price, costd: units * o.price * o.hours, costm: units * o.price * o.hours * o.days,
+    kgd: dose * o.hours, fill: V * (o.Ct - o.Co) * 1e-6 * rho, lpm: dose / rho * 1000 / 60};
+  const net = o.cap - upt;
+  let css;
+  if (k > 0) css = o.Co + net / k;
+  else css = net > 0 ? Infinity : (net === 0 ? o.Co : -Infinity);
+  r.css = css;
+  let treach;
+  if (o.Ct <= o.Co) treach = 0;
+  else if (css <= o.Ct) treach = NaN;
+  else if (o.N > 0) treach = -Math.log(1 - (o.Ct - o.Co) / (css - o.Co)) / o.N;
+  else treach = r.fill / net;
+  r.treach = treach;
+  r.sweep = DATA.sweep.map(n => [n, Math.max(0, n * V * rho * 1e-6 * (o.Ct - o.Co)) + upt]);
+  return r;
+}
+
+const el = id => document.getElementById(id);
+const v = id => { const x = parseFloat(el(id).value); return isFinite(x) ? x : 0; };
+const f = (x, d) => isFinite(x) ? x.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d}) : '-';
+function hm(h) { if (!isFinite(h)) return '-'; if (h < 1) return f(h * 60, 0) + ' min'; const H = Math.floor(h), M = Math.round((h - H) * 60); return M === 60 ? (H + 1) + ' h' : H + ' h' + (M ? ' ' + M + ' min' : ''); }
+
+function read() {
+  return {A: Math.max(1, v('A')), H: Math.max(0.5, v('H')), T: v('T'), elev: v('elev'), Co: v('Co'), Ct: v('Ct'),
+    N: Math.max(0, v('N')), u: Math.max(0, v('u')), fuel: el('fuel').value, price: Math.max(0, v('price')),
+    hours: v('hours'), days: v('days'), cap: Math.max(0, v('cap'))};
+}
+
+function update() {
+  const o = read(), r = co2Dose(o), fu = DATA.fuels[o.fuel], burner = fu.lhv > 0;
+  el('unitLbl').textContent = fu.unit;
+  el('oDose').textContent = f(r.dose, 2) + ' kg CO2 per hour';
+  const vs = r.dose > 0 ? r.vent / r.dose * 100 : 0;
+  el('oDoseSub').innerHTML = f(r.gm2h, 1) + ' g/m&sup2;&middot;h, or ' + f(r.kgha, 0) + ' kg/ha&middot;h. Lost through air exchange: ' + f(r.vent, 2) + ' kg/h (' + f(vs, 0) + ' %). Taken up by the crop: ' + f(r.upt, 2) + ' kg/h.';
+  let h = '<tr><th>Item</th><th>Value</th></tr>';
+  h += '<tr><td>' + fu.en + ' used</td><td>' + f(r.units, 2) + ' ' + fu.unit + '/h</td></tr>';
+  if (burner) {
+    h += '<tr><td>Burner heat output needed</td><td>' + f(r.heat, 1) + ' kW (' + f(r.heat * 3412.14, 0) + ' BTU/h)</td></tr>';
+    h += '<tr><td>Water vapour released into the house</td><td>' + f(r.water, 2) + ' kg/h</td></tr>';
+  } else {
+    h += '<tr><td>Gas flow at the regulator (at house temperature)</td><td>' + f(r.lpm, 0) + ' L/min</td></tr>';
+  }
+  h += '<tr><td>CO2 per day (' + f(o.hours, 1) + ' h)</td><td>' + f(r.kgd, 1) + ' kg</td></tr>';
+  h += '<tr><td>Cost per hour</td><td>' + f(r.costh, 2) + '</td></tr>';
+  h += '<tr><td>Cost per day</td><td>' + f(r.costd, 2) + '</td></tr>';
+  h += '<tr><td>Cost per month (' + f(o.days, 0) + ' days)</td><td>' + f(r.costm, 0) + '</td></tr>';
+  h += '<tr><td>One-off charge to lift a closed house from outdoor level to target</td><td>' + f(r.fill, 2) + ' kg</td></tr>';
+  el('oTab').innerHTML = h;
+
+  const notes = [];
+  if (o.Ct > 1500) notes.push('The target is above 1,500 ppm, the ceiling the textbook gives. Beyond that point extra CO2 buys little growth, and in some crops it brings leaf damage and lower quality.');
+  else if (o.Ct > 1200) notes.push('The target is above the 800 to 1,200 ppm standard range. The gain from 1,200 to 1,500 ppm is small for the extra gas.');
+  else if (o.Ct < 800 && o.Ct > o.Co) notes.push('The target is below the 800 to 1,200 ppm standard range. That is a sensible choice when the vents are open: it keeps the house near outdoor level at low cost.');
+  if (o.Ct <= o.Co) notes.push('The target is at or below the outdoor level, so ventilation supplies CO2 instead of removing it. The dose shown is crop uptake only, and in practice an open house needs no dosing at all.');
+  if (vs > 60 && o.Ct > o.Co) notes.push(f(vs, 0) + ' % of the CO2 leaves with the air. Seal laps, doors and broken panes before buying a larger burner; the textbook makes the same point, that frequent ventilation cancels enrichment.');
+  if (o.N >= 4) notes.push('At ' + f(o.N, 1) + ' air changes an hour the vents are effectively open. Most growers drop the target to about outdoor level once the vents open past a few percent.');
+  if (burner) notes.push('Burners put out heat and water as well as CO2: ' + f(r.heat, 0) + ' kW and ' + f(r.water, 1) + ' kg of water an hour here. That helps on cold mornings and hurts on warm ones. Incomplete combustion makes CO, NOx and ethylene, and the textbook notes ethylene damages plants below 1 ppm. Keep burners tuned and use a CO alarm.');
+  if (o.fuel === 'kerosene') notes.push('Kerosene burners need low-sulphur fuel; sulphur dioxide from ordinary heating oil scorches leaves.');
+  if (o.u === 0) notes.push('Crop uptake is zero. That fits the night, when dosing is wasted; it does not fit a bright day.');
+  el('oNote').innerHTML = notes.join('<br><br>');
+
+  const capLine = burner ? 'With ' + fu.en.split(' (')[0] + ', ' + f(o.cap, 1) + ' kg CO2/h is a burner of about ' + f(o.cap / fu.co2 * fu.lhv / 3.6, 1) + ' kW, burning ' + f(o.cap / fu.co2, 2) + ' ' + fu.unit + '/h.' : f(o.cap, 1) + ' kg CO2/h of liquid CO2 is about ' + f(o.cap / r.rho * 1000 / 60, 0) + ' L/min of gas.';
+  el('capInfo').textContent = capLine;
+  let cn = [];
+  if (!isFinite(r.css) && r.css > 0) {
+    el('oCap').textContent = 'No ceiling: the house is sealed';
+    el('oCapSub').innerHTML = 'With zero air exchange, any supply above crop uptake keeps raising the level. Time to reach ' + f(o.Ct, 0) + ' ppm: ' + hm(r.treach) + '.';
+  } else {
+    el('oCap').textContent = 'Holds about ' + f(Math.max(r.css, 0), 0) + ' ppm';
+    el('oCapSub').innerHTML = 'Steady level with ' + f(o.cap, 1) + ' kg CO2/h at ' + f(o.N, 2) + ' air changes per hour and the crop taking up ' + f(r.upt, 2) + ' kg/h. ' + (o.Ct <= o.Co ? '' : isFinite(r.treach) ? 'From outdoor level it reaches ' + f(o.Ct, 0) + ' ppm in ' + hm(r.treach) + '.' : 'It never reaches ' + f(o.Ct, 0) + ' ppm.');
+  }
+  if (r.css < o.Ct && o.Ct > o.Co) cn.push('The supply is short by ' + f(r.dose - o.cap, 2) + ' kg CO2/h for the target at this air exchange.');
+  if (r.css > 1500) cn.push('Left running at full output, this supply would push the house past 1,500 ppm. Run it from a CO2 controller that cuts out at your target.');
+  if (r.css < o.Co) cn.push('The crop takes up more than the supply delivers, so the house would sit below outdoor level.');
+  el('oCapNote').innerHTML = cn.join('<br><br>');
+
+  let s = '<tr><th>Air changes per hour</th><th>CO2 kg/h</th><th>' + fu.unit + '/h</th><th>Cost/h</th></tr>';
+  r.sweep.forEach(([n, d]) => { s += '<tr' + (Math.abs(n - o.N) < 1e-9 ? ' class="hi"' : '') + '><td>' + f(n, 1) + '</td><td class="n">' + f(d, 2) + '</td><td class="n">' + f(d / fu.co2, 2) + '</td><td>' + f(d / fu.co2 * o.price, 2) + '</td></tr>'; });
+  s += '<tr><td>Hold at outdoor level, any vent opening</td><td class="n">' + f(r.upt, 2) + '</td><td class="n">' + f(r.upt / fu.co2, 2) + '</td><td>' + f(r.upt / fu.co2 * o.price, 2) + '</td></tr>';
+  el('oSweep').innerHTML = s;
+
+  el('ex1').innerHTML = 'With the numbers above: a ' + f(o.A, 0) + ' m&sup2; house, ' + f(o.H, 1) + ' m mean height (' + f(r.V, 0) + ' m&sup3;), held at ' + f(o.Ct, 0) + ' ppm against ' + f(o.Co, 0) + ' ppm outside at ' + f(o.N, 2) + ' air changes per hour. CO2 at ' + f(o.T, 1) + ' &deg;C weighs ' + f(r.rho, 3) + ' kg/m&sup3;. Leakage loss is ' + f(o.N, 2) + ' &times; ' + f(r.V, 0) + ' &times; ' + f(o.Ct - o.Co, 0) + ' &times; 10<sup>&minus;6</sup> &times; ' + f(r.rho, 3) + ' = ' + f(r.vent, 2) + ' kg/h. The crop takes ' + f(o.A, 0) + ' &times; ' + f(o.u, 1) + ' / 1000 = ' + f(r.upt, 2) + ' kg/h. Total ' + f(r.dose, 2) + ' kg/h, which is ' + f(r.units, 2) + ' ' + fu.unit + '/h of ' + fu.en.toLowerCase() + (burner ? ' through a ' + f(r.heat, 1) + ' kW burner' : '') + ', or ' + f(r.costm, 0) + ' a month at ' + f(o.hours, 1) + ' h a day.';
+}
+
+function init() {
+  Object.entries(DATA.fuels).forEach(([k, x]) => { const op = document.createElement('option'); op.value = k; op.textContent = x.en; el('fuel').appendChild(op); });
+  Object.entries(DATA.leak).forEach(([k, x]) => { const op = document.createElement('option'); op.value = k; op.textContent = x.en + ', ' + x.n + '/h'; el('leak').appendChild(op); });
+  const c = document.createElement('option'); c.value = 'custom'; c.textContent = 'Custom'; el('leak').appendChild(c);
+  el('fuel').value = 'propane'; el('leak').value = 'poly2';
+  const fi = () => { const x = DATA.fuels[el('fuel').value]; el('fuelInfo').textContent = x.en + ': ' + x.co2 + ' kg CO2 per ' + x.unit + (x.lhv ? ', ' + x.lhv + ' MJ heat per ' + x.unit + '.' : ', no heat or water added.') + ' Example price ' + x.price.toFixed(2) + ' per ' + x.unit + '; enter your own.'; };
+  el('fuel').addEventListener('change', () => { el('price').value = DATA.fuels[el('fuel').value].price.toFixed(2); fi(); update(); });
+  el('leak').addEventListener('change', () => { if (el('leak').value !== 'custom') el('N').value = DATA.leak[el('leak').value].n; update(); });
+  el('N').addEventListener('input', () => { el('leak').value = 'custom'; });
+  el('upk').addEventListener('change', () => { if (el('upk').value !== 'custom') el('u').value = el('upk').value; update(); });
+  el('u').addEventListener('input', () => { el('upk').value = 'custom'; });
+  document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', update));
+  fi();
+  update();
+}
+
+if (typeof document !== 'undefined') init();
+</script>
+</body>
+</html>

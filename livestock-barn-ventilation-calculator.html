@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pig &amp; Dairy Barn Ventilation Calculator: Winter Moisture vs Summer Heat Rate | ShelfRadar</title>
+<meta name="description" content="Free swine and dairy barn ventilation calculator. Minimum winter rate from a moisture balance and maximum summer rate from a sensible heat balance, using the Esmay (1986) heat and moisture production table. Supplemental heat, fan count and MWPS cross-check.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ivoryrsyc.github.io/livestock-barn-ventilation-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:title" content="Pig &amp; Dairy Barn Ventilation Calculator: Winter Moisture vs Summer Heat Rate">
+<meta property="og:description" content="Winter minimum and summer maximum ventilation for a pig or dairy barn, from the animals' own heat and moisture output. Free, runs in your browser.">
+<meta property="og:url" content="https://ivoryrsyc.github.io/livestock-barn-ventilation-calculator.html">
+<meta property="og:image" content="https://ivoryrsyc.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pig &amp; Dairy Barn Ventilation Calculator">
+<meta name="twitter:description" content="Winter moisture-balance rate vs summer sensible-heat rate for swine and dairy barns. Free, runs in your browser.">
+<meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pig & Dairy Barn Ventilation Calculator","url":"https://ivoryrsyc.github.io/livestock-barn-ventilation-calculator.html","description":"Ventilation design for swine and dairy barns from the animals' moisture and heat production (Esmay 1986 table, interpolated by body weight and temperature). Minimum winter rate from a moisture balance with supplemental heat, maximum summer rate from a sensible heat balance including roof solar gain, the ratio between them, fan counts and a comparison with MWPS rule-of-thumb rates.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Taegwan Lee"},"publisher":{"@type":"Organization","name":"ShelfRadar","url":"https://ivoryrsyc.github.io/"}}</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:700px;margin:0 auto;padding:16px;color:#1d2a20;line-height:1.5;background:#fff}
+h1{font-size:1.5rem;margin:.2em 0 .3em}
+h2{font-size:1.15rem;margin-top:1.8em;border-bottom:2px solid #cfe3d2;padding-bottom:4px}
+h3{font-size:1rem;margin:1.2em 0 .2em}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
+input,select{width:100%;font-size:16px;padding:10px;border:1px solid #9bb5a1;border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.out{background:#eef7ef;border:2px solid #2f7d3c;border-radius:12px;padding:14px;margin-top:18px}
+.big{font-size:1.5rem;font-weight:700;color:#1f5e2b}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid #dbe8dd;text-align:left;vertical-align:top}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hi td{background:#fff3d6}
+.btn{display:block;text-align:center;background:#2f7d3c;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:10px 0;border:0;font-size:16px;width:100%;cursor:pointer}
+.btn.alt{background:#fff;color:#2f7d3c;border:2px solid #2f7d3c}
+small{color:#4d5f52}
+footer{margin-top:30px;font-size:.9rem;color:#4d5f52}
+.next{border:1px solid #d5dfd7;border-radius:14px;padding:18px;margin-top:22px;background:#fff;box-shadow:0 1px 3px rgba(20,40,25,.08)}
+.next h3{margin:4px 0 6px;font-size:1.1rem}
+.next p{margin:0 0 12px;font-size:.95rem}
+.top{font-size:.9rem;margin:0 0 10px}
+.top a{color:#2f7d3c;margin-right:12px;display:inline-block}
+.toc{font-size:.92rem}
+.note{background:#fff8e6;border-left:4px solid #b7791f;padding:8px 10px;border-radius:6px;font-size:.92rem;margin-top:10px}
+.note:empty{display:none}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="./">ShelfRadar home</a><a href="poultry-barn-ventilation-calculator.html">Poultry barn ventilation</a><a href="ag-insulation-condensation-calculator.html">Insulation &amp; condensation</a><a href="greenhouse-psychrometrics-calculator.html">Psychrometric calculator</a></nav>
+<h1>Pig &amp; Dairy Barn Ventilation Calculator</h1>
+<p>A closed barn has two ventilation design points, and they are far apart. In winter the fans only need to carry out the water the animals breathe and sweat; any more air than that just throws away heat. In summer they have to carry out the animals' body heat and the sun on the roof, which takes several times more air. This page works out both from the animals themselves, so you can size the minimum fan, the summer fan bank and the heater.</p>
+<p>Heat and moisture per animal come from Table 3-6 of a bioenvironmental control engineering textbook, which reproduces Esmay (1986). As the barn warms, an animal gives off less sensible heat and more moisture. That trade is why a winter rate is set by moisture and a summer rate by heat. The design method follows ASABE EP270.5 and the psychrometric relations in ASHRAE Fundamentals. Everything runs in your browser.</p>
+<p class="toc">Jump to: <a href="#in">Inputs</a> &middot; <a href="#res">Results</a> &middot; <a href="#t36">Table 3-6</a> &middot; <a href="#math">Formulas</a> &middot; <a href="#ex">Worked example</a></p>
+
+<h2 id="in">Inputs</h2>
+<h3>Animals</h3>
+<div class="row3">
+<div><label for="sp">Species</label><select id="sp"><option value="swine">Pigs</option><option value="dairy">Dairy cows</option></select></div>
+<div><label for="W">Body weight (kg)</label><input id="W" type="number" min="5" step="1" value="90"></div>
+<div><label for="n">Number of animals</label><input id="n" type="number" min="1" step="1" value="500"></div>
+</div>
+<p><small id="spInfo"></small></p>
+
+<h3>Barn</h3>
+<div class="row3">
+<div><label for="L">Length (m)</label><input id="L" type="number" min="1" step="1" value="60"></div>
+<div><label for="B">Width (m)</label><input id="B" type="number" min="1" step="0.5" value="12"></div>
+<div><label for="Hw">Eave height (m)</label><input id="Hw" type="number" min="1" step="0.1" value="2.7"></div>
+</div>
+<div class="row3">
+<div><label for="Ur">Roof or ceiling U (W/m&sup2;K)</label><input id="Ur" type="number" min="0" step="0.05" value="0.45"></div>
+<div><label for="Uw">Wall U (W/m&sup2;K)</label><input id="Uw" type="number" min="0" step="0.05" value="0.55"></div>
+<div><label for="F">Floor edge loss (W/m&middot;K)</label><input id="F" type="number" min="0" step="0.1" value="1.0"></div>
+</div>
+<p><small>U-values: work them out for your panels on the <a href="ag-insulation-condensation-calculator.html">insulation &amp; condensation calculator</a>. 50 mm EPS sandwich panel is about 0.65, 100 mm glass wool ceiling about 0.37, a bare steel roof about 7. Floor edge loss per metre of perimeter: about 1.4 for an uninsulated slab edge, 0.9 with edge insulation (ASHRAE perimeter method).</small></p>
+<div class="row">
+<div><label for="elev">Elevation (m)</label><input id="elev" type="number" min="0" max="4000" step="50" value="0"></div>
+<div><label for="extra">Extra water from floors and manure (%)</label><input id="extra" type="number" min="0" max="200" step="5" value="0"></div>
+</div>
+<p><small>Table 3-6 is the water from the animals. Wet slats, open gutters, spilled drinkers and a manure pit under the floor add more; 10 to 30 % is a common allowance.</small></p>
+
+<h3>Winter design (moisture balance)</h3>
+<div class="row">
+<div><label for="Tiw">Inside temperature (&deg;C)</label><input id="Tiw" type="number" step="0.5" value="18"></div>
+<div><label for="RHiw">Highest inside RH you accept (%)</label><input id="RHiw" type="number" min="30" max="95" step="1" value="75"></div>
+</div>
+<div class="row">
+<div><label for="Tow">Outside design temperature (&deg;C)</label><input id="Tow" type="number" step="0.5" value="-10"></div>
+<div><label for="RHow">Outside RH (%)</label><input id="RHow" type="number" min="5" max="100" step="1" value="80"></div>
+</div>
+
+<h3>Summer design (sensible heat balance)</h3>
+<div class="row3">
+<div><label for="Tos">Outside temperature (&deg;C)</label><input id="Tos" type="number" step="0.5" value="32"></div>
+<div><label for="RHos">Outside RH (%)</label><input id="RHos" type="number" min="5" max="100" step="1" value="60"></div>
+<div><label for="dT">Allowed rise inside (K)</label><input id="dT" type="number" min="0.5" max="10" step="0.5" value="2"></div>
+</div>
+<div class="row">
+<div><label for="sol">Roof sun allowance (K)</label><input id="sol" type="number" min="0" max="40" step="1" value="15"></div>
+<div><label for="other">Lights, motors, other (W)</label><input id="other" type="number" min="0" step="100" value="2000"></div>
+</div>
+<p><small>Roof sun allowance is how much hotter than the air the sunlit roof behaves (sol-air excess): about 10 K for a light roof, 15 to 25 K for a dark one, near 0 under a shaded or well-insulated ceiling. It is multiplied by the roof U-value, so insulation cuts it too.</small></p>
+
+<h3>Fans</h3>
+<div class="row">
+<div><label for="fanW">Winter minimum fan (m&sup3;/h each)</label><input id="fanW" type="number" min="0" step="100" value="2500"></div>
+<div><label for="fanS">Summer fan (m&sup3;/h each)</label><input id="fanS" type="number" min="0" step="1000" value="30000"></div>
+</div>
+<p><small>Use the maker's rating at the static pressure your barn runs at (often 25 to 40 Pa), not the free-air figure.</small></p>
+
+<h2 id="res">Results</h2>
+<div class="out">
+<div class="big" id="oW">-</div>
+<div class="big" id="oS">-</div>
+<div id="oSub"></div>
+</div>
+
+<h3>Winter: moisture balance</h3>
+<table id="tW"></table>
+<h3>Summer: sensible heat balance</h3>
+<table id="tS"></table>
+<h3>Against MWPS rule-of-thumb rates</h3>
+<table id="tM"></table>
+<div class="note" id="oNote"></div>
+
+<h2 id="t36">Table 3-6: heat and moisture per animal (Esmay, 1986)</h2>
+<p><small>Per head. Moisture in kg/h, heat in W. Latent heat leaves as evaporated water and sensible heat by convection, radiation and conduction; total is the sum. The row the calculator interpolated for your winter inside temperature is highlighted.</small></p>
+<table id="tT"></table>
+
+<div class="next">
+<h3>Related calculators</h3>
+<p>The winter heater size depends on the roof and wall U-values, and a cold ceiling will drip before the air hits your RH limit. Check the panels next.</p>
+<a class="btn" href="ag-insulation-condensation-calculator.html">Insulation &amp; condensation check</a>
+<a class="btn alt" href="poultry-barn-ventilation-calculator.html">Poultry barn ventilation calculator</a>
+</div>
+
+<h2 id="math">Formulas</h2>
+<p><small><b>Heat and moisture per animal.</b> Linear interpolation in Table 3-6 by temperature, then by body weight between the 22.7, 45.5 and 90.9 kg pig rows. Outside the table's weights the nearest row is scaled by (W/W<sub>row</sub>)<sup>0.75</sup>, the usual metabolic-weight rule; the dairy table has one weight (454.5 kg), so every cow is scaled from it. Outside the table's temperatures the end row is used. Above 26.7 &deg;C that overstates sensible heat a little, which errs toward more summer air.</small></p>
+<p><small><b>Winter rate.</b> m<sub>a</sub> = M / (W<sub>in</sub> &minus; W<sub>out</sub>) kg dry air per hour, with M the water produced (kg/h) and W the humidity ratio (kg water per kg dry air) at the inside limit and outside design conditions. W = 0.622&middot;p<sub>w</sub>/(P &minus; p<sub>w</sub>) and p<sub>w</sub> = RH&middot;p<sub>ws</sub>(T) with the Magnus saturation formula (over ice below 0 &deg;C). Volume is at exhaust conditions: Q = m<sub>a</sub>&middot;v, v = 287.04&middot;(T + 273.15)&middot;(1 + 1.608&middot;W)/P m&sup3;/kg.</small></p>
+<p><small><b>Winter heat.</b> Ventilation loss = m<sub>a</sub>&middot;(1.006 + 1.86&middot;W<sub>out</sub>)&middot;(T<sub>in</sub> &minus; T<sub>out</sub>)/3.6 W. Building loss = UA&middot;(T<sub>in</sub> &minus; T<sub>out</sub>), UA = U<sub>roof</sub>&middot;A<sub>roof</sub> + U<sub>wall</sub>&middot;A<sub>wall</sub> + F&middot;perimeter. Supplemental heat = ventilation loss + building loss &minus; animal sensible heat. A negative value is surplus: the barn can run warmer or ventilate more.</small></p>
+<p><small><b>Summer rate.</b> m<sub>a</sub> = q / [(1.006 + 1.86&middot;W<sub>out</sub>)&middot;&Delta;T] &times; 3.6, where q = animal sensible heat at the inside temperature + U<sub>roof</sub>&middot;A<sub>roof</sub>&middot;(sun allowance) + lights and motors + UA&middot;(T<sub>out</sub> &minus; T<sub>in</sub>). Inside humidity follows from the moisture added to that air.</small></p>
+<p><small><b>MWPS rates.</b> MWPS-32 (swine housing) and MWPS-7 (dairy freestall housing) per-head rates for cold, mild and hot weather, converted at 1 cfm = 1.699 m&sup3;/h. They include floor moisture and hot-weather comfort, so they usually come out above a pure balance.</small></p>
+
+<h2 id="ex">Worked example</h2>
+<p id="ex1"></p>
+<p><small>A design estimate, not a substitute for the fan supplier's layout. Inlet area, air speed at the animals and fan static pressure decide whether the rate you size here actually reaches the pens.</small></p>
+
+<footer>Made by Taegwan Lee for ShelfRadar. Table 3-6 values are as printed in the textbook (Esmay 1986, converted to SI). Questions or corrections: use the contact link on the <a href="./">home page</a>. No phone calls; email only.</footer>
+
+<script>
+const DATA = {"t36":{"swine":[[22.73,4.4,0.054,36.9,89.1,126.0],[22.73,10.0,0.059,40.1,71.2,111.3],[22.73,15.6,0.066,44.5,61.0,105.5],[22.73,21.1,0.082,55.4,44.3,99.7],[22.73,26.7,0.107,72.4,24.3,96.7],[45.45,4.4,0.063,43.1,129.8,172.9],[45.45,10.0,0.068,46.3,103.2,149.5],[45.45,15.6,0.082,55.4,82.3,137.7],[45.45,21.1,0.1,67.7,58.3,126.0],[45.45,26.7,0.122,83.2,39.9,123.1],[90.9,4.4,0.091,61.5,190.5,252.0],[90.9,10.0,0.095,64.5,152.4,216.9],[90.9,15.6,0.102,69.2,121.3,190.5],[90.9,21.1,0.12,81.5,94.4,175.9],[90.9,26.7,0.15,101.4,65.6,167.0]],"dairy":[[454.5,-6.7,0.304,205.1,937.8,1142.9],[454.5,-1.1,0.349,234.4,864.5,1099.0],[454.5,4.4,0.413,278.4,776.6,1055.0],[454.5,10.0,0.476,322.4,674.0,996.4],[454.5,15.6,0.58,392.7,556.8,949.5],[454.5,21.1,0.608,410.3,498.2,908.5],[454.5,26.7,0.825,556.8,293.1,849.9]]},"mwps":{"swine":[[14,"Nursery pig, 5 to 14 kg",2,10,25],[34,"Nursery pig, 14 to 34 kg",3,15,35],[68,"Grower, 34 to 68 kg",7,24,75],[125,"Finisher, 68 to 125 kg",10,35,120],[9999,"Gestating sow",12,40,150]],"dairy":[[9999,"Dairy cow, about 635 kg",50,170,470]]},"defaults":{"swine":{"sp":"swine","W":90.0,"n":500,"L":60.0,"B":12.0,"Hw":2.7,"Ur":0.45,"Uw":0.55,"F":1.0,"elev":0.0,"Tiw":18.0,"RHiw":75.0,"Tow":-10.0,"RHow":80.0,"extra":0.0,"Tos":32.0,"RHos":60.0,"dT":2.0,"sol":15.0,"other":2000.0,"fanS":30000.0,"fanW":2500.0},"dairy":{"sp":"dairy","W":600.0,"n":100,"L":60.0,"B":24.0,"Hw":4.0,"Ur":0.6,"Uw":1.0,"F":1.0,"elev":0.0,"Tiw":8.0,"RHiw":80.0,"Tow":-10.0,"RHow":80.0,"extra":0.0,"Tos":32.0,"RHos":60.0,"dT":2.0,"sol":15.0,"other":3000.0,"fanS":30000.0,"fanW":5000.0}}};
+const P0 = 101325;
+
+function patm(z) { return P0 * Math.pow(1 - 2.25577e-5 * z, 5.2559); }
+function pws(t) { return t >= 0 ? 610.94 * Math.exp(17.625 * t / (t + 243.04)) : 611.21 * Math.exp(22.587 * t / (t + 273.86)); }
+function humRatio(t, rh, p) { const pw = rh / 100 * pws(t); return 0.621945 * pw / (p - pw); }
+function rhFromW(t, w, p) { const pw = w * p / (0.621945 + w); return 100 * pw / pws(t); }
+function specVol(t, w, p) { return 287.042 * (t + 273.15) * (1 + 1.607858 * w) / p; }
+
+function interpT(rows, t) {
+  const n = rows.length;
+  if (t <= rows[0][1]) return [rows[0][2], rows[0][3], rows[0][4], t < rows[0][1]];
+  if (t >= rows[n - 1][1]) return [rows[n - 1][2], rows[n - 1][3], rows[n - 1][4], t > rows[n - 1][1]];
+  for (let i = 1; i < n; i++) {
+    if (t <= rows[i][1]) {
+      const a = rows[i - 1], b = rows[i], x = (t - a[1]) / (b[1] - a[1]);
+      return [a[2] + x * (b[2] - a[2]), a[3] + x * (b[3] - a[3]), a[4] + x * (b[4] - a[4]), false];
+    }
+  }
+}
+
+function heatProd(sp, W, t) {
+  const rows = DATA.t36[sp];
+  const weights = [...new Set(rows.map(r => r[0]))].sort((a, b) => a - b);
+  const byW = w => rows.filter(r => r[0] === w);
+  const last = weights[weights.length - 1];
+  if (W <= weights[0] || W >= last || weights.length === 1) {
+    const w0 = W <= weights[0] ? weights[0] : last;
+    const a = interpT(byW(w0), t), s = Math.pow(W / w0, 0.75);
+    return {m: a[0] * s, lat: a[1] * s, sen: a[2] * s, tClamp: a[3], wExtrap: Math.abs(W - w0) > 1e-9};
+  }
+  for (let i = 1; i < weights.length; i++) {
+    if (W <= weights[i]) {
+      const wa = weights[i - 1], wb = weights[i], a = interpT(byW(wa), t), b = interpT(byW(wb), t), x = (W - wa) / (wb - wa);
+      return {m: a[0] + x * (b[0] - a[0]), lat: a[1] + x * (b[1] - a[1]), sen: a[2] + x * (b[2] - a[2]), tClamp: a[3] || b[3], wExtrap: false};
+    }
+  }
+}
+
+function barn(o) {
+  const p = patm(o.elev);
+  const Aroof = o.L * o.B, Awall = 2 * (o.L + o.B) * o.Hw, perim = 2 * (o.L + o.B);
+  const UA = o.Ur * Aroof + o.Uw * Awall + o.F * perim, vol = o.L * o.B * o.Hw, fx = 1 + o.extra / 100;
+  const r = {UA, vol, Aroof};
+  const hw = heatProd(o.sp, o.W, o.Tiw);
+  const Wi = humRatio(o.Tiw, o.RHiw, p), Wo = humRatio(o.Tow, o.RHow, p);
+  const M = o.n * hw.m * fx, dW = Wi - Wo;
+  Object.assign(r, {hw, Wi, Wo, M, dW});
+  if (dW <= 0) {
+    Object.assign(r, {ok_w: false, ma_w: NaN, Qw: NaN, Qw_head: NaN, qv: NaN, qb: NaN, Sw: o.n * hw.sen, heat: NaN, Qmax: NaN, RHmax: NaN});
+  } else {
+    const ma = M / dW, vi = specVol(o.Tiw, Wi, p), cpa = 1.006 + 1.86 * Wo;
+    const qv = ma * cpa * (o.Tiw - o.Tow) / 3.6, qb = UA * (o.Tiw - o.Tow), Sw = o.n * hw.sen;
+    Object.assign(r, {ok_w: true, ma_w: ma, vi_w: vi, Qw: ma * vi, Qw_head: ma * vi / o.n, qv, qb, Sw, heat: qv + qb - Sw});
+    const dTw = o.Tiw - o.Tow;
+    if (dTw > 0 && Sw > qb) {
+      const mmax = (Sw - qb) * 3.6 / (cpa * dTw);
+      r.Qmax = mmax * specVol(o.Tiw, Wo + M / mmax, p);
+      r.RHmax = rhFromW(o.Tiw, Wo + M / mmax, p);
+    } else { r.Qmax = 0; r.RHmax = NaN; }
+  }
+  const Tis = o.Tos + o.dT, hs = heatProd(o.sp, o.W, Tis), Ss = o.n * hs.sen;
+  const qroof = o.Ur * Aroof * o.sol, qcond = UA * (o.Tos - Tis);
+  const Qtot = Math.max(0, Ss + qroof + o.other + qcond);
+  const Wos = humRatio(o.Tos, o.RHos, p), cps = 1.006 + 1.86 * Wos;
+  const mas = o.dT > 0 ? Qtot * 3.6 / (cps * o.dT) : NaN;
+  const Wis = Wos + o.n * hs.m * fx / mas, vis = specVol(Tis, Wis, p), Qs = mas * vis;
+  Object.assign(r, {Tis, hs, Ss, qroof, qcond, Qtot, Wos, ma_s: mas, Wis, Qs, Qs_head: Qs / o.n, RHis: rhFromW(Tis, Wis, p)});
+  r.ratio = r.ok_w && r.Qw > 0 ? Qs / r.Qw : NaN;
+  r.fansS = o.fanS > 0 ? Math.ceil(Qs / o.fanS - 1e-9) : 0;
+  r.fansW = o.fanW > 0 && r.ok_w ? Math.ceil(r.Qw / o.fanW - 1e-9) : 0;
+  r.achW = r.ok_w ? r.Qw / vol : NaN;
+  r.achS = Qs / vol;
+  const cls = DATA.mwps[o.sp].find(c => o.W <= c[0]);
+  r.mwps = {label: cls[1], cold: cls[2] * 1.699, mild: cls[3] * 1.699, hot: cls[4] * 1.699};
+  return r;
+}
+
+const el = id => document.getElementById(id);
+const v = id => { const x = parseFloat(el(id).value); return isFinite(x) ? x : 0; };
+const f = (x, d) => isFinite(x) ? x.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d}) : '-';
+const IDS = ['W', 'n', 'L', 'B', 'Hw', 'Ur', 'Uw', 'F', 'elev', 'Tiw', 'RHiw', 'Tow', 'RHow', 'extra', 'Tos', 'RHos', 'dT', 'sol', 'other', 'fanS', 'fanW'];
+
+function read() {
+  const o = {sp: el('sp').value};
+  IDS.forEach(k => { o[k] = v(k); });
+  o.W = Math.max(1, o.W); o.n = Math.max(1, o.n); o.L = Math.max(1, o.L); o.B = Math.max(1, o.B); o.Hw = Math.max(0.5, o.Hw);
+  o.dT = Math.max(0.1, o.dT);
+  return o;
+}
+
+function rowsHtml(list) { return '<tr><th>Item</th><th>Value</th></tr>' + list.map(x => '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join(''); }
+
+function update() {
+  const o = read(), r = barn(o), animal = o.sp === 'swine' ? 'pig' : 'cow';
+  el('oW').textContent = r.ok_w ? 'Winter minimum: ' + f(r.Qw, 0) + ' m³/h' : 'Winter minimum: not possible';
+  el('oS').textContent = 'Summer maximum: ' + f(r.Qs, 0) + ' m³/h';
+  el('oSub').innerHTML = (r.ok_w ? f(r.Qw_head, 1) + ' m&sup3;/h (' + f(r.Qw_head / 1.699, 1) + ' cfm) per ' + animal + ' in winter, ' : '') + f(r.Qs_head, 0) + ' m&sup3;/h (' + f(r.Qs_head / 1.699, 0) + ' cfm) per ' + animal + ' in summer.' + (isFinite(r.ratio) ? ' The summer fans have to move ' + f(r.ratio, 1) + ' times the winter minimum.' : '');
+
+  const heatTxt = !r.ok_w ? '-' : r.heat > 0 ? f(r.heat / 1000, 1) + ' kW needed' : f(-r.heat / 1000, 1) + ' kW surplus';
+  el('tW').innerHTML = rowsHtml([
+    ['Moisture per ' + animal + ' at ' + f(o.Tiw, 1) + ' &deg;C (Table 3-6)', f(r.hw.m * 1000, 0) + ' g/h'],
+    ['Water to remove' + (o.extra ? ' (incl. ' + f(o.extra, 0) + ' % extra)' : ''), f(r.M, 1) + ' kg/h'],
+    ['Humidity ratio inside / outside', f(r.Wi * 1000, 2) + ' / ' + f(r.Wo * 1000, 2) + ' g/kg'],
+    ['Dry air needed', f(r.ma_w, 0) + ' kg/h'],
+    ['Airflow at exhaust', f(r.Qw, 0) + ' m&sup3;/h, ' + f(r.achW, 2) + ' air changes/h'],
+    ['Animal sensible heat', f(r.Sw / 1000, 1) + ' kW'],
+    ['Heat lost with the ventilation air', f(r.qv / 1000, 1) + ' kW'],
+    ['Heat lost through roof, walls, floor edge (UA ' + f(r.UA, 0) + ' W/K)', f(r.qb / 1000, 1) + ' kW'],
+    ['Supplemental heat', heatTxt],
+    ['Minimum-ventilation fans at ' + f(o.fanW, 0) + ' m&sup3;/h', r.ok_w ? f(r.fansW, 0) : '-']]);
+
+  el('tS').innerHTML = rowsHtml([
+    ['Inside temperature (outside + rise)', f(r.Tis, 1) + ' &deg;C'],
+    ['Sensible heat per ' + animal + ' (Table 3-6)', f(r.hs.sen, 1) + ' W'],
+    ['Animal sensible heat', f(r.Ss / 1000, 1) + ' kW'],
+    ['Sun on the roof', f(r.qroof / 1000, 1) + ' kW'],
+    ['Lights, motors, other', f(o.other / 1000, 1) + ' kW'],
+    ['Conduction out through the shell', f(r.qcond / 1000, 1) + ' kW'],
+    ['Heat to remove', f(r.Qtot / 1000, 1) + ' kW'],
+    ['Airflow at exhaust', f(r.Qs, 0) + ' m&sup3;/h, ' + f(r.achS, 1) + ' air changes/h'],
+    ['Inside RH at that rate', f(r.RHis, 0) + ' %'],
+    ['Summer fans at ' + f(o.fanS, 0) + ' m&sup3;/h', f(r.fansS, 0)]]);
+
+  const m = r.mwps;
+  el('tM').innerHTML = '<tr><th>' + m.label + ', m&sup3;/h per head</th><th>MWPS</th><th>This page</th></tr>' +
+    '<tr><td>Cold weather</td><td class="n">' + f(m.cold, 0) + '</td><td>' + f(r.Qw_head, 0) + '</td></tr>' +
+    '<tr><td>Mild weather</td><td class="n">' + f(m.mild, 0) + '</td><td>-</td></tr>' +
+    '<tr><td>Hot weather</td><td class="n">' + f(m.hot, 0) + '</td><td>' + f(r.Qs_head, 0) + '</td></tr>';
+
+  const notes = [];
+  if (!r.ok_w) notes.push('Outside air at the winter design point carries as much water as the inside limit allows, so ventilation cannot dry the barn. Raise the inside temperature or the RH limit.');
+  if (r.ok_w && r.heat > 0) notes.push('The animals cannot heat the minimum ventilation air on their own: the barn needs about ' + f(r.heat / 1000, 1) + ' kW of heat at ' + f(o.Tow, 1) + ' &deg;C outside. ' + (r.Qmax > 0 ? 'Without heat, the most air their heat can warm is ' + f(r.Qmax, 0) + ' m&sup3;/h, and inside RH would then climb to ' + (r.RHmax >= 100 ? 'saturation, with fog and dripping ceilings.' : f(r.RHmax, 0) + ' %.') : 'Their heat does not even cover the building loss.'));
+  if (r.ok_w && r.heat <= 0) notes.push('Animal heat covers the minimum ventilation and building loss with ' + f(-r.heat / 1000, 1) + ' kW to spare. Ventilate above the minimum to use it; that also lowers humidity.');
+  if (r.hw.tClamp || r.hs.tClamp) notes.push('Table 3-6 covers ' + (o.sp === 'swine' ? '4.4' : '-6.7') + ' to 26.7 &deg;C; outside that range the end row is used. For summer that means sensible heat is taken at 26.7 &deg;C, a little high, so the summer rate leans toward more air.');
+  if (r.hw.wExtrap) notes.push('Body weight is outside the table' + (o.sp === 'swine' ? '\'s 22.7 to 90.9 kg range' : '\'s single 454.5 kg row') + ', so heat and moisture are scaled by weight to the power 0.75. Treat the result as an estimate' + (o.sp === 'swine' && o.W > 120 ? '; sows with litters produce well above that.' : '.'));
+  if (r.RHis > 85) notes.push('Summer inside RH would reach ' + f(r.RHis, 0) + ' %. Pigs and cows lose heat by evaporation, which slows in damp air; plan more air or evaporative cooling.');
+  if (r.Tis > 30) notes.push('Inside reaches ' + f(r.Tis, 1) + ' &deg;C even at this rate. Ventilation alone cannot cool below outside air; above about 27 &deg;C for finishing pigs or 25 &deg;C for milking cows, feed intake falls (the textbook gives 100 to 150 g/day less feed per extra degree for finishing pigs). Add pad cooling, sprinklers or air speed.');
+  if (isFinite(r.Qw_head) && r.Qw_head < 0.5 * m.cold) notes.push('The winter balance is well under the MWPS cold-weather rate. MWPS includes wet floors and odour control; add the floor and manure allowance, or size the minimum fan for the larger figure and run it on a timer.');
+  el('oNote').innerHTML = notes.join('<br><br>');
+
+  let t = '<tr><th>Weight kg</th><th>&deg;C</th><th>Water kg/h</th><th>Latent W</th><th>Sensible W</th><th>Total W</th></tr>';
+  const rows = DATA.t36[o.sp];
+  const near = rows.reduce((b, x) => Math.abs(x[1] - o.Tiw) + Math.abs(Math.log(x[0] / o.W)) < Math.abs(b[1] - o.Tiw) + Math.abs(Math.log(b[0] / o.W)) ? x : b, rows[0]);
+  rows.forEach(x => { t += '<tr' + (x === near ? ' class="hi"' : '') + '><td>' + x[0] + '</td><td class="n">' + x[1] + '</td><td class="n">' + x[2].toFixed(3) + '</td><td class="n">' + x[3].toFixed(1) + '</td><td class="n">' + x[4].toFixed(1) + '</td><td>' + x[5].toFixed(1) + '</td></tr>'; });
+  t += '<tr><td colspan="2"><b>Your ' + animal + ', ' + f(o.W, 0) + ' kg, ' + f(o.Tiw, 1) + ' &deg;C</b></td><td class="n"><b>' + r.hw.m.toFixed(3) + '</b></td><td class="n"><b>' + r.hw.lat.toFixed(1) + '</b></td><td class="n"><b>' + r.hw.sen.toFixed(1) + '</b></td><td><b>' + (r.hw.lat + r.hw.sen).toFixed(1) + '</b></td></tr>';
+  el('tT').innerHTML = t;
+
+  el('ex1').innerHTML = r.ok_w ? 'With the numbers above: ' + f(o.n, 0) + ' ' + animal + 's of ' + f(o.W, 0) + ' kg at ' + f(o.Tiw, 1) + ' &deg;C each give off ' + f(r.hw.m * 1000, 0) + ' g of water an hour, ' + f(r.M, 1) + ' kg/h in all. Inside air at ' + f(o.Tiw, 1) + ' &deg;C and ' + f(o.RHiw, 0) + ' % RH holds ' + f(r.Wi * 1000, 2) + ' g/kg; outside air at ' + f(o.Tow, 1) + ' &deg;C and ' + f(o.RHow, 0) + ' % holds ' + f(r.Wo * 1000, 2) + ' g/kg. Each kilogram of air pushed through picks up ' + f(r.dW * 1000, 2) + ' g, so the barn needs ' + f(r.M, 1) + ' / ' + f(r.dW, 5) + ' = ' + f(r.ma_w, 0) + ' kg of air an hour, ' + f(r.Qw, 0) + ' m&sup3;/h. In summer, ' + f(r.Qtot / 1000, 1) + ' kW of heat with a ' + f(o.dT, 1) + ' K rise needs ' + f(r.Qs, 0) + ' m&sup3;/h, ' + f(r.ratio, 1) + ' times as much.' : '';
+}
+
+function loadDefaults() {
+  const d = DATA.defaults[el('sp').value];
+  IDS.forEach(k => { el(k).value = d[k]; });
+  el('spInfo').textContent = el('sp').value === 'swine' ? 'Table 3-6 has pig rows at 22.7, 45.5 and 90.9 kg and 4.4 to 26.7 °C. Weights in between are interpolated.' : 'Table 3-6 has one dairy row set, 454.5 kg cows from -6.7 to 26.7 °C. Other weights are scaled by weight to the 0.75 power.';
+}
+
+function init() {
+  el('sp').addEventListener('change', () => { loadDefaults(); update(); });
+  document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', update));
+  loadDefaults();
+  update();
+}
+
+if (typeof document !== 'undefined') init();
+</script>
+</body>
+</html>
