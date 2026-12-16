@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShelfRadar Pro: Shopify Stockout Revenue Leak Analyzer &amp; 1-Click Excel Report</title>
+  <meta name="description" content="Audit any Shopify store's public /products.json in seconds. Spot hero SKU stockouts, estimate conservative daily and monthly revenue leaks, and export a formatted Excel (.xlsx) report in one click.">
+  <meta name="theme-color" content="#143627">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23143627'/%3E%3Crect x='6' y='7' width='20' height='4' rx='1.5' fill='%23E59B22'/%3E%3Crect x='6' y='14' width='13' height='4' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='6' y='21' width='17' height='4' rx='1.5' fill='%23FFFFFF' opacity='.7'/%3E%3Ccircle cx='24' cy='16' r='3' fill='%23E59B22'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ShelfRadar Pro: Shopify Revenue Leak Analyzer",
+    "url": "https://getshelfradar.com/pro/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free Top-10 Store Audit" },
+      { "@type": "Offer", "price": "39", "priceCurrency": "USD", "name": "ShelfRadar Pro Full Export & Midday Alerts" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#dashboard">Skip to audit dashboard</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://getshelfradar.com/" target="_blank" rel="noopener">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="4" rx="1.2" fill="currentColor"/>
+            <rect x="3" y="10" width="12" height="4" rx="1.2" fill="#FFFFFF"/>
+            <rect x="3" y="16" width="16" height="4" rx="1.2" fill="#FFFFFF" opacity="0.65"/>
+            <circle cx="19" cy="12" r="2.6" fill="#E59B22"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ShelfRadar Pro</span>
+          <span class="brand-tag">Shopify Revenue Leak &amp; Excel Radar</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" id="langEn" class="lang-btn active">EN</button>
+          <button type="button" id="langKo" class="lang-btn">한국어</button>
+        </div>
+        <button type="button" id="proStatusBtn" class="pro-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="pro-pill-label">Unlock Pro ($39)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="eyebrow">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-i18n="eyebrow">SHOPIFY CATALOG AUDITOR · PUBLIC /PRODUCTS.JSON ONLY</span>
+        </div>
+        <h1>
+          <span data-i18n="heroH1Pre">Catch midday hero SKU stockouts before </span><span class="accent" data-i18n="heroH1Accent">daily Excel checks miss them.</span>
+        </h1>
+        <p class="hero-sub" data-i18n="heroSub">Most D2C teams check channel stock once each morning in Excel or Power BI. Paste any Shopify store domain to inspect sold-out SKUs, calculate conservative revenue leak, and export a formatted Excel (.xlsx) report in 1 click.</p>
+      </div>
+
+      <div class="scanner-card">
+        <form id="scanForm" class="scanner-form" novalidate>
+          <label class="sr-only" for="domainInput">Shopify Store Domain</label>
+          <div class="domain-input-wrap">
+            <span class="domain-prefix" aria-hidden="true">https://</span>
+            <input id="domainInput" name="domain" type="text" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="off" placeholder="yourstore.com">
+          </div>
+          <button type="submit" id="scanBtn" class="btn btn-primary" data-i18n="scanBtn">Analyze Store</button>
+        </form>
+
+        <div class="preset-bar">
+          <span class="preset-label" data-i18n="presetLabel">1-click live-measured examples:</span>
+          <button type="button" class="chip active" data-domain="onyxcoffeelab.com">
+            <span>onyxcoffeelab.com</span>
+            <span class="chip-meta num">40.5% OOS</span>
+          </button>
+          <button type="button" class="chip" data-domain="bonescoffee.com">
+            <span>bonescoffee.com</span>
+            <span class="chip-meta num">12.9% OOS</span>
+          </button>
+          <button type="button" class="chip" data-domain="bwhplantco.com">
+            <span>bwhplantco.com</span>
+            <span class="chip-meta num">67.2% OOS</span>
+          </button>
+        </div>
+
+        <div class="scan-meta-row">
+          <div class="trust-pills">
+            <span class="trust-pill">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#143627" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="trust1">No Shopify login required</span>
+            </span>
+            <span class="trust-pill">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#143627" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="trust2">Runs in your browser</span>
+            </span>
+            <span class="trust-pill">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#143627" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="trust3">Free Top-10 Excel export</span>
+            </span>
+          </div>
+          <button type="button" id="openPasteBtn" class="text-link-btn" data-i18n="pasteBtn">Paste /products.json manually</button>
+        </div>
+
+        <div id="scanStatus" class="scan-status info" role="status" aria-live="polite"></div>
+        <div id="scanProgress" class="progress-bar" hidden><div class="progress-fill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <main id="dashboard" class="dashboard">
+    <div class="wrap">
+      <div class="store-banner">
+        <div class="store-title-group">
+          <h2>
+            <span id="storeHeading">Onyx Coffee Lab</span>
+            <span id="sourceBadge" class="source-badge">Measured Snapshot</span>
+          </h2>
+          <p id="storeSubmeta" class="store-submeta mono">onyxcoffeelab.com</p>
+        </div>
+
+        <div class="export-bar">
+          <button type="button" id="btnExportXlsx" class="btn btn-amber">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 18v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download Excel (.xlsx) Top 10</span>
+          </button>
+          <button type="button" id="btnExportCsv" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M14 3v5h5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span>CSV (UTF-8) Top 10</span>
+          </button>
+          <button type="button" id="btnRefreshLive" class="btn btn-ghost btn-sm" data-i18n="btnRefreshLive">Re-fetch Live</button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="kpi-grid" role="region" aria-label="Store stockout summary metrics">
+        <article class="kpi-card alert">
+          <div class="kpi-label">
+            <span data-i18n="kpi1Label">Out-of-Stock SKUs</span>
+            <span class="badge-tag badge-fact" data-i18n="kpi1Badge">MEASURED</span>
+          </div>
+          <div id="kpiOosVal" class="kpi-val num">0</div>
+          <div id="kpiOosSub" class="kpi-sub">Scanning...</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">
+            <span data-i18n="kpi2Label">Idle Catalog List Value</span>
+            <span class="badge-tag badge-fact" data-i18n="kpi2Badge">MEASURED</span>
+          </div>
+          <div id="kpiIdleVal" class="kpi-val num">$0</div>
+          <div id="kpiIdleSub" class="kpi-sub">Exact sum of unavailable SKU prices</div>
+        </article>
+
+        <article class="kpi-card amber-accent">
+          <div class="kpi-label">
+            <span data-i18n="kpi3Label">Est. Daily Revenue Leak</span>
+            <span class="badge-tag badge-est" data-i18n="kpi3Badge">ESTIMATE</span>
+          </div>
+          <div id="kpiDailyVal" class="kpi-val num">$0</div>
+          <div id="kpiDailySub" class="kpi-sub">Transparent conservative model</div>
+        </article>
+
+        <article class="kpi-card amber-accent">
+          <div class="kpi-label">
+            <span data-i18n="kpi4Label">Est. Monthly Leak (30d)</span>
+            <span class="badge-tag badge-est" data-i18n="kpi4Badge">ESTIMATE</span>
+          </div>
+          <div id="kpiMonthlyVal" class="kpi-val num">$0</div>
+          <div id="kpiMonthlySub" class="kpi-sub">30-day projection</div>
+        </article>
+      </div>
+
+      <!-- Editable Conservative Assumptions -->
+      <section class="assumptions-card" aria-labelledby="assumpHeading">
+        <div class="panel-head">
+          <h3 id="assumpHeading" data-i18n="assumpTitle">Conservative Revenue Leak Assumptions (Editable)</h3>
+          <span class="panel-note" data-i18n="assumpNote">All leak numbers update live. Idle List Value is measured directly from /products.json; revenue leak is a transparent conservative estimate.</span>
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="sliderSessions" data-i18n="s1Label">Est. Daily Store Sessions</label>
+              <span id="valSessions" class="slider-val num">1,200/day</span>
+            </div>
+            <input id="sliderSessions" type="range" min="200" max="15000" step="100" value="1200">
+            <p class="slider-help" data-i18n="s1Help">Typical mid-market Shopify store: 500 to 5,000 sessions/day</p>
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="sliderConv" data-i18n="s2Label">Store Conversion Rate</label>
+              <span id="valConv" class="slider-val num">1.8%</span>
+            </div>
+            <input id="sliderConv" type="range" min="0.5" max="5.0" step="0.1" value="1.8">
+            <p class="slider-help" data-i18n="s2Help">Conservative D2C baseline: 1.5% to 2.5%</p>
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="sliderGap" data-i18n="s3Label">Midday Detection Gap</label>
+              <span id="valGap" class="slider-val num">6 hrs/day</span>
+            </div>
+            <input id="sliderGap" type="range" min="2" max="24" step="1" value="6">
+            <p class="slider-help" data-i18n="s3Help">Hours a hero SKU stays sold out between morning Excel checks</p>
+          </div>
+        </div>
+
+        <details class="formula-details">
+          <summary data-i18n="formulaSummary">Show exact calculation formula and methodology</summary>
+          <p data-i18n="formulaBody">Priority Score (0 to 100) weights unit price vs store median (40%), full-product vs partial-variant stockout (35%), and recent catalog update recency (25%).</p>
+        </details>
+      </section>
+
+      <!-- Visual Analytics Charts -->
+      <div class="charts-grid">
+        <section class="chart-card" aria-labelledby="catChartHeading">
+          <h3 id="catChartHeading" style="margin:0;font-size:16px;color:var(--forest)" data-i18n="catChartTitle">Stockout Breakdown by Product Category</h3>
+          <p class="chart-sub" data-i18n="catChartSub">Click any category bar to filter the SKU table below.</p>
+          <div id="categoryChart" class="bar-list"></div>
+        </section>
+
+        <section class="chart-card timeline-box" aria-labelledby="gapChartHeading">
+          <div>
+            <h3 id="gapChartHeading" style="margin:0;font-size:16px;color:var(--forest)" data-i18n="gapChartTitle">Morning Snapshot vs 2-Hour Midday Radar</h3>
+            <p class="chart-sub" style="margin-bottom:8px" data-i18n="gapChartSub">Why checking Excel once at 9:00 AM misses afternoon peak demand.</p>
+          </div>
+          <svg id="gapSvg" class="timeline-svg" viewBox="0 0 380 148" role="img" aria-label="Morning snapshot blind spot versus 2-hour midday monitoring"></svg>
+          <div id="painCallout" class="pain-callout"></div>
+        </section>
+      </div>
+
+      <!-- Interactive SKU Priority Table -->
+      <section class="table-card" aria-labelledby="tableHeading">
+        <div class="table-toolbar">
+          <div class="toolbar-top">
+            <h3 id="tableHeading" data-i18n="tableTitle">Hero Out-of-Stock SKU Priority Queue</h3>
+            <span id="tableCountBadge" class="source-badge num">0 OOS SKUs</span>
+          </div>
+
+          <div class="toolbar-controls">
+            <label class="sr-only" for="skuSearch">Search SKUs</label>
+            <input id="skuSearch" class="search-input" type="search" data-i18n-ph="searchPh" placeholder="Filter by product, variant, SKU, or vendor...">
+            <label class="sr-only" for="catFilter">Category</label>
+            <select id="catFilter" class="select-input"></select>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Stockout filter">
+            <button type="button" class="filter-pill active" data-tier="all" data-i18n="pillAll">All OOS</button>
+            <button type="button" class="filter-pill" data-tier="critical" data-i18n="pillCrit">Critical (80+)</button>
+            <button type="button" class="filter-pill" data-tier="full" data-i18n="pillFull">Full Product OOS</button>
+            <button type="button" class="filter-pill" data-tier="partial" data-i18n="pillPartial">Partial Variant OOS</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="sku-table">
+            <thead>
+              <tr>
+                <th><button type="button" class="sort-btn" data-sort="priorityScore"><span data-i18n="thScore">Priority</span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="productTitle"><span data-i18n="thProduct">Product / Variant</span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="price"><span data-i18n="thPrice">Price</span></button></th>
+                <th data-i18n="thType">Stockout Type</th>
+                <th><button type="button" class="sort-btn" data-sort="estDailyLeak"><span data-i18n="thDaily">Est. Daily Leak</span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="estMonthlyLeak"><span data-i18n="thMonthly">Est. 30d Leak</span></button></th>
+                <th data-i18n="thAction">Action</th>
+              </tr>
+            </thead>
+            <tbody id="skuTbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Result-First Paywall Gate (CRO-08) -->
+        <div id="paywallGate" class="paywall-gate">
+          <div class="paywall-inner">
+            <div class="paywall-copy">
+              <span id="paywallLeakBadge" class="badge-tag badge-est num" style="margin-bottom:8px">$0/mo locked</span>
+              <h4 id="paywallHeadline">Unlock all remaining OOS SKUs + 2-hour midday alerts</h4>
+              <p data-i18n="paywallSub">Free preview shows your Top 10 priority stockouts and lets you download a Top-10 Excel sample.</p>
+              <ul class="paywall-bullets">
+                <li data-i18n="pwB1">Export 100% of out-of-stock SKUs in multi-sheet .xlsx and UTF-8 .csv</li>
+                <li data-i18n="pwB2">Remove all table row locks and inspect every low-stock category</li>
+                <li data-i18n="pwB3">Configure 2-hour midday stockout alert rules (Email or Webhook)</li>
+              </ul>
+            </div>
+
+            <div class="paywall-actions-box">
+              <div class="price-line">
+                <div class="price-big num">$39 <span>Gumroad Pro</span></div>
+                <span class="badge-tag badge-fact">Instant Key</span>
+              </div>
+              <a class="btn btn-amber btn-block" data-checkout="pro39" href="https://5210279140780.gumroad.com/l/shelf-radar-audit" target="_blank" rel="noopener" data-i18n="pwBuyBtn">Get ShelfRadar Pro ($39)</a>
+              <button type="button" id="paywallUnlockBtn" class="btn btn-outline btn-block" data-i18n="pwKeyBtn">Already paid? Enter license key</button>
+              <p class="guarantee-note" data-i18n="pwGuarantee">14-day refund guarantee if no actionable stockout catch. Instant Gumroad license key.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pro 2-Hour Midday Alert Config Panel -->
+      <section id="middayCard" class="midday-card" aria-labelledby="middayHeading">
+        <div class="panel-head" style="margin-bottom:6px">
+          <h3 id="middayHeading" data-i18n="middayTitle">Midday 2-Hour Stockout Alert Configuration</h3>
+          <span class="badge-tag badge-fact">PRO FEATURE</span>
+        </div>
+        <p id="middayNote" class="panel-note" style="margin:0" data-i18n="middayLockedNote"></p>
+
+        <form id="middayForm">
+          <div class="midday-grid">
+            <div class="field-group">
+              <label for="mdCadence" data-i18n="mdInterval">Check Cadence</label>
+              <select id="mdCadence" class="midday-input" disabled>
+                <option value="every_2h">Every 2 hours (09:00 - 21:00)</option>
+                <option value="every_4h">Every 4 hours (Morning + Midday + Evening)</option>
+                <option value="morning_midday">2x Daily (09:00 AM + 02:00 PM)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="mdThreshold" data-i18n="mdThresh">Alert Trigger</label>
+              <select id="mdThreshold" class="midday-input" disabled>
+                <option value="hero_any">Any Hero SKU (Priority 80+) turns OOS</option>
+                <option value="full_product">Any full product page turns 100% OOS</option>
+                <option value="rate_5pct">Store OOS rate jumps by 5%+</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="mdDestination" data-i18n="mdChannel">Alert Destination (Email or Slack Webhook)</label>
+              <input id="mdDestination" class="midday-input" type="text" placeholder="ops@yourstore.com" disabled>
+            </div>
+          </div>
+
+          <div class="midday-footer">
+            <button type="submit" id="middaySubmitBtn" class="btn btn-primary" data-i18n="mdUnlockBtn">Unlock with Pro Key</button>
+            <a id="alertMailtoBtn" class="btn btn-outline btn-sm" href="mailto:hello@getshelfradar.com" hidden>Send Profile to hello@getshelfradar.com</a>
+          </div>
+        </form>
+
+        <pre id="alertOutput" class="alert-output" hidden></pre>
+      </section>
+    </div>
+  </main>
+
+  <!-- 3-Tier Pricing & Conversion Section (CRO-17 / Dual Gumroad + Kmong) -->
+  <section class="pricing-section" id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="pricingHead">Stop finding hero stockouts the next morning</h2>
+        <p data-i18n="pricingSub">Start free with instant browser audits, unlock full Pro exports via Gumroad ($39), or order a done-for-you Korean Excel/Shopify automation on Kmong.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="plan-card">
+          <span class="plan-tag" style="background:var(--bg-subtle);color:var(--ink)" data-i18n="p1Tag">Free Tool</span>
+          <h3 data-i18n="p1Title">Instant Browser Audit</h3>
+          <div class="plan-price num"><span data-i18n="p1Price">$0</span> <small data-i18n="p1Per">no login</small></div>
+          <ul class="plan-list">
+            <li data-i18n="p1L1">Live Shopify /products.json scan + 3 real presets</li>
+            <li data-i18n="p1L2">Interactive category chart &amp; conservative leak model</li>
+            <li data-i18n="p1L3">Top 10 Hero OOS SKUs Excel (.xlsx) &amp; CSV download</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#dashboard" data-i18n="p1Btn">Currently Active</a>
+        </article>
+
+        <article class="plan-card featured">
+          <span class="plan-tag" data-i18n="p2Tag">Recommended · Global</span>
+          <h3 data-i18n="p2Title">ShelfRadar Pro Unlock</h3>
+          <div class="plan-price num"><span data-i18n="p2Price">$39</span> <small data-i18n="p2Per">Gumroad license key</small></div>
+          <ul class="plan-list">
+            <li data-i18n="p2L1">Unlocks 100% of OOS SKUs across every Shopify scan</li>
+            <li data-i18n="p2L2">Full 3-sheet styled Excel (.xlsx) &amp; UTF-8 CSV reports</li>
+            <li data-i18n="p2L3">2-hour midday stockout alert profile + 1-page audit</li>
+            <li data-i18n="p2L4">14-day refund guarantee if no actionable catch</li>
+          </ul>
+          <a class="btn btn-amber btn-block" data-checkout="pro39" href="https://5210279140780.gumroad.com/l/shelf-radar-audit" target="_blank" rel="noopener" data-i18n="p2Btn">Buy Pro Key ($39)</a>
+        </article>
+
+        <article class="plan-card">
+          <span class="plan-tag kr" data-i18n="p3Tag">Korea · Done-For-You</span>
+          <h3 data-i18n="p3Title">Custom Excel / Alert Setup</h3>
+          <div class="plan-price num" style="font-size:26px"><span data-i18n="p3Price">5,000~59,000 KRW</span> <small data-i18n="p3Per">on Kmong</small></div>
+          <ul class="plan-list">
+            <li data-i18n="p3L1">10,000 KRW first-review starter / 29,000~59,000 KRW custom automation</li>
+            <li data-i18n="p3L2">Multi-channel Excel / Power BI stockout report automation</li>
+            <li data-i18n="p3L3">Free 10-row sample preview before order (async chat delivery)</li>
+          </ul>
+          <a class="btn btn-outline btn-block" data-checkout="kmong" href="https://kmong.com/gig/897792" target="_blank" rel="noopener" data-i18n="p3Btn">Order on Kmong</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>ShelfRadar Pro</strong> · Public Shopify catalog analyzer · No store credentials collected
+      </div>
+      <div>
+        <a href="https://getshelfradar.com/" target="_blank" rel="noopener">getshelfradar.com</a> ·
+        <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Gumroad License Unlock Modal -->
+  <div id="licenseModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="licenseModalHeading">
+      <button type="button" id="licenseModalClose" class="modal-close" aria-label="Close license dialog">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <h3 id="licenseModalHeading" data-i18n="modalTitle">Unlock ShelfRadar Pro</h3>
+      <p data-i18n="modalDesc">Paste the license key from your Gumroad receipt. Verified live against Gumroad API v2.</p>
+
+      <form id="licenseForm">
+        <label class="sr-only" for="licenseKeyInput">Gumroad License Key</label>
+        <div class="key-row">
+          <input id="licenseKeyInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
+          <button type="submit" id="licenseVerifyBtn" class="btn btn-primary" data-i18n="modalBtn">Verify &amp; Unlock</button>
+        </div>
+      </form>
+
+      <div id="licenseMsg" class="modal-msg" role="status" aria-live="polite"></div>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px">
+        <a data-checkout="pro39" href="https://5210279140780.gumroad.com/l/shelf-radar-audit" target="_blank" rel="noopener">Need a key? Buy Pro ($39)</a>
+        <button type="button" id="modalLockBtn" class="text-link-btn" hidden data-i18n="modalLockBtn">Remove key from this browser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paste JSON Fallback Modal -->
+  <div id="pasteModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pasteModalHeading">
+      <button type="button" id="pasteModalClose" class="modal-close" aria-label="Close JSON paste dialog">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <h3 id="pasteModalHeading" data-i18n="pasteModalTitle">Paste Shopify /products.json directly</h3>
+      <p data-i18n="pasteModalDesc">If a store blocks browser CORS requests, open /products.json?limit=250 in a browser tab and paste it below.</p>
+      <form id="pasteForm" style="display:flex;flex-direction:column;gap:10px">
+        <input id="pasteDomainInput" class="search-input" type="text" placeholder="yourstore.com">
+        <textarea id="pasteJsonInput" class="json-textarea" placeholder='{"products":[{"id":1,"title":"Hero Item","variants":[{"id":10,"price":"42.00","available":false}]}]}'></textarea>
+        <button type="submit" class="btn btn-primary" data-i18n="pasteRunBtn">Analyze Pasted JSON</button>
+      </form>
+      <div id="pasteMsg" class="modal-msg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./assets/presets.js"></script>
+  <script src="./assets/xlsx_export.js"></script>
+  <script src="./assets/pro_license.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
