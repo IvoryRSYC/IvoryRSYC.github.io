@@ -1561,3 +1561,58 @@ tr.locked-row td {
     font-size: 12px;
   }
 }
+
+/* ---------- OS v2: Competitor compare ---------- */
+.compare-section { padding: 8px 0 4px; }
+.compare-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--amber, #C87A14);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 1px 2px rgba(20, 54, 39, 0.06);
+}
+.compare-card h2 { margin: 6px 0 6px; font-size: 24px; line-height: 1.25; color: var(--forest); }
+.cmp-sub { margin: 0 0 14px; color: var(--ink-muted); max-width: 760px; }
+.cmp-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end; }
+.cmp-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cmp-field label { font-size: 12px; font-weight: 700; color: var(--forest); }
+.cmp-field input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 44px; }
+.cmp-run { min-height: 44px; }
+.cmp-preset {
+  margin-top: 12px; max-width: 100%; white-space: normal; text-align: left;
+  line-height: 1.35; min-height: 44px; height: auto; padding: 8px 12px;
+}
+.cmp-results { margin-top: 16px; }
+.cmp-kpis { margin-top: 8px; }
+.cmp-export-row { margin: 14px 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.cmp-export-row .btn { white-space: normal; text-align: left; }
+.cmp-tables { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.cmp-table-card { margin: 0; min-width: 0; }
+.cmp-table-card h3 { margin: 0 0 10px; font-size: 16px; color: var(--forest); }
+.cmp-opp h3 { border-left: 4px solid #1F7A4D; padding-left: 8px; }
+.cmp-risk h3 { border-left: 4px solid #B42318; padding-left: 8px; }
+.cmp-table td { vertical-align: top; }
+.cmp-comp + .cmp-comp { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+.cmp-comp a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; word-break: break-word; }
+.cmp-state { font-weight: 700; }
+.cmp-state.out { color: #B42318; }
+.cmp-state.in { color: #1F7A4D; }
+.cmp-action { font-size: 12px; color: var(--ink-muted); }
+.cmp-empty { text-align: center; padding: 20px; color: var(--ink-muted); }
+.cmp-locked td { text-align: center; background: var(--bg-subtle, #F4EFE3); }
+.cmp-method { margin-top: 12px; }
+.kmong-note { margin: 18px 0 0; text-align: center; font-size: 14px; color: var(--ink-muted); }
+.kmong-note a { color: var(--forest); font-weight: 700; }
+@media (max-width: 960px) {
+  .cmp-form { grid-template-columns: 1fr 1fr; }
+  .cmp-tables { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .compare-card { padding: 16px; }
+  .compare-card h2 { font-size: 21px; }
+  .cmp-form { grid-template-columns: minmax(0, 1fr); }
+  .cmp-run { width: 100%; }
+}
+.cmp-unlock { min-height: 44px; padding: 8px 12px; }
+.cmp-field input.search-input { flex: 0 0 auto; height: 44px; }

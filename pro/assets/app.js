@@ -12,18 +12,55 @@
 
   var I18N = {
     en: {
+      cmpEyebrow: 'NEW IN OS v2 · COMPETITOR STOCKOUT COMPARE',
+      cmpTitle: 'Where your competitor is sold out and you are not',
+      cmpSub: 'Enter your store and 1 or 2 competitor Shopify stores. Matching products are paired by name. You see what you can win today and what you are losing today.',
+      cmpMyLabel: 'My store',
+      cmpC1Label: 'Competitor 1',
+      cmpC2Label: 'Competitor 2 (optional)',
+      cmpBtn: 'Compare stores',
+      cmpPresetBtn: 'Example: bwhplantco.com vs heyrooted.com + gabriellaplants.com (measured 2026-12-17 03:11 KST)',
+      cmpKpiOpp: 'Win-now products',
+      cmpKpiOppSub: 'In stock with you, sold out at a competitor',
+      cmpKpiRisk: 'Losing-now products',
+      cmpKpiRiskSub: 'Sold out with you, in stock at a competitor',
+      cmpKpiBoth: 'Sold out everywhere',
+      cmpKpiBothSub: 'Nobody can sell it today',
+      cmpKpiMatched: 'Matched products',
+      cmpKpiMatchedSub: 'Paired by product name',
+      cmpOppTitle: 'Win-now list: put ad budget and promos here',
+      cmpRiskTitle: 'Losing-now list: restock or pause ads',
+      cmpThScore: 'Score',
+      cmpThMine: 'My product',
+      cmpThPrice: 'My price',
+      cmpThComp: 'Competitor match',
+      cmpThConf: 'Match',
+      cmpThAction: 'Do this',
+      cmpActOpp: 'Raise ad bid / feature on home page',
+      cmpActRisk: 'Restock or pause ads on this page',
+      cmpSoldOut: 'sold out',
+      cmpInStock: 'in stock',
+      cmpXlsx: 'Download Excel (4 sheets incl. Competitor_Opportunity)',
+      cmpEmpty: 'No products in this list for these stores.',
+      cmpLockedRows: '{n} more rows unlock with a Pro Monthly key',
+      cmpStatusLoading: 'Reading public /products.json for {domains}...',
+      cmpStatusPreset: 'Loaded the measured snapshot from 2026-12-17 03:11 KST. Use Compare stores for a live read.',
+      cmpStatusDone: 'Live compare done: {n} matched products.',
+      cmpStatusErr: 'Could not read {domain}/products.json from the browser. The store may block it or is not on Shopify. Try the example.',
+      cmpStatusErrInput: 'Enter your store and at least 1 different competitor domain.',
+      cmpMethod: 'How matching works: product names are cleaned (pot sizes and words like "plant" removed), then paired when they share the cultivar or product words, with a genus and colour check. Match % shows how close the names are. Check the competitor link before moving budget. Live mode reads up to 1,000 products per store.',
       eyebrow: 'SHOPIFY CATALOG AUDITOR · PUBLIC /PRODUCTS.JSON ONLY',
-      heroH1Pre: 'Catch midday hero SKU stockouts before ',
-      heroH1Accent: 'daily Excel checks miss them.',
-      heroSub: 'Most D2C teams check channel stock once each morning in Excel or Power BI. Paste any Shopify store domain to inspect sold-out SKUs, calculate conservative revenue leak, and export a formatted Excel (.xlsx) report in 1 click.',
+      heroH1Pre: 'See which products your competitor just sold out of, ',
+      heroH1Accent: 'and which ones you are losing to them.',
+      heroSub: 'Most D2C teams check stock once each morning in Excel or Power BI. Compare your Shopify store with 1-2 competitors, or audit one store, and export a 4-sheet Excel (.xlsx) report in 1 click.',
       scanBtn: 'Analyze Store',
       scanningBtn: 'Scanning...',
       presetLabel: '1-click live-measured examples:',
       trust1: 'No Shopify login required',
       trust2: 'Runs in your browser',
-      trust3: 'Free Top-10 Excel export',
+      trust3: 'Free Top-10 Excel (4 sheets)',
       pasteBtn: 'Paste /products.json manually',
-      proLockedChip: 'Unlock Pro ($39)',
+      proLockedChip: 'Pro key ($49/mo)',
       proUnlockedChip: 'Pro Unlocked',
       btnXlsxFree: 'Download Excel (.xlsx) Top 10',
       btnXlsxPro: 'Download Full Excel (.xlsx)',
@@ -50,7 +87,7 @@
       formulaBody: 'Priority Score (0 to 100) weights unit price vs store median (40%), full-product vs partial-variant stockout (35%), and recent catalog update recency (25%). Conservative Daily Leak per OOS SKU = (Daily Orders / Total Catalog SKUs) x Effective Unit Price (capped at 3x median so wholesale bulk packs do not skew retail session math) x Priority Weight x (Midday Gap Hours / 24) x 0.50 substitution discount (assumes half of shoppers buy an alternate item).',
       catChartTitle: 'Stockout Breakdown by Product Category',
       catChartSub: 'Click any category bar to filter the SKU table below.',
-      gapChartTitle: 'Morning Snapshot vs 2-Hour Midday Radar',
+      gapChartTitle: 'Morning Snapshot vs Re-checking Every 2 Hours',
       gapChartSub: 'Why checking Excel once at 9:00 AM misses afternoon peak demand.',
       painCalloutHtml: '<strong>D2C Ops Reality:</strong> When a hero SKU sells out at 11:30 AM, a team relying on morning Excel or Power BI exports runs paid traffic to a dead Buy button for 6 to 20 hours before the next morning refresh.',
       tableTitle: 'Hero Out-of-Stock SKU Priority Queue',
@@ -68,51 +105,55 @@
       thMonthly: 'Est. 30d Leak',
       thAction: 'Action',
       paywallTitlePre: 'Unlock all ',
-      paywallTitlePost: ' remaining OOS SKUs + 2-hour midday alerts',
-      paywallSub: 'Free preview shows your Top 10 priority stockouts and lets you download a Top-10 Excel sample. Unlock ShelfRadar Pro with your Gumroad license key for 100% catalog export and midday monitoring.',
+      paywallTitlePost: ' remaining OOS SKUs and the full Excel export',
+      paywallSub: 'The free preview shows your Top 10 stockouts and a Top-10 Excel sample. A ShelfRadar Pro Monthly license key from Gumroad unlocks every row in this app.',
       pwB1: 'Export 100% of out-of-stock SKUs in multi-sheet .xlsx and UTF-8 .csv',
       pwB2: 'Remove all table row locks and inspect every low-stock category',
-      pwB3: 'Configure 2-hour midday stockout alert rules (Email or Webhook)',
-      pwBuyBtn: 'Get ShelfRadar Pro ($39)',
+      pwB3: 'Daily 07:00 KST email: competitor products that sold out, came back or changed price (3 store URLs)',
+      pwBuyBtn: 'Get Pro Monthly key ($49/mo)',
       pwKeyBtn: 'Already paid? Enter license key',
-      pwGuarantee: '14-day refund guarantee if no actionable stockout catch. Instant Gumroad license key.',
-      middayTitle: 'Midday 2-Hour Stockout Alert Configuration',
-      middayLockedNote: 'Preview mode. Enter your $39 Pro license key to activate and generate your live monitoring schedule.',
-      middayUnlockedNote: 'Pro active. Configure your store check interval and generate your ready-to-activate alert profile.',
+      pwGuarantee: 'Gumroad monthly membership. The license key is in your Gumroad receipt. Prefer one payment? The $39 one-time audit is below.',
+      middayTitle: 'Daily Competitor Stockout Alert Profile',
+      middayLockedNote: 'Preview. Pro Monthly members enter their license key, then send this profile so the daily 07:00 KST report starts.',
+      middayUnlockedNote: 'Pro active. Pick a trigger and destination, generate the profile, then email it to start the daily report.',
       mdInterval: 'Check Cadence',
       mdThresh: 'Alert Trigger',
-      mdChannel: 'Alert Destination (Email or Slack Webhook)',
-      mdGenBtn: 'Generate Alert Schedule',
+      mdChannel: 'Alert email',
+      mdOptDaily: 'Daily 07:00 KST report (Pro Monthly)',
+      modalNeedKey: 'Need a key? Pro Monthly ($49/mo)',
+      kmongNote: 'Korean sellers: custom Excel stock-report automation on Kmong, from 10,000 KRW.',
+      kmongLink: 'Kmong #897792',
+      mdGenBtn: 'Generate Alert Profile',
       mdUnlockBtn: 'Unlock with Pro Key',
       pricingHead: 'Stop finding hero stockouts the next morning',
-      pricingSub: 'Start free with instant browser audits, unlock full Pro exports via Gumroad ($39), or order a done-for-you Korean Excel/Shopify automation on Kmong.',
+      pricingSub: 'Use the browser tool free. Pay once for a done-for-you competitor audit, or subscribe for a daily competitor report and full exports.',
       p1Tag: 'Free Tool',
       p1Title: 'Instant Browser Audit',
       p1Price: '$0',
       p1Per: 'no login',
       p1Btn: 'Currently Active',
-      p1L1: 'Live Shopify /products.json scan + 3 real presets',
+      p1L1: 'Live /products.json scan, 3 store presets + 1 competitor preset',
       p1L2: 'Interactive category chart & conservative leak model',
-      p1L3: 'Top 10 Hero OOS SKUs Excel (.xlsx) & CSV download',
-      p2Tag: 'Recommended · Global',
-      p2Title: 'ShelfRadar Pro Unlock',
+      p1L3: 'Top 10 rows per list in a 4-sheet Excel (.xlsx) + CSV',
+      p2Tag: 'One-time · No subscription',
+      p2Title: 'Competitor Stockout Audit',
       p2Price: '$39',
-      p2Per: 'Gumroad license key',
-      p2Btn: 'Buy Pro Key ($39)',
-      p2L1: 'Unlocks 100% of OOS SKUs across every Shopify scan',
-      p2L2: 'Full 3-sheet styled Excel (.xlsx) & UTF-8 CSV reports',
-      p2L3: '2-hour midday stockout alert profile + 1-page audit',
-      p2L4: '14-day refund guarantee if no actionable catch',
-      p3Tag: 'Korea · Done-For-You',
-      p3Title: 'Custom Excel / Alert Setup',
-      p3Price: '5,000~59,000 KRW',
-      p3Per: 'on Kmong',
-      p3Btn: 'Order on Kmong',
-      p3L1: '10,000 KRW first-review starter / 29,000~59,000 KRW custom automation',
-      p3L2: 'Multi-channel Excel / Power BI stockout report automation',
-      p3L3: 'Free 10-row sample preview before order (async chat delivery)',
+      p2Per: 'one payment on Gumroad',
+      p2Btn: 'Order the $39 audit',
+      p2L1: 'One competitor catalog read once by hand',
+      p2L2: 'One-page PDF + 10-row CSV of what to act on',
+      p2L3: 'Delivered within 24 hours by email',
+      p2L4: 'Does not include an in-app license key',
+      p3Tag: 'Monthly · License key',
+      p3Title: 'ShelfRadar Pro Monthly',
+      p3Price: '$49',
+      p3Per: 'per month on Gumroad',
+      p3Btn: 'Start Pro Monthly',
+      p3L1: 'Daily 07:00 KST report on 3 Shopify store URLs',
+      p3L2: 'Sold out, back in stock and price changes',
+      p3L3: 'License key unlocks every row and full Excel in this app',
       modalTitle: 'Unlock ShelfRadar Pro',
-      modalDesc: 'Paste the license key from your Gumroad receipt. Verified live against Gumroad API v2 (shelf-radar-audit, shelf-radar-monthly, or merge-kit).',
+      modalDesc: 'Paste the license key from your ShelfRadar Pro Monthly Gumroad receipt. It is checked live against the Gumroad license API.',
       modalBtn: 'Verify & Unlock',
       modalLockBtn: 'Remove key from this browser',
       pasteModalTitle: 'Paste Shopify /products.json directly',
@@ -130,18 +171,55 @@
       statusErrFetch: 'Could not read {domain}/products.json directly (store may block automated requests or is not Shopify). Use "Paste /products.json manually" or try one of the 3 presets.'
     },
     ko: {
+      cmpEyebrow: 'OS v2 신규 · 경쟁사 품절 비교',
+      cmpTitle: '경쟁사는 품절이고 우리는 재고가 있는 상품',
+      cmpSub: '내 스토어와 경쟁 Shopify 스토어 1~2곳을 넣으세요. 같은 상품을 이름으로 짝지어 오늘 가져올 수 있는 매출과 오늘 뺏기는 매출을 나눠 보여 줍니다.',
+      cmpMyLabel: '내 스토어',
+      cmpC1Label: '경쟁사 1',
+      cmpC2Label: '경쟁사 2 (선택)',
+      cmpBtn: '스토어 비교',
+      cmpPresetBtn: '예시: bwhplantco.com vs heyrooted.com + gabriellaplants.com (2026-12-17 03:11 KST 실측)',
+      cmpKpiOpp: '지금 가져올 상품',
+      cmpKpiOppSub: '우리는 재고 있음, 경쟁사는 품절',
+      cmpKpiRisk: '지금 뺏기는 상품',
+      cmpKpiRiskSub: '우리는 품절, 경쟁사는 재고 있음',
+      cmpKpiBoth: '모두 품절',
+      cmpKpiBothSub: '오늘은 아무도 못 파는 상품',
+      cmpKpiMatched: '짝지은 상품',
+      cmpKpiMatchedSub: '상품명 기준 매칭',
+      cmpOppTitle: '가져올 목록: 광고비·프로모션을 여기에',
+      cmpRiskTitle: '뺏기는 목록: 재입고 또는 광고 중지',
+      cmpThScore: '점수',
+      cmpThMine: '내 상품',
+      cmpThPrice: '내 가격',
+      cmpThComp: '경쟁사 매칭',
+      cmpThConf: '일치',
+      cmpThAction: '할 일',
+      cmpActOpp: '광고 입찰가 올리기 / 메인 노출',
+      cmpActRisk: '재입고 또는 이 페이지 광고 중지',
+      cmpSoldOut: '품절',
+      cmpInStock: '재고 있음',
+      cmpXlsx: '엑셀 받기 (Competitor_Opportunity 포함 4시트)',
+      cmpEmpty: '이 스토어 조합에는 해당 상품이 없습니다.',
+      cmpLockedRows: '나머지 {n}행은 Pro 월간 키로 열립니다',
+      cmpStatusLoading: '{domains} 공개 /products.json을 읽는 중입니다...',
+      cmpStatusPreset: '2026-12-17 03:11 KST 실측 스냅샷을 불러왔습니다. 실시간 비교는 스토어 비교 버튼을 누르세요.',
+      cmpStatusDone: '실시간 비교 완료: 짝지은 상품 {n}개.',
+      cmpStatusErr: '{domain}/products.json을 브라우저에서 읽지 못했습니다. 차단됐거나 Shopify 스토어가 아닙니다. 예시를 눌러 보세요.',
+      cmpStatusErrInput: '내 스토어와 서로 다른 경쟁사 도메인을 1개 이상 넣으세요.',
+      cmpMethod: '매칭 방식: 상품명에서 화분 크기·"plant" 같은 말을 빼고, 품종·상품 단어가 겹치면 짝짓습니다. 속(genus)과 색 이름이 다르면 제외합니다. 일치 %는 이름이 얼마나 같은지입니다. 예산을 옮기기 전에 경쟁사 링크를 열어 확인하세요. 실시간 모드는 스토어당 최대 1,000개 상품을 읽습니다.',
       eyebrow: 'SHOPIFY 실시간 품절 진단 · 공개 /PRODUCTS.JSON 기반',
-      heroH1Pre: '아침 엑셀 점검이 놓치는 낮 시간대 ',
-      heroH1Accent: '히어로 SKU 품절 누수를 1초 만에 잡으세요.',
-      heroSub: '대부분 D2C 팀은 매일 아침 Excel·Power BI로 수작업 재고를 확인합니다. Shopify 도메인만 입력하면 품절 SKU, 보수적 일/월 매출 누수 추정, 우선순위 서식 Excel(.xlsx) 리포트를 클릭 한 번으로 생성합니다.',
+      heroH1Pre: '경쟁사가 방금 품절된 상품, ',
+      heroH1Accent: '그리고 우리가 뺏기고 있는 상품을 한 화면에.',
+      heroSub: '대부분 D2C 팀은 매일 아침 Excel·Power BI로 재고를 손으로 확인합니다. 내 Shopify 스토어를 경쟁사 1~2곳과 비교하거나 스토어 1곳을 진단하고, 4시트 Excel(.xlsx) 리포트를 클릭 한 번에 받으세요.',
       scanBtn: '스토어 분석',
       scanningBtn: '분석 중...',
       presetLabel: '원클릭 실측 스토어 체험:',
       trust1: '스토어 로그인 불필요',
       trust2: '브라우저 내 즉시 처리',
-      trust3: '상위 10개 엑셀 무료 다운로드',
+      trust3: '상위 10행 엑셀 무료 (4시트)',
       pasteBtn: '/products.json 직접 붙여넣기',
-      proLockedChip: 'Pro 잠금해제 ($39)',
+      proLockedChip: 'Pro 키 (월 $49)',
       proUnlockedChip: 'Pro 활성화됨',
       btnXlsxFree: 'Excel (.xlsx) 상위 10개 무료',
       btnXlsxPro: '전체 100% Excel (.xlsx) 받기',
@@ -168,7 +246,7 @@
       formulaBody: '우선순위 점수(0~100)는 중앙값 대비 단가 비중(40%), 상품 전체 품절 vs 옵션 부분 품절(35%), 최근 업데이트 활성도(25%)를 합산합니다. SKU별 일 추정 누수 = (일 추정 주문수 / 전체 SKU 수) x 유효 판매가(도매 대용량 팩 왜곡 방지를 위해 중앙값 3배 상한 적용) x 우선순위 가중치 x (인지 공백 시간 / 24) x 0.50 대체 구매 할인(방문자 절반은 대체 상품을 구매한다고 보수적으로 가정).',
       catChartTitle: '카테고리별 품절 집중도',
       catChartSub: '카테고리 막대를 클릭하면 아래 SKU 표가 해당 카테고리로 필터링됩니다.',
-      gapChartTitle: '아침 1회 엑셀 스냅샷 vs 2시간 주기 낮 감시',
+      gapChartTitle: '아침 1회 엑셀 스냅샷 vs 2시간마다 재확인',
       gapChartSub: '오전 9시 수동 엑셀 점검이 오후 피크타임 품절을 놓치는 구간을 비교합니다.',
       painCalloutHtml: '<strong>현업 D2C 실무 공백:</strong> 오전 9시 Excel·Power BI 스냅샷 직후 오전 11시 30분에 주력 SKU가 품절되면, 다음 날 아침까지 6~20시간 동안 광고비가 품절 페이지로 그대로 흘러갑니다.',
       tableTitle: '히어로 품절 SKU 우선순위 테이블',
@@ -186,51 +264,55 @@
       thMonthly: '월(30일) 추정',
       thAction: '권장 조치',
       paywallTitlePre: '나머지 ',
-      paywallTitlePost: '개 품절 SKU 전체 + 낮 2시간 주기 알림 잠금해제',
-      paywallSub: '무료 체험에서는 상위 10개 히어로 품절 SKU와 엑셀 샘플 다운로드를 제공합니다. Gumroad Pro 라이선스 키를 입력하면 100% 전체 SKU와 낮 시간대 감시 설정이 즉시 열립니다.',
+      paywallTitlePost: '개 품절 SKU 전체와 전체 엑셀 잠금해제',
+      paywallSub: '무료로 상위 10개 품절 SKU와 상위 10개 엑셀 샘플을 받습니다. Gumroad의 ShelfRadar Pro 월간 라이선스 키를 넣으면 이 앱의 모든 행이 열립니다.',
       pwB1: '전체 100% 품절 SKU 서식형 Excel(.xlsx) 및 UTF-8 CSV 즉시 다운로드',
       pwB2: '테이블 블러 해제 및 모든 카테고리별 누수 내역 전체 조회',
-      pwB3: '낮 시간대 2시간 주기 품절 알림 스케줄 설정 (이메일·웹훅)',
-      pwBuyBtn: 'Gumroad Pro 키 구매 ($39)',
+      pwB3: '매일 오전 7시(KST) 경쟁사 품절·재입고·가격 변동 메일 (스토어 3곳)',
+      pwBuyBtn: 'Pro 월간 키 받기 (월 $49)',
       pwKeyBtn: '이미 결제하셨나요? 라이선스 키 입력',
-      pwGuarantee: '실질 품절 포착 미흡 시 14일 환불 보증. 결제 즉시 라이선스 키 발급.',
-      middayTitle: '낮 시간대 2시간 주기 품절 알림 설정',
-      middayLockedNote: '미리보기 상태입니다. $39 Pro 라이선스 키를 입력하면 알림 주기 설정과 모니터링 프로파일 생성이 활성화됩니다.',
-      middayUnlockedNote: 'Pro 활성화 완료. 스토어 감시 주기와 수신 채널을 지정해 알림 설정을 생성하세요.',
+      pwGuarantee: 'Gumroad 월간 멤버십입니다. 라이선스 키는 Gumroad 영수증에 있습니다. 한 번만 결제하려면 아래 $39 1회 진단을 고르세요.',
+      middayTitle: '경쟁사 품절 일일 알림 프로필',
+      middayLockedNote: '미리보기입니다. Pro 월간 회원이 라이선스 키를 넣고 이 프로필을 보내면 매일 오전 7시(KST) 리포트가 시작됩니다.',
+      middayUnlockedNote: 'Pro 활성화됨. 알림 기준과 수신처를 고르고 프로필을 만든 뒤 메일로 보내면 일일 리포트가 시작됩니다.',
       mdInterval: '점검 주기',
       mdThresh: '알림 기준',
-      mdChannel: '알림 수신처 (이메일 또는 Slack 웹훅)',
-      mdGenBtn: '알림 스케줄 생성',
+      mdChannel: '알림 받을 이메일',
+      mdOptDaily: '매일 오전 7시(KST) 리포트 (Pro 월간)',
+      modalNeedKey: '키가 없나요? Pro 월간 (월 $49)',
+      kmongNote: '국내 셀러: 엑셀 재고 리포트 맞춤 자동화는 크몽에서 10,000원부터.',
+      kmongLink: '크몽 #897792 보기',
+      mdGenBtn: '알림 프로필 생성',
       mdUnlockBtn: 'Pro 키로 잠금해제',
       pricingHead: '내일 아침에야 품절을 아는 구조를 끝내세요',
-      pricingSub: '브라우저 무료 진단으로 즉시 확인하고, Gumroad $39 Pro로 전체 잠금해제하거나 크몽(5,000~59,000원)에서 맞춤 엑셀 자동화를 의뢰할 수 있습니다.',
+      pricingSub: '브라우저 도구는 무료입니다. 경쟁사 진단을 한 번 맡기거나, 월간 구독으로 매일 경쟁사 리포트와 전체 엑셀을 받으세요.',
       p1Tag: '무료 체험',
       p1Title: '브라우저 즉시 진단',
       p1Price: '0원',
       p1Per: '로그인 없음',
       p1Btn: '현재 사용 중',
-      p1L1: '실시간 Shopify /products.json 조회 + 실측 프리셋 3종',
+      p1L1: '실시간 /products.json 조회, 스토어 프리셋 3종 + 경쟁사 비교 프리셋 1종',
       p1L2: '카테고리별 품절 차트 및 보수적 매출 누수 계산기',
-      p1L3: '히어로 품절 TOP 10 Excel(.xlsx) 및 CSV 즉시 다운로드',
-      p2Tag: '추천 · 즉시 해제',
-      p2Title: 'ShelfRadar Pro 키',
+      p1L3: '목록별 상위 10행, 4시트 Excel(.xlsx) + CSV',
+      p2Tag: '1회 결제 · 구독 없음',
+      p2Title: '경쟁사 품절 진단 (대행)',
       p2Price: '$39',
-      p2Per: 'Gumroad 라이선스',
-      p2Btn: 'Pro 라이선스 구매 ($39)',
-      p2L1: '모든 Shopify 스캔에서 품절 SKU 100% 잠금해제',
-      p2L2: '3시트 서식형 Excel(.xlsx) 및 UTF-8 CSV 전체 추출',
-      p2L3: '낮 시간대 2시간 주기 품절 알림 설정 + 1페이지 진단',
-      p2L4: '실질 품절 포착 미흡 시 14일 환불 보증',
-      p3Tag: '국내 셀러 맞춤 의뢰',
-      p3Title: '엑셀·재고 자동화 외주',
-      p3Price: '10,000~59,000원',
-      p3Per: '크몽 안전결제',
-      p3Btn: '크몽에서 맞춤 의뢰하기',
-      p3L1: '첫후기 특가 10,000원 / 맞춤 자동화 29,000~59,000원',
-      p3L2: '채널별 Excel·Power BI 재고·품절 리포트 원클릭 자동화',
-      p3L3: '결제 전 10행 무료 샘플 선제공 (100% 채팅 비동기 납품)',
+      p2Per: 'Gumroad 1회 결제',
+      p2Btn: '$39 진단 주문',
+      p2L1: '경쟁사 카탈로그 1곳을 사람이 1회 판독',
+      p2L2: '1페이지 PDF + 바로 실행할 10행 CSV',
+      p2L3: '24시간 안에 이메일로 납품',
+      p2L4: '앱 라이선스 키는 포함되지 않음',
+      p3Tag: '월간 · 라이선스 키',
+      p3Title: 'ShelfRadar Pro 월간',
+      p3Price: '$49',
+      p3Per: '월 · Gumroad',
+      p3Btn: 'Pro 월간 시작',
+      p3L1: 'Shopify 스토어 3곳, 매일 오전 7시(KST) 리포트',
+      p3L2: '품절·재입고·가격 변동 정리',
+      p3L3: '라이선스 키로 이 앱의 모든 행·전체 엑셀 해제',
       modalTitle: 'ShelfRadar Pro 라이선스 잠금해제',
-      modalDesc: 'Gumroad 결제 영수증에 적힌 라이선스 키를 입력하세요. Gumroad 공식 API v2로 실시간 검증합니다.',
+      modalDesc: 'ShelfRadar Pro 월간 Gumroad 영수증의 라이선스 키를 넣으세요. Gumroad 라이선스 API로 바로 확인합니다.',
       modalBtn: '키 검증 및 해제',
       modalLockBtn: '이 브라우저에서 키 해제',
       pasteModalTitle: 'Shopify /products.json 직접 붙여넣기',
@@ -266,7 +348,9 @@
       sortDir: 'desc'
     },
     isPro: false,
-    sourceMode: 'preset'
+    sourceMode: 'preset',
+    compare: null,
+    compareSourceLabel: ''
   };
 
   function t(key, vars) {
@@ -660,8 +744,8 @@
       ? '아침 1회 Excel (낮 공백 ' + gapHrs + '시간 · 하루의 ' + gapPct + '%)'
       : 'Morning Excel only (' + gapHrs + 'h blind spot · ' + gapPct + '% of day)';
     var labelRadar = state.lang === 'ko'
-      ? 'ShelfRadar 2시간 감시 (2시간 내 즉시 포착)'
-      : 'ShelfRadar 2h Radar (caught within 2h)';
+      ? '2시간마다 실시간 재조회 (2시간 안에 확인)'
+      : 'Re-fetch Live every 2h (seen within 2h)';
     var footerLine = state.lang === 'ko'
       ? '보수적 방어 가능 누수 추정: 일 ' + fmtMoney(savedDaily) + ' (월 ' + fmtMoney(savedDaily * 30) + ')'
       : 'Est. recoverable exposure: ' + fmtMoney(savedDaily) + '/day (' + fmtMoney(savedDaily * 30) + '/mo)';
@@ -818,6 +902,7 @@
     renderGapSvg(r);
     renderTable(r);
     renderProChrome();
+    renderCompare();
 
     // Update active preset chip highlight
     var chips = document.querySelectorAll('.chip[data-domain]');
@@ -845,7 +930,7 @@
     var presets = global.SR_PRESETS || {};
     var p = presets[domain];
     if (!p) return false;
-    var copy = Object.assign({}, p, { sourceLabel: 'Measured Snapshot (2026-12-17)' });
+    var copy = Object.assign({}, p, { sourceLabel: 'Measured snapshot ' + String(p.scanned_at || '').slice(0, 16).replace('T', ' ') + ' UTC' });
     $('domainInput').value = domain;
     loadRawStore(copy, 'preset');
     setStatus(t('statusLoadedPreset', { domain: domain, count: state.report.totalVariants }), 'info');
@@ -887,6 +972,224 @@
   function closeModal(id) {
     var m = $(id);
     if (m) m.hidden = true;
+  }
+
+  // ---------- OS v2: Competitor vs My Store compare mode ----------
+  var CMP_FREE_ROWS = 10;
+
+  function loadScriptOnce(src) {
+    return new Promise(function (resolve, reject) {
+      if (document.querySelector('script[data-src="' + src + '"]')) { resolve(); return; }
+      var el = document.createElement('script');
+      el.src = src;
+      el.async = true;
+      el.setAttribute('data-src', src);
+      el.onload = function () { resolve(); };
+      el.onerror = function () { reject(new Error('load_failed')); };
+      document.head.appendChild(el);
+    });
+  }
+
+  // Expand compact preset store into the raw Shopify shape used by computeReport and SR_COMPARE.
+  function expandPresetStore(c) {
+    return {
+      domain: c.domain,
+      name: c.name,
+      vertical: 'Houseplants D2C',
+      scanned_at: c.scanned_at,
+      source_url: c.source_url,
+      products: c.p.map(function (row, i) {
+        return {
+          id: c.domain + '-' + i,
+          title: row[0],
+          handle: row[1],
+          vendor: c.name,
+          product_type: row[2] || 'Uncategorized',
+          updated_at: row[3],
+          variants: row[4].map(function (v, j) {
+            var full = v.length === 4;
+            return {
+              id: c.domain + '-' + i + '-' + j,
+              title: full ? (v[0] || 'Default') : 'Default',
+              sku: full ? v[1] : '',
+              price: full ? v[2] : v[0],
+              available: (full ? v[3] : v[1]) === 1
+            };
+          })
+        };
+      })
+    };
+  }
+
+  // Multi-page live read: up to maxPages x 250 products, using the first fetch route that works.
+  function fetchLiveStorePages(domain, maxPages) {
+    return fetchLiveStore(domain).then(function (first) {
+      if (first.products.length < 250 || maxPages <= 1) return first;
+      var via = first.sourceLabel;
+      var page = 2;
+      function more() {
+        if (page > maxPages) return Promise.resolve(first);
+        var target = 'https://' + domain + '/products.json?limit=250&page=' + page;
+        var url = /AllOrigins/.test(via) ? 'https://api.allorigins.win/raw?url=' + encodeURIComponent(target)
+          : (/corsproxy/.test(via) ? 'https://corsproxy.io/?' + encodeURIComponent(target) : target);
+        page += 1;
+        return fetchWithTimeout(url, 8000).then(function (res) {
+          if (!res.ok) throw new Error('http_' + res.status);
+          return res.json();
+        }).then(function (j) {
+          var prods = (j && Array.isArray(j.products)) ? j.products : [];
+          prods.forEach(function (p) {
+            first.products.push({
+              id: p.id, title: p.title || '(Untitled)', handle: p.handle || '', vendor: p.vendor || domain,
+              product_type: p.product_type || 'Uncategorized', updated_at: p.updated_at || new Date().toISOString(),
+              variants: (p.variants || []).map(function (v) {
+                return { id: v.id, title: v.title || 'Default', sku: v.sku || '', price: parseFloat(v.price) || 0, available: Boolean(v.available) };
+              })
+            });
+          });
+          return prods.length === 250 ? more() : first;
+        }).catch(function () { return first; });
+      }
+      return more();
+    });
+  }
+
+  function setCmpStatus(msg, cls) {
+    var el = $('cmpStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'scan-status' + (cls ? ' ' + cls : '');
+  }
+
+  function cmpCompCell(row, wantSoldOut) {
+    return row.competitors.filter(function (c) { return wantSoldOut ? !c.available : c.available; }).map(function (c) {
+      return '<div class="cmp-comp">' +
+        '<a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.title) + '</a>' +
+        '<div class="sku-meta-line"><span class="mono">' + esc(c.domain) + '</span> · ' +
+        '<span class="cmp-state ' + (c.available ? 'in' : 'out') + '">' + esc(c.available ? t('cmpInStock') : t('cmpSoldOut')) + '</span>' +
+        (c.price ? ' · ' + fmtMoney(c.price) : '') + '</div></div>';
+    }).join('');
+  }
+
+  function renderCmpTable(tbodyId, rows, kind) {
+    var tbody = $(tbodyId);
+    if (!tbody) return;
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="5" class="cmp-empty">' + esc(t('cmpEmpty')) + '</td></tr>';
+      return;
+    }
+    var show = state.isPro ? rows : rows.slice(0, CMP_FREE_ROWS);
+    var html = show.map(function (r) {
+      var scoreCls = r.score >= 80 ? 'score-critical' : (r.score >= 60 ? 'score-high' : 'score-med');
+      return '<tr>' +
+        '<td><span class="score-badge num ' + scoreCls + '">' + r.score + '</span></td>' +
+        '<td><a class="sku-prod-title" href="' + esc(r.myUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(r.myTitle) + '</a>' +
+          '<div class="sku-meta-line num">' + fmtMoney(r.myPrice) + ' · ' + r.myVariantsInStock + '/' + r.myVariantsTotal + ' ' + esc(t('cmpInStock')) + '</div></td>' +
+        '<td>' + cmpCompCell(r, kind === 'opp') + '</td>' +
+        '<td class="num">' + Math.round(r.matchConfidence * 100) + '%</td>' +
+        '<td><span class="cmp-action">' + esc(kind === 'opp' ? t('cmpActOpp') : t('cmpActRisk')) + '</span></td>' +
+      '</tr>';
+    }).join('');
+    if (!state.isPro && rows.length > CMP_FREE_ROWS) {
+      html += '<tr class="cmp-locked"><td colspan="5"><button type="button" class="text-link-btn cmp-unlock">' +
+        esc(t('cmpLockedRows', { n: rows.length - CMP_FREE_ROWS })) + '</button></td></tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function renderCompare() {
+    var res = state.compare;
+    var box = $('cmpResults');
+    if (!box) return;
+    if (!res) { box.hidden = true; return; }
+    box.hidden = false;
+    $('cmpKpiOpp').textContent = fmtInt(res.opportunities.length);
+    $('cmpKpiRisk').textContent = fmtInt(res.risks.length);
+    $('cmpKpiBoth').textContent = fmtInt(res.bothOos.length);
+    $('cmpKpiMatched').textContent = fmtInt(res.matchedProducts);
+    $('cmpScope').textContent = res.myDomain + ' (' + fmtInt(res.myProducts) + ') vs ' +
+      res.competitorDomains.map(function (d, i) { return d + ' (' + fmtInt(res.competitorProducts[i]) + ')'; }).join(' + ') +
+      ' · ' + (state.compareSourceLabel || '');
+    renderCmpTable('cmpOppTbody', res.opportunities, 'opp');
+    renderCmpTable('cmpRiskTbody', res.risks, 'risk');
+  }
+
+  function runCompareFromRaw(myRaw, compRaws, mode, sourceLabel) {
+    state.compare = global.SR_COMPARE.compare(myRaw, compRaws);
+    state.compareSourceLabel = sourceLabel;
+    // Keep the main dashboard on "my store" so the 4-sheet Excel describes one store consistently.
+    loadRawStore(Object.assign({}, myRaw, { sourceLabel: sourceLabel }), mode);
+    renderCompare();
+  }
+
+  function loadComparePreset() {
+    setCmpStatus(t('cmpStatusLoading', { domains: 'bwhplantco.com, heyrooted.com, gabriellaplants.com' }), 'info');
+    return loadScriptOnce('./assets/compare_preset.js').then(function () {
+      var P = global.SR_COMPARE_PRESET;
+      var myRaw = expandPresetStore(P.stores[P.my]);
+      var comps = P.competitors.map(function (d) { return expandPresetStore(P.stores[d]); });
+      $('cmpMy').value = P.my;
+      $('cmpC1').value = P.competitors[0] || '';
+      $('cmpC2').value = P.competitors[1] || '';
+      $('domainInput').value = P.my;
+      runCompareFromRaw(myRaw, comps, 'preset', 'Measured snapshot ' + P.label);
+      setCmpStatus(t('cmpStatusPreset'), 'info');
+    }).catch(function () {
+      setCmpStatus(t('cmpStatusErr', { domain: 'compare_preset.js' }), 'warn');
+    });
+  }
+
+  function runLiveCompare() {
+    var my = normalizeDomain($('cmpMy').value);
+    var comps = [normalizeDomain($('cmpC1').value), normalizeDomain($('cmpC2').value)]
+      .filter(function (d, i, arr) { return d && d !== my && arr.indexOf(d) === i; });
+    if (!my || !comps.length) {
+      setCmpStatus(t('cmpStatusErrInput'), 'error');
+      return Promise.resolve();
+    }
+    var all = [my].concat(comps);
+    var btn = $('cmpRunBtn');
+    if (btn) btn.disabled = true;
+    setCmpStatus(t('cmpStatusLoading', { domains: all.join(', ') }), 'info');
+    var results = [];
+    var chain = Promise.resolve();
+    all.forEach(function (d) {
+      chain = chain.then(function () {
+        return fetchLiveStorePages(d, 4).then(function (raw) { results.push(raw); }, function () {
+          throw new Error(d);
+        });
+      });
+    });
+    return chain.then(function () {
+      runCompareFromRaw(results[0], results.slice(1), 'live', 'Live read ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC');
+      setCmpStatus(t('cmpStatusDone', { n: state.compare.matchedProducts }), 'info');
+    }).catch(function (err) {
+      setCmpStatus(t('cmpStatusErr', { domain: err.message }), 'warn');
+    }).then(function () {
+      if (btn) btn.disabled = false;
+    });
+  }
+
+  function currentCompareFor(report) {
+    return (state.compare && report && state.compare.myDomain === report.domain) ? state.compare : null;
+  }
+
+  function bindCompareEvents() {
+    var form = $('cmpForm');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      runLiveCompare();
+    });
+    $('cmpPresetBtn').addEventListener('click', function () { loadComparePreset(); });
+    $('cmpExportBtn').addEventListener('click', function () {
+      if (!state.report) return;
+      var meta = global.SR_EXPORT.exportXlsx(state.report, { isPro: state.isPro, compare: currentCompareFor(state.report) });
+      showToast('Downloaded ' + meta.filename);
+    });
+    $('cmpResults').addEventListener('click', function (e) {
+      if (e.target.closest('.cmp-unlock')) openModal('licenseModal');
+    });
   }
 
   function bindEvents() {
@@ -972,7 +1275,7 @@
     // Export Excel (.xlsx) & CSV
     $('btnExportXlsx').addEventListener('click', function () {
       if (!state.report) return;
-      var meta = global.SR_EXPORT.exportXlsx(state.report, { isPro: state.isPro });
+      var meta = global.SR_EXPORT.exportXlsx(state.report, { isPro: state.isPro, compare: currentCompareFor(state.report) });
       showToast('Downloaded ' + meta.filename + ' (' + meta.rowCount + ' SKUs)');
     });
 
@@ -1032,8 +1335,8 @@
           state.isPro = true;
           msg.className = 'modal-msg ok';
           msg.textContent = state.lang === 'ko'
-            ? '잠금해제 완료. 전체 100% SKU, 무제한 Excel 내보내기, 낮 2시간 알림이 활성화되었습니다.'
-            : 'Unlocked. All 100% OOS SKUs, full Excel exports, and 2-hour midday alerts are active.';
+            ? '잠금해제 완료. 모든 행과 전체 Excel 내보내기가 열렸습니다.'
+            : 'Unlocked. Every row and the full Excel export are now open.';
           renderDashboard();
           showToast('ShelfRadar Pro unlocked');
           setTimeout(function () { closeModal('licenseModal'); }, 900);
@@ -1128,7 +1431,8 @@
         cadence: cadence,
         trigger: threshold,
         destination: dest,
-        active_window_local: '09:00-21:00',
+        report_time: '07:00 KST daily',
+        competitors: (state.compare && state.compare.competitorDomains) || [],
         top_watched_skus: (state.report ? state.report.oosSkus.slice(0, 5).map(function (x) { return x.sku || x.productTitle; }) : []),
         activated_by_license: (global.SR_LICENSE.getState() || {}).sku || 'pro',
         created_at: new Date().toISOString()
@@ -1137,10 +1441,10 @@
       out.textContent = JSON.stringify(profile, null, 2);
       out.hidden = false;
       var mailBtn = $('alertMailtoBtn');
-      mailBtn.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Activate 2h Midday Radar: ' + profile.store) +
+      mailBtn.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Start daily competitor report: ' + profile.store) +
         '&body=' + encodeURIComponent('ShelfRadar Pro Alert Profile:\n\n' + JSON.stringify(profile, null, 2));
       mailBtn.hidden = false;
-      showToast('2-hour midday alert profile generated');
+      showToast('Alert profile generated');
     });
 
     // Escape closes modals
@@ -1155,6 +1459,7 @@
     global.addEventListener('sr-pro-change', function () {
       state.isPro = global.SR_LICENSE.isUnlocked();
       renderDashboard();
+      renderCompare();
     });
   }
 
@@ -1173,10 +1478,12 @@
     try {
       var qs = new URLSearchParams(location.search);
       if (qs.get('lang') === 'ko') state.lang = 'ko';
+      state.autoCompare = qs.get('compare') === 'example';
     } catch (e) {}
 
     applyStaticCopy();
     bindEvents();
+    bindCompareEvents();
 
     // Instant zero-friction first load with real measured store
     var initialDomain = 'onyxcoffeelab.com';
@@ -1188,6 +1495,7 @@
     if (!loadPreset(initialDomain)) {
       loadPreset('onyxcoffeelab.com');
     }
+    if (state.autoCompare) loadComparePreset();
   }
 
   if (document.readyState === 'loading') {

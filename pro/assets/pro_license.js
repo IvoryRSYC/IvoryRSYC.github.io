@@ -15,14 +15,6 @@
 
   var PRODUCTS = [
     {
-      sku: 'audit39',
-      permalink: 'shelf-radar-audit',
-      product_id: '',
-      price: '$39',
-      name: 'ShelfRadar Pro ($39)',
-      recurring: false
-    },
-    {
       sku: 'monthly',
       permalink: 'shelf-radar-monthly',
       product_id: 'dPl4kHMl034pTGSI0MaAfw==',
@@ -36,6 +28,15 @@
       product_id: 'tRAwFyxAicyc0_oWyHHJHQ==',
       price: '$19',
       name: 'ShelfRadar Data Kit',
+      recurring: false
+    },
+    {
+      // Kept last for compatibility only: the $39 one-time audit is a done-for-you service and Gumroad issues no key for it (is_licensed=false, checked 2026-12-17).
+      sku: 'audit39',
+      permalink: 'shelf-radar-audit',
+      product_id: '',
+      price: '$39',
+      name: 'ShelfRadar 1-time audit ($39)',
       recurring: false
     }
   ];

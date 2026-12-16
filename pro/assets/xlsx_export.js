@@ -309,7 +309,7 @@
       : 'FREE SAMPLE REPORT (Top ' + rows.length + ' of ' + report.oosSkus.length + ' OOS SKUs - Unlock Pro for 100%)';
 
     var summaryRows = [
-      [{ v: 'ShelfRadar Pro - Shopify Revenue Leak Audit', s: 2 }],
+      [{ v: 'ShelfRadar OS v2 - Shopify Revenue Leak Audit', s: 2 }],
       [{ v: 'Report Scope', s: 1 }, { v: scopeLabel, s: 0 }],
       [{ v: 'Store Domain', s: 1 }, { v: report.domain, s: 0 }],
       [{ v: 'Source Endpoint', s: 1 }, { v: report.sourceUrl, s: 0 }],
@@ -331,7 +331,7 @@
       ['Estimated Conversion Rate', { v: report.assumptions.convRatePct / 100, t: 'n', s: 4 }, 'Conservative D2C baseline'],
       ['Midday Detection Gap (Hours/Day)', { v: report.assumptions.gapHours, t: 'n', s: 5 }, 'Morning Excel snapshot vs midday OOS discovery'],
       ['Shopper Substitution Discount', { v: 0.5, t: 'n', s: 4 }, 'Assumes 50% of shoppers buy an alternative instead of bouncing'],
-      ['Next Step (Pro Monitoring)', 'https://getshelfradar.com', '2-hour midday alerts + 100% full catalog export']
+      ['Next Step', 'https://getshelfradar.com/', 'Competitor Compare tab: win-now and losing-now products']
     ];
 
     var skuHeader = [
@@ -368,7 +368,7 @@
       skuRows.push([
         '', '', 'LOCKED',
         (report.oosSkus.length - 10) + ' additional OOS SKUs are locked in Free Sample mode.',
-        'Unlock ShelfRadar Pro ($39) at getshelfradar.com to export 100% of SKUs + enable 2-hour midday stockout alerts.'
+        'A ShelfRadar Pro Monthly license key ($49/mo, Gumroad) unlocks every row in the app export.'
       ]);
     }
 
@@ -392,16 +392,82 @@
     return [
       { name: 'Executive_Summary', rows: summaryRows, widths: [36, 26, 48] },
       { name: 'Hero_OOS_Priority', rows: skuRows, widths: [8, 14, 12, 34, 22, 18, 20, 20, 14, 22, 18, 20, 34, 42] },
-      { name: 'Category_Breakdown', rows: catRows, widths: [28, 12, 12, 12, 20, 22] }
+      { name: 'Category_Breakdown', rows: catRows, widths: [28, 12, 12, 12, 20, 22] },
+      buildCompetitorSheet(report, options)
     ];
+  }
+
+  // OS v2: 4th sheet. Win-now (competitor sold out, mine in stock) + Losing-now (mine sold out, competitor in stock).
+  function buildCompetitorSheet(report, options) {
+    var isPro = !!(options && options.isPro);
+    var cmp = options && options.compare;
+    var rows = [[{ v: 'ShelfRadar OS v2 - Competitor Stockout Opportunity', s: 2 }]];
+    if (!cmp) {
+      rows.push([{ v: 'Status', s: 1 }, 'No competitor comparison for ' + (report.domain || 'this store') + ' yet.']);
+      rows.push([{ v: 'How to fill this sheet', s: 1 }, 'Open Competitor Compare in the app, enter your store + 1-2 competitor Shopify domains, then download again.']);
+      return { name: 'Competitor_Opportunity', rows: rows, widths: [26, 90] };
+    }
+    var lim = isPro ? Infinity : 10;
+    rows.push([{ v: 'My Store', s: 1 }, cmp.myDomain + ' (' + cmp.myProducts + ' products, read ' + (cmp.myScannedAt || '-') + ')']);
+    rows.push([{ v: 'Competitors', s: 1 }, cmp.competitorDomains.map(function (d, i) {
+      return d + ' (' + cmp.competitorProducts[i] + ' products, read ' + (cmp.competitorScannedAt[i] || '-') + ')';
+    }).join(' | ')]);
+    rows.push([{ v: 'Report Scope', s: 1 }, isPro ? 'PRO FULL (all rows)' : 'FREE SAMPLE (Top 10 rows per list)']);
+    rows.push([{ v: 'Summary', s: 1 }, 'Win-now ' + cmp.opportunities.length + ' · Losing-now ' + cmp.risks.length +
+      ' · Sold out everywhere ' + cmp.bothOos.length + ' · Matched ' + cmp.matchedProducts]);
+    rows.push([{ v: 'Method', s: 1 }, 'Products paired by cleaned name tokens (genus + colour check). Score 0-100 = 50 x share of matched competitors in the opposite state + 30 x name match + 20 x my price vs 2x my median. Verify the competitor URL before moving budget.']);
+    rows.push([]);
+
+    var header = ['List', 'Rank', 'Score', 'My Product', 'My Price ($)', 'My Variants In Stock', 'My Category',
+      'Competitor Domain', 'Competitor Product', 'Competitor State', 'Competitor Price ($)', 'Name Match',
+      'Recommended Action', 'My Product URL', 'Competitor URL'].map(function (h) { return { v: h, s: 1 }; });
+
+    function pushList(label, list, action, wantSoldOut) {
+      rows.push([{ v: label + ' (' + list.length + ')', s: 8 }]);
+      rows.push(header);
+      var show = list.slice(0, lim);
+      show.forEach(function (r, i) {
+        var picks = r.competitors.filter(function (c) { return wantSoldOut ? !c.available : c.available; });
+        var c = picks[0] || r.competitors[0];
+        rows.push([
+          label.split(' ')[0],
+          { v: i + 1, t: 'n', s: 5 },
+          { v: r.score, t: 'n', s: r.score >= 80 ? 6 : (r.score >= 60 ? 7 : 5) },
+          r.myTitle,
+          { v: r.myPrice, t: 'n', s: 3 },
+          r.myVariantsInStock + '/' + r.myVariantsTotal,
+          r.myType,
+          picks.map(function (x) { return x.domain; }).join(', ') || c.domain,
+          c.title,
+          c.available ? 'In stock' : 'Sold out',
+          { v: c.price || 0, t: 'n', s: 3 },
+          { v: r.matchConfidence, t: 'n', s: 4 },
+          action,
+          r.myUrl,
+          c.url
+        ]);
+      });
+      if (list.length > show.length) {
+        rows.push(['', '', 'LOCKED', (list.length - show.length) + ' more rows. A ShelfRadar Pro Monthly license key unlocks every row.']);
+      }
+      rows.push([]);
+    }
+    pushList('WIN-NOW: competitor sold out, mine in stock', cmp.opportunities, 'Raise ad bid / feature this product', true);
+    pushList('LOSING-NOW: mine sold out, competitor in stock', cmp.risks, 'Restock or pause ads on this page', false);
+    return { name: 'Competitor_Opportunity', rows: rows, widths: [14, 7, 8, 40, 12, 12, 18, 24, 40, 12, 14, 11, 32, 46, 46] };
+  }
+
+  function localDateTag() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
 
   function exportXlsx(report, options) {
     var sheets = buildSheetsData(report, options);
     var bytes = buildWorkbookBytes(sheets);
     var safeDomain = (report.domain || 'store').replace(/[^a-z0-9.-]/gi, '_');
-    var dateTag = new Date().toISOString().slice(0, 10);
-    var suffix = (options && options.isPro) ? 'PRO_FULL' : 'TOP10_SAMPLE';
+    var dateTag = localDateTag();
+    var suffix = ((options && options.isPro) ? 'PRO_FULL' : 'TOP10_SAMPLE') + ((options && options.compare) ? '_VS_COMPETITORS' : '');
     var filename = 'ShelfRadar_' + safeDomain + '_' + suffix + '_' + dateTag + '.xlsx';
     var blob = new Blob([bytes], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -448,7 +514,7 @@
     var bom = '\uFEFF';
     var csvText = bom + lines.join('\r\n') + '\r\n';
     var safeDomain = (report.domain || 'store').replace(/[^a-z0-9.-]/gi, '_');
-    var dateTag = new Date().toISOString().slice(0, 10);
+    var dateTag = localDateTag();
     var suffix = isPro ? 'PRO_FULL' : 'TOP10_SAMPLE';
     var filename = 'ShelfRadar_' + safeDomain + '_' + suffix + '_' + dateTag + '.csv';
     var blob = new Blob([csvText], { type: 'text/csv;charset=utf-8' });

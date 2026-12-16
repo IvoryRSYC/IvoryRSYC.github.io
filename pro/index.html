@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ShelfRadar Pro: Shopify Stockout Revenue Leak Analyzer &amp; 1-Click Excel Report</title>
-  <meta name="description" content="Audit any Shopify store's public /products.json in seconds. Spot hero SKU stockouts, estimate conservative daily and monthly revenue leaks, and export a formatted Excel (.xlsx) report in one click.">
+  <title>ShelfRadar OS v2: Competitor Stockout Compare + 1-Click Excel Report for Shopify</title>
+  <meta name="description" content="Compare your Shopify store with 1-2 competitors: see products they sold out of that you still have, products you lost to them, and export a 4-sheet Excel report in one click.">
   <meta name="theme-color" content="#143627">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23143627'/%3E%3Crect x='6' y='7' width='20' height='4' rx='1.5' fill='%23E59B22'/%3E%3Crect x='6' y='14' width='13' height='4' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='6' y='21' width='17' height='4' rx='1.5' fill='%23FFFFFF' opacity='.7'/%3E%3Ccircle cx='24' cy='16' r='3' fill='%23E59B22'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/styles.css">
@@ -12,13 +12,14 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "ShelfRadar Pro: Shopify Revenue Leak Analyzer",
+    "name": "ShelfRadar OS v2: Competitor Stockout Compare",
     "url": "https://getshelfradar.com/pro/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
     "offers": [
-      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free Top-10 Store Audit" },
-      { "@type": "Offer", "price": "39", "priceCurrency": "USD", "name": "ShelfRadar Pro Full Export & Midday Alerts" }
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free browser audit and competitor compare (Top 10 rows)" },
+      { "@type": "Offer", "price": "39", "priceCurrency": "USD", "name": "One-time competitor stockout audit (PDF + 10-row CSV in 24h)" },
+      { "@type": "Offer", "price": "49", "priceCurrency": "USD", "name": "ShelfRadar Pro Monthly (daily competitor report + license key)" }
     ]
   }
   </script>
@@ -38,8 +39,8 @@
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-name">ShelfRadar Pro</span>
-          <span class="brand-tag">Shopify Revenue Leak &amp; Excel Radar</span>
+          <span class="brand-name">ShelfRadar OS v2</span>
+          <span class="brand-tag">Competitor stockout compare &amp; Excel</span>
         </span>
       </a>
 
@@ -53,7 +54,7 @@
             <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2.2"/>
             <path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
-          <span class="pro-pill-label">Unlock Pro ($39)</span>
+          <span class="pro-pill-label">Pro key ($49/mo)</span>
         </button>
       </div>
     </div>
@@ -118,6 +119,90 @@
 
         <div id="scanStatus" class="scan-status info" role="status" aria-live="polite"></div>
         <div id="scanProgress" class="progress-bar" hidden><div class="progress-fill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OS v2: Competitor vs My Store compare mode -->
+  <section id="compare" class="compare-section" aria-labelledby="cmpHeading">
+    <div class="wrap">
+      <div class="compare-card">
+        <div class="eyebrow cmp-eyebrow"><span data-i18n="cmpEyebrow">NEW IN OS v2 · COMPETITOR STOCKOUT COMPARE</span></div>
+        <h2 id="cmpHeading" data-i18n="cmpTitle">Where your competitor is sold out and you are not</h2>
+        <p class="cmp-sub" data-i18n="cmpSub">Enter your store and 1 or 2 competitor Shopify stores.</p>
+
+        <form id="cmpForm" class="cmp-form" novalidate>
+          <div class="cmp-field">
+            <label for="cmpMy" data-i18n="cmpMyLabel">My store</label>
+            <input id="cmpMy" class="search-input" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="mystore.com">
+          </div>
+          <div class="cmp-field">
+            <label for="cmpC1" data-i18n="cmpC1Label">Competitor 1</label>
+            <input id="cmpC1" class="search-input" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="competitor-a.com">
+          </div>
+          <div class="cmp-field">
+            <label for="cmpC2" data-i18n="cmpC2Label">Competitor 2 (optional)</label>
+            <input id="cmpC2" class="search-input" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="competitor-b.com">
+          </div>
+          <button type="submit" id="cmpRunBtn" class="btn btn-primary cmp-run" data-i18n="cmpBtn">Compare stores</button>
+        </form>
+        <button type="button" id="cmpPresetBtn" class="chip cmp-preset" data-i18n="cmpPresetBtn">Example: bwhplantco.com vs heyrooted.com + gabriellaplants.com (measured 2026-12-17 03:11 KST)</button>
+        <div id="cmpStatus" class="scan-status info" role="status" aria-live="polite"></div>
+
+        <div id="cmpResults" class="cmp-results" hidden>
+          <p id="cmpScope" class="store-submeta mono"></p>
+          <div class="kpi-grid cmp-kpis">
+            <article class="kpi-card amber-accent">
+              <div class="kpi-label"><span data-i18n="cmpKpiOpp">Win-now products</span><span class="badge-tag badge-fact" data-i18n="kpi1Badge">MEASURED</span></div>
+              <div id="cmpKpiOpp" class="kpi-val num">0</div>
+              <div class="kpi-sub" data-i18n="cmpKpiOppSub">In stock with you, sold out at a competitor</div>
+            </article>
+            <article class="kpi-card alert">
+              <div class="kpi-label"><span data-i18n="cmpKpiRisk">Losing-now products</span><span class="badge-tag badge-fact" data-i18n="kpi1Badge">MEASURED</span></div>
+              <div id="cmpKpiRisk" class="kpi-val num">0</div>
+              <div class="kpi-sub" data-i18n="cmpKpiRiskSub">Sold out with you, in stock at a competitor</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label"><span data-i18n="cmpKpiBoth">Sold out everywhere</span></div>
+              <div id="cmpKpiBoth" class="kpi-val num">0</div>
+              <div class="kpi-sub" data-i18n="cmpKpiBothSub">Nobody can sell it today</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label"><span data-i18n="cmpKpiMatched">Matched products</span></div>
+              <div id="cmpKpiMatched" class="kpi-val num">0</div>
+              <div class="kpi-sub" data-i18n="cmpKpiMatchedSub">Paired by product name</div>
+            </article>
+          </div>
+
+          <div class="cmp-export-row">
+            <button type="button" id="cmpExportBtn" class="btn btn-amber">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 18v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="cmpXlsx">Download Excel (4 sheets incl. Competitor_Opportunity)</span>
+            </button>
+          </div>
+
+          <div class="cmp-tables">
+            <section class="table-card cmp-table-card cmp-opp" aria-labelledby="cmpOppHeading">
+              <h3 id="cmpOppHeading" data-i18n="cmpOppTitle">Win-now list: put ad budget and promos here</h3>
+              <div class="table-scroll">
+                <table class="sku-table cmp-table">
+                  <thead><tr><th data-i18n="cmpThScore">Score</th><th data-i18n="cmpThMine">My product</th><th data-i18n="cmpThComp">Competitor match</th><th data-i18n="cmpThConf">Match</th><th data-i18n="cmpThAction">Do this</th></tr></thead>
+                  <tbody id="cmpOppTbody"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="table-card cmp-table-card cmp-risk" aria-labelledby="cmpRiskHeading">
+              <h3 id="cmpRiskHeading" data-i18n="cmpRiskTitle">Losing-now list: restock or pause ads</h3>
+              <div class="table-scroll">
+                <table class="sku-table cmp-table">
+                  <thead><tr><th data-i18n="cmpThScore">Score</th><th data-i18n="cmpThMine">My product</th><th data-i18n="cmpThComp">Competitor match</th><th data-i18n="cmpThConf">Match</th><th data-i18n="cmpThAction">Do this</th></tr></thead>
+                  <tbody id="cmpRiskTbody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+          <p class="panel-note cmp-method" data-i18n="cmpMethod">How matching works.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -295,7 +380,7 @@
           <div class="paywall-inner">
             <div class="paywall-copy">
               <span id="paywallLeakBadge" class="badge-tag badge-est num" style="margin-bottom:8px">$0/mo locked</span>
-              <h4 id="paywallHeadline">Unlock all remaining OOS SKUs + 2-hour midday alerts</h4>
+              <h4 id="paywallHeadline">Unlock all remaining OOS SKUs and the full Excel export</h4>
               <p data-i18n="paywallSub">Free preview shows your Top 10 priority stockouts and lets you download a Top-10 Excel sample.</p>
               <ul class="paywall-bullets">
                 <li data-i18n="pwB1">Export 100% of out-of-stock SKUs in multi-sheet .xlsx and UTF-8 .csv</li>
@@ -306,10 +391,10 @@
 
             <div class="paywall-actions-box">
               <div class="price-line">
-                <div class="price-big num">$39 <span>Gumroad Pro</span></div>
-                <span class="badge-tag badge-fact">Instant Key</span>
+                <div class="price-big num">$49 <span>/ month · Gumroad</span></div>
+                <span class="badge-tag badge-fact">License key</span>
               </div>
-              <a class="btn btn-amber btn-block" data-checkout="pro39" href="https://5210279140780.gumroad.com/l/shelf-radar-audit" target="_blank" rel="noopener" data-i18n="pwBuyBtn">Get ShelfRadar Pro ($39)</a>
+              <a class="btn btn-amber btn-block" data-checkout="monthly" href="https://5210279140780.gumroad.com/l/shelf-radar-monthly" target="_blank" rel="noopener" data-i18n="pwBuyBtn">Get Pro Monthly key ($49/mo)</a>
               <button type="button" id="paywallUnlockBtn" class="btn btn-outline btn-block" data-i18n="pwKeyBtn">Already paid? Enter license key</button>
               <p class="guarantee-note" data-i18n="pwGuarantee">14-day refund guarantee if no actionable stockout catch. Instant Gumroad license key.</p>
             </div>
@@ -330,9 +415,7 @@
             <div class="field-group">
               <label for="mdCadence" data-i18n="mdInterval">Check Cadence</label>
               <select id="mdCadence" class="midday-input" disabled>
-                <option value="every_2h">Every 2 hours (09:00 - 21:00)</option>
-                <option value="every_4h">Every 4 hours (Morning + Midday + Evening)</option>
-                <option value="morning_midday">2x Daily (09:00 AM + 02:00 PM)</option>
+                <option value="daily_0700_kst" data-i18n="mdOptDaily">Daily 07:00 KST report (Pro Monthly)</option>
               </select>
             </div>
             <div class="field-group">
@@ -344,8 +427,8 @@
               </select>
             </div>
             <div class="field-group">
-              <label for="mdDestination" data-i18n="mdChannel">Alert Destination (Email or Slack Webhook)</label>
-              <input id="mdDestination" class="midday-input" type="text" placeholder="ops@yourstore.com" disabled>
+              <label for="mdDestination" data-i18n="mdChannel">Alert email</label>
+              <input id="mdDestination" class="midday-input" type="email" placeholder="ops@yourstore.com" disabled>
             </div>
           </div>
 
@@ -391,7 +474,7 @@
             <li data-i18n="p2L3">2-hour midday stockout alert profile + 1-page audit</li>
             <li data-i18n="p2L4">14-day refund guarantee if no actionable catch</li>
           </ul>
-          <a class="btn btn-amber btn-block" data-checkout="pro39" href="https://5210279140780.gumroad.com/l/shelf-radar-audit" target="_blank" rel="noopener" data-i18n="p2Btn">Buy Pro Key ($39)</a>
+          <a class="btn btn-amber btn-block" data-checkout="pro39" href="https://5210279140780.gumroad.com/l/shelf-radar-audit" target="_blank" rel="noopener" data-i18n="p2Btn">Order the $39 audit</a>
         </article>
 
         <article class="plan-card">
@@ -403,16 +486,17 @@
             <li data-i18n="p3L2">Multi-channel Excel / Power BI stockout report automation</li>
             <li data-i18n="p3L3">Free 10-row sample preview before order (async chat delivery)</li>
           </ul>
-          <a class="btn btn-outline btn-block" data-checkout="kmong" href="https://kmong.com/gig/897792" target="_blank" rel="noopener" data-i18n="p3Btn">Order on Kmong</a>
+          <a class="btn btn-outline btn-block" data-checkout="monthly" href="https://5210279140780.gumroad.com/l/shelf-radar-monthly" target="_blank" rel="noopener" data-i18n="p3Btn">Start Pro Monthly</a>
         </article>
       </div>
+      <p class="kmong-note"><span data-i18n="kmongNote">Korean sellers: custom Excel stock-report automation on Kmong, from 10,000 KRW.</span> <a data-checkout="kmong" href="https://kmong.com/gig/897792" target="_blank" rel="noopener" data-i18n="kmongLink">Kmong #897792</a></p>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div>
-        <strong>ShelfRadar Pro</strong> · Public Shopify catalog analyzer · No store credentials collected
+        <strong>ShelfRadar OS v2</strong> · Reads public Shopify /products.json only · No store login collected
       </div>
       <div>
         <a href="https://getshelfradar.com/" target="_blank" rel="noopener">getshelfradar.com</a> ·
@@ -443,7 +527,7 @@
       <div id="licenseMsg" class="modal-msg" role="status" aria-live="polite"></div>
 
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px">
-        <a data-checkout="pro39" href="https://5210279140780.gumroad.com/l/shelf-radar-audit" target="_blank" rel="noopener">Need a key? Buy Pro ($39)</a>
+        <a data-checkout="monthly" href="https://5210279140780.gumroad.com/l/shelf-radar-monthly" target="_blank" rel="noopener" data-i18n="modalNeedKey">Need a key? Pro Monthly ($49/mo)</a>
         <button type="button" id="modalLockBtn" class="text-link-btn" hidden data-i18n="modalLockBtn">Remove key from this browser</button>
       </div>
     </div>
@@ -471,6 +555,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="./assets/presets.js"></script>
+  <script src="./assets/compare.js"></script>
   <script src="./assets/xlsx_export.js"></script>
   <script src="./assets/pro_license.js"></script>
   <script src="./assets/app.js"></script>
