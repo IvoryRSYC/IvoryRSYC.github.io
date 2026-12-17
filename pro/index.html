@@ -19,7 +19,7 @@
     "offers": [
       { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free browser audit and competitor compare (Top 10 rows)" },
       { "@type": "Offer", "price": "39", "priceCurrency": "USD", "name": "One-time competitor stockout audit (PDF + 10-row CSV in 24h)" },
-      { "@type": "Offer", "price": "49", "priceCurrency": "USD", "name": "ShelfRadar Pro Monthly (daily competitor report + license key)" }
+      { "@type": "Offer", "price": "49", "priceCurrency": "USD", "name": "ShelfRadar Pro Monthly (07:00 KST daily email: your store + 3 competitors, /pro/ license key)" }
     ]
   }
   </script>
@@ -327,10 +327,10 @@
 
         <section class="chart-card timeline-box" aria-labelledby="gapChartHeading">
           <div>
-            <h3 id="gapChartHeading" style="margin:0;font-size:16px;color:var(--forest)" data-i18n="gapChartTitle">Morning Snapshot vs 2-Hour Midday Radar</h3>
+            <h3 id="gapChartHeading" style="margin:0;font-size:16px;color:var(--forest)" data-i18n="gapChartTitle">One Morning Excel Check vs a 07:00 Report You Do Not Run</h3>
             <p class="chart-sub" style="margin-bottom:8px" data-i18n="gapChartSub">Why checking Excel once at 9:00 AM misses afternoon peak demand.</p>
           </div>
-          <svg id="gapSvg" class="timeline-svg" viewBox="0 0 380 148" role="img" aria-label="Morning snapshot blind spot versus 2-hour midday monitoring"></svg>
+          <svg id="gapSvg" class="timeline-svg" viewBox="0 0 380 148" role="img" aria-label="Manual morning Excel blind spot versus the ShelfRadar Pro 07:00 daily email report"></svg>
           <div id="painCallout" class="pain-callout"></div>
         </section>
       </div>
@@ -385,7 +385,7 @@
               <ul class="paywall-bullets">
                 <li data-i18n="pwB1">Export 100% of out-of-stock SKUs in multi-sheet .xlsx and UTF-8 .csv</li>
                 <li data-i18n="pwB2">Remove all table row locks and inspect every low-stock category</li>
-                <li data-i18n="pwB3">Daily 07:00 KST email: competitor products that sold out, came back or changed price (3 store URLs)</li>
+                <li data-i18n="pwB3">Daily 07:00 KST email report: your store + 3 competitors (sold out, back in stock, price changes)</li>
               </ul>
             </div>
 
@@ -396,13 +396,13 @@
               </div>
               <a class="btn btn-amber btn-block" data-checkout="monthly" href="https://5210279140780.gumroad.com/l/shelf-radar-monthly" target="_blank" rel="noopener" data-i18n="pwBuyBtn">Get Pro Monthly key ($49/mo)</a>
               <button type="button" id="paywallUnlockBtn" class="btn btn-outline btn-block" data-i18n="pwKeyBtn">Already paid? Enter license key</button>
-              <p class="guarantee-note" data-i18n="pwGuarantee">14-day refund guarantee if no actionable stockout catch. Instant Gumroad license key.</p>
+              <p class="guarantee-note" data-i18n="pwGuarantee">Gumroad monthly membership. The license key is in your Gumroad receipt. Prefer one payment? The $39 one-time audit is below.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Pro 2-Hour Midday Alert Config Panel -->
+      <!-- Pro daily 07:00 report profile panel -->
       <section id="middayCard" class="midday-card" aria-labelledby="middayHeading">
         <div class="panel-head" style="margin-bottom:6px">
           <h3 id="middayHeading" data-i18n="middayTitle">Daily Competitor Stockout Alert Profile</h3>
@@ -473,6 +473,7 @@
             <li data-i18n="p2L2">One-page PDF + 10-row CSV of what to act on</li>
             <li data-i18n="p2L3">Delivered within 24 hours by email</li>
             <li data-i18n="p2L4">Does not include an in-app license key</li>
+            <li data-i18n="p2L5">Full refund if I can't read your store or find no usable stock or price changes</li>
           </ul>
           <a class="btn btn-amber btn-block" data-checkout="pro39" href="https://5210279140780.gumroad.com/l/shelf-radar-audit" target="_blank" rel="noopener" data-i18n="p2Btn">Order the $39 audit</a>
         </article>
@@ -482,9 +483,9 @@
           <h3 data-i18n="p3Title">ShelfRadar Pro Monthly</h3>
           <div class="plan-price num" style="font-size:26px"><span data-i18n="p3Price">$49</span> <small data-i18n="p3Per">per month on Gumroad</small></div>
           <ul class="plan-list">
-            <li data-i18n="p3L1">Daily 07:00 KST report on 3 Shopify store URLs</li>
+            <li data-i18n="p3L1">Daily 07:00 KST email report: your store + 3 competitors</li>
             <li data-i18n="p3L2">Sold out, back in stock and price changes</li>
-            <li data-i18n="p3L3">License key unlocks every row and full Excel in this app</li>
+            <li data-i18n="p3L3">/pro/ app license key: every row and the full Excel</li>
           </ul>
           <a class="btn btn-outline btn-block" data-checkout="monthly" href="https://5210279140780.gumroad.com/l/shelf-radar-monthly" target="_blank" rel="noopener" data-i18n="p3Btn">Start Pro Monthly</a>
         </article>

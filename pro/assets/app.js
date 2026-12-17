@@ -87,7 +87,7 @@
       formulaBody: 'Priority Score (0 to 100) weights unit price vs store median (40%), full-product vs partial-variant stockout (35%), and recent catalog update recency (25%). Conservative Daily Leak per OOS SKU = (Daily Orders / Total Catalog SKUs) x Effective Unit Price (capped at 3x median so wholesale bulk packs do not skew retail session math) x Priority Weight x (Midday Gap Hours / 24) x 0.50 substitution discount (assumes half of shoppers buy an alternate item).',
       catChartTitle: 'Stockout Breakdown by Product Category',
       catChartSub: 'Click any category bar to filter the SKU table below.',
-      gapChartTitle: 'Morning Snapshot vs Re-checking Every 2 Hours',
+      gapChartTitle: 'One Morning Excel Check vs a 07:00 Report You Do Not Run',
       gapChartSub: 'Why checking Excel once at 9:00 AM misses afternoon peak demand.',
       painCalloutHtml: '<strong>D2C Ops Reality:</strong> When a hero SKU sells out at 11:30 AM, a team relying on morning Excel or Power BI exports runs paid traffic to a dead Buy button for 6 to 20 hours before the next morning refresh.',
       tableTitle: 'Hero Out-of-Stock SKU Priority Queue',
@@ -109,7 +109,7 @@
       paywallSub: 'The free preview shows your Top 10 stockouts and a Top-10 Excel sample. A ShelfRadar Pro Monthly license key from Gumroad unlocks every row in this app.',
       pwB1: 'Export 100% of out-of-stock SKUs in multi-sheet .xlsx and UTF-8 .csv',
       pwB2: 'Remove all table row locks and inspect every low-stock category',
-      pwB3: 'Daily 07:00 KST email: competitor products that sold out, came back or changed price (3 store URLs)',
+      pwB3: 'Daily 07:00 KST email report: your store + 3 competitors (sold out, back in stock, price changes)',
       pwBuyBtn: 'Get Pro Monthly key ($49/mo)',
       pwKeyBtn: 'Already paid? Enter license key',
       pwGuarantee: 'Gumroad monthly membership. The license key is in your Gumroad receipt. Prefer one payment? The $39 one-time audit is below.',
@@ -144,14 +144,15 @@
       p2L2: 'One-page PDF + 10-row CSV of what to act on',
       p2L3: 'Delivered within 24 hours by email',
       p2L4: 'Does not include an in-app license key',
+      p2L5: 'Full refund if I can\'t read your store or find no usable stock or price changes',
       p3Tag: 'Monthly · License key',
       p3Title: 'ShelfRadar Pro Monthly',
       p3Price: '$49',
       p3Per: 'per month on Gumroad',
       p3Btn: 'Start Pro Monthly',
-      p3L1: 'Daily 07:00 KST report on 3 Shopify store URLs',
+      p3L1: 'Daily 07:00 KST email report: your store + 3 competitors',
       p3L2: 'Sold out, back in stock and price changes',
-      p3L3: 'License key unlocks every row and full Excel in this app',
+      p3L3: '/pro/ app license key: every row and the full Excel',
       modalTitle: 'Unlock ShelfRadar Pro',
       modalDesc: 'Paste the license key from your ShelfRadar Pro Monthly Gumroad receipt. It is checked live against the Gumroad license API.',
       modalBtn: 'Verify & Unlock',
@@ -246,7 +247,7 @@
       formulaBody: '우선순위 점수(0~100)는 중앙값 대비 단가 비중(40%), 상품 전체 품절 vs 옵션 부분 품절(35%), 최근 업데이트 활성도(25%)를 합산합니다. SKU별 일 추정 누수 = (일 추정 주문수 / 전체 SKU 수) x 유효 판매가(도매 대용량 팩 왜곡 방지를 위해 중앙값 3배 상한 적용) x 우선순위 가중치 x (인지 공백 시간 / 24) x 0.50 대체 구매 할인(방문자 절반은 대체 상품을 구매한다고 보수적으로 가정).',
       catChartTitle: '카테고리별 품절 집중도',
       catChartSub: '카테고리 막대를 클릭하면 아래 SKU 표가 해당 카테고리로 필터링됩니다.',
-      gapChartTitle: '아침 1회 엑셀 스냅샷 vs 2시간마다 재확인',
+      gapChartTitle: '아침 1회 엑셀 점검 vs 매일 오전 7시 자동 리포트',
       gapChartSub: '오전 9시 수동 엑셀 점검이 오후 피크타임 품절을 놓치는 구간을 비교합니다.',
       painCalloutHtml: '<strong>현업 D2C 실무 공백:</strong> 오전 9시 Excel·Power BI 스냅샷 직후 오전 11시 30분에 주력 SKU가 품절되면, 다음 날 아침까지 6~20시간 동안 광고비가 품절 페이지로 그대로 흘러갑니다.',
       tableTitle: '히어로 품절 SKU 우선순위 테이블',
@@ -268,7 +269,7 @@
       paywallSub: '무료로 상위 10개 품절 SKU와 상위 10개 엑셀 샘플을 받습니다. Gumroad의 ShelfRadar Pro 월간 라이선스 키를 넣으면 이 앱의 모든 행이 열립니다.',
       pwB1: '전체 100% 품절 SKU 서식형 Excel(.xlsx) 및 UTF-8 CSV 즉시 다운로드',
       pwB2: '테이블 블러 해제 및 모든 카테고리별 누수 내역 전체 조회',
-      pwB3: '매일 오전 7시(KST) 경쟁사 품절·재입고·가격 변동 메일 (스토어 3곳)',
+      pwB3: '매일 오전 7시(KST) 메일 리포트: 내 가게 1곳 + 경쟁사 3곳 (품절·재입고·가격 변동)',
       pwBuyBtn: 'Pro 월간 키 받기 (월 $49)',
       pwKeyBtn: '이미 결제하셨나요? 라이선스 키 입력',
       pwGuarantee: 'Gumroad 월간 멤버십입니다. 라이선스 키는 Gumroad 영수증에 있습니다. 한 번만 결제하려면 아래 $39 1회 진단을 고르세요.',
@@ -303,12 +304,13 @@
       p2L2: '1페이지 PDF + 바로 실행할 10행 CSV',
       p2L3: '24시간 안에 이메일로 납품',
       p2L4: '앱 라이선스 키는 포함되지 않음',
+      p2L5: '가게를 읽지 못하거나 쓸 만한 재고·가격 변화를 찾지 못하면 전액 환불',
       p3Tag: '월간 · 라이선스 키',
       p3Title: 'ShelfRadar Pro 월간',
       p3Price: '$49',
       p3Per: '월 · Gumroad',
       p3Btn: 'Pro 월간 시작',
-      p3L1: 'Shopify 스토어 3곳, 매일 오전 7시(KST) 리포트',
+      p3L1: '매일 오전 7시(KST) 메일 리포트: 내 가게 1곳 + 경쟁사 3곳',
       p3L2: '품절·재입고·가격 변동 정리',
       p3L3: '라이선스 키로 이 앱의 모든 행·전체 엑셀 해제',
       modalTitle: 'ShelfRadar Pro 라이선스 잠금해제',
@@ -744,8 +746,8 @@
       ? '아침 1회 Excel (낮 공백 ' + gapHrs + '시간 · 하루의 ' + gapPct + '%)'
       : 'Morning Excel only (' + gapHrs + 'h blind spot · ' + gapPct + '% of day)';
     var labelRadar = state.lang === 'ko'
-      ? '2시간마다 실시간 재조회 (2시간 안에 확인)'
-      : 'Re-fetch Live every 2h (seen within 2h)';
+      ? 'ShelfRadar Pro: 매일 오전 7시 메일 (내 가게+경쟁사 3곳)'
+      : 'ShelfRadar Pro: 07:00 daily email (you + 3 competitors)';
     var footerLine = state.lang === 'ko'
       ? '보수적 방어 가능 누수 추정: 일 ' + fmtMoney(savedDaily) + ' (월 ' + fmtMoney(savedDaily * 30) + ')'
       : 'Est. recoverable exposure: ' + fmtMoney(savedDaily) + '/day (' + fmtMoney(savedDaily * 30) + '/mo)';
@@ -764,11 +766,6 @@
       '<rect x="16" y="93" width="348" height="22" rx="5" fill="#143627" opacity="0.14"/>' +
       '<g fill="#143627">' +
         '<rect x="16" y="93" width="12" height="22" rx="2"/>' +
-        '<rect x="74" y="93" width="12" height="22" rx="2"/>' +
-        '<rect x="132" y="93" width="12" height="22" rx="2"/>' +
-        '<rect x="190" y="93" width="12" height="22" rx="2"/>' +
-        '<rect x="248" y="93" width="12" height="22" rx="2"/>' +
-        '<rect x="306" y="93" width="12" height="22" rx="2"/>' +
       '</g>' +
       '<rect x="56" y="93" width="18" height="22" rx="2" fill="#D98816"/>' +
       '<text x="16" y="135" font-size="11" font-weight="700" fill="#143627">' + esc(footerLine) + '</text>';
