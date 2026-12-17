@@ -11,7 +11,7 @@
 
   var STORE_KEY = 'sr_pro_v1';
   var VERIFY_URL = 'https://api.gumroad.com/v2/licenses/verify';
-  var SELLER_BASE = 'https://5210279140780.gumroad.com/l/';
+  var SELLER_BASE = 'https://shelfradar.gumroad.com/l/';
 
   var PRODUCTS = [
     {

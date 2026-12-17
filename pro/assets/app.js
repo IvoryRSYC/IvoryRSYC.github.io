@@ -5,8 +5,8 @@
 (function (global) {
   'use strict';
 
-  var GUMROAD_PRO_URL = 'https://5210279140780.gumroad.com/l/shelf-radar-audit?utm_source=getshelfradar&utm_medium=pro-webapp&utm_campaign=pro-39';
-  var GUMROAD_MONTHLY_URL = 'https://5210279140780.gumroad.com/l/shelf-radar-monthly?utm_source=getshelfradar&utm_medium=pro-webapp&utm_campaign=pro-monthly';
+  var GUMROAD_PRO_URL = 'https://shelfradar.gumroad.com/l/shelf-radar-audit?utm_source=getshelfradar&utm_medium=pro-webapp&utm_campaign=pro-39';
+  var GUMROAD_MONTHLY_URL = 'https://shelfradar.gumroad.com/l/shelf-radar-monthly?utm_source=getshelfradar&utm_medium=pro-webapp&utm_campaign=pro-monthly';
   var KMONG_URL = 'https://kmong.com/gig/897792';
   var CONTACT_EMAIL = 'hello@getshelfradar.com';
 

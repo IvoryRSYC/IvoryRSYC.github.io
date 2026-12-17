@@ -66,7 +66,7 @@ footer{margin-top:50px;font-size:14px;color:#777;border-top:1px solid #e6e1d5;pa
 <p>Besides growing plants, I write my own Python tools. One of them reads a Shopify store's public product list every morning and tells me what sold out, what came back and what changed price. It now has a website: <a href="https://getshelfradar.com/">getshelfradar.com</a>.</p>
 
 <p>It only reads pages any visitor can open. No logins, no customer data.</p>
-<p>The easiest way to see if it's useful: <a href="#sample">ask for a free 10-SKU sample</a>, or go straight to the <a href="https://5210279140780.gumroad.com/l/shelf-radar-audit?utm_source=ivoryrsyc&amp;utm_medium=company_site_top">$39 audit</a>.</p>
+<p>The easiest way to see if it's useful: <a href="#sample">ask for a free 10-SKU sample</a>, or go straight to the <a href="https://shelfradar.gumroad.com/l/shelf-radar-audit?utm_source=ivoryrsyc&amp;utm_medium=company_site_top">$39 audit</a>.</p>
 
 <img src="./assets/img/shelfradar-live.png" alt="Screenshot of a ShelfRadar daily report on getshelfradar.com" width="1200" height="630">
 <p class="small">A real daily report from getshelfradar.com. On 9 Dec 2026 it read 10 stores and 5,564 product options (sizes, flavours).</p>
@@ -85,7 +85,7 @@ footer{margin-top:50px;font-size:14px;color:#777;border-top:1px solid #e6e1d5;pa
 <tr><td>One-time audit</td><td><b>$39</b></td><td>one store, a one-page PDF within 24 hours. Full refund if I can't read your store or find no usable stock or price changes.</td></tr>
 <tr><td>Monthly</td><td><b>$49</b></td><td>ShelfRadar Pro: a report email every morning at 07:00 KST on your store plus 3 competitors, and a license key for the /pro/ app. That is about $1.60 a day. $79 and $149 plans cover more stores; they are listed on <a href="https://getshelfradar.com/">getshelfradar.com</a>.</td></tr>
 </table>
-<p>The audit is on <a href="https://5210279140780.gumroad.com/l/shelf-radar-audit?utm_source=ivoryrsyc&amp;utm_medium=company_site">Gumroad</a>. You can cancel the monthly plan any time.</p>
+<p>The audit is on <a href="https://shelfradar.gumroad.com/l/shelf-radar-audit?utm_source=ivoryrsyc&amp;utm_medium=company_site">Gumroad</a>. You can cancel the monthly plan any time.</p>
 
 <h2>How I do it, in plain terms</h2>
 <p>The script asks each store for its public product list, with 2.5 seconds between requests and at most 3 pages per store a day, so it never hammers anyone's server. It compares today with the last good read. If a read comes back suspiciously short, I mark it as suspect and report nothing for that store that day. I never fill in a number I didn't read. If a store fails, the report says "could not read".</p>
@@ -93,10 +93,10 @@ footer{margin-top:50px;font-size:14px;color:#777;border-top:1px solid #e6e1d5;pa
 <h2 id="other">Other things I made</h2>
 <p>Besides the store tracker, I make small tools for growing plants.</p>
 <ul>
-<li><a href="https://5210279140780.gumroad.com/l/hydromix-pro-v1-5?utm_source=ivoryrsyc&amp;utm_medium=company_site">HydroMix Pro</a>: an offline file that turns a target ppm into grams of dry salt. Three tiers: $12, $29 and $49. Code SALT20 takes 20% off.</li>
-<li><a href="https://5210279140780.gumroad.com/l/ebmyqa?utm_source=ivoryrsyc&amp;utm_medium=company_site">Winter Greenhouse BTU sheet</a> ($5): enter your greenhouse size and coldest night, and it gives the heater size in BTU/hr and watts plus the electric cost for that night. Works offline, with an Excel copy and a frost checklist.</li>
-<li><a href="https://5210279140780.gumroad.com/l/xpnoql?utm_source=ivoryrsyc&amp;utm_medium=company_site">Restock Radar</a> ($9): a weekly report on which rare plants and seeds were sold out at US Shopify nurseries. Issue #1 covers 5 stores and 1,011 sold-out products. You can read part of it free in the <a href="plant-trends-sample.html">sample table</a>.</li>
-<li><a href="https://5210279140780.gumroad.com/l/climbpro-moss-pole?utm_source=ivoryrsyc&amp;utm_medium=company_site">ClimbPro</a> ($12.99): a modular moss pole you 3D-print (STL files) for climbing houseplants.</li>
+<li><a href="https://shelfradar.gumroad.com/l/hydromix-pro-v1-5?utm_source=ivoryrsyc&amp;utm_medium=company_site">HydroMix Pro</a>: an offline file that turns a target ppm into grams of dry salt. Three tiers: $12, $29 and $49. Code SALT20 takes 20% off.</li>
+<li><a href="https://shelfradar.gumroad.com/l/ebmyqa?utm_source=ivoryrsyc&amp;utm_medium=company_site">Winter Greenhouse BTU sheet</a> ($5): enter your greenhouse size and coldest night, and it gives the heater size in BTU/hr and watts plus the electric cost for that night. Works offline, with an Excel copy and a frost checklist.</li>
+<li><a href="https://shelfradar.gumroad.com/l/xpnoql?utm_source=ivoryrsyc&amp;utm_medium=company_site">Restock Radar</a> ($9): a weekly report on which rare plants and seeds were sold out at US Shopify nurseries. Issue #1 covers 5 stores and 1,011 sold-out products. You can read part of it free in the <a href="plant-trends-sample.html">sample table</a>.</li>
+<li><a href="https://shelfradar.gumroad.com/l/climbpro-moss-pole?utm_source=ivoryrsyc&amp;utm_medium=company_site">ClimbPro</a> ($12.99): a modular moss pole you 3D-print (STL files) for climbing houseplants.</li>
 <li><a href="https://plants.getshelfradar.com/">24-crop hydroponic targets</a>: EC, pH, DLI and VPD for 24 crops. Free, no sign-up.</li>
 </ul>
 <p>I also take small Python jobs: web data collection into clean Excel, and turning repeated spreadsheet clean-up into a script. In Korea you can order on Kmong (<a href="https://kmong.com/gig/894413">#894413</a>, <a href="https://kmong.com/gig/897792">#897792</a>). Everyone else can email me. My past work is in the <a href="portfolio.html">portfolio</a>.</p>
