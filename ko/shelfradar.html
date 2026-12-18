@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShelfRadar: 경쟁 쇼핑몰 품절·가격 변동을 매일 아침 받아보세요</title>
+<title>ShelfRadar — 경쟁 쇼핑몰 품절·가격 변동 알림 | 하이드로믹스 (HydroMix)</title>
 <meta name="description" content="경쟁 가게가 품절되거나 값을 바꾸면 다음 날 아침 7시 전에 알려드립니다. 무료 10-SKU 샘플, $39 점검은 가게를 읽지 못하거나 쓸 만한 재고·가격 변화를 찾지 못하면 전액 환불, 크몽 주문 가능. 온실·축사 무료 계산기 11종도 함께 쓰세요.">
 <meta name="author" content="Taegwan Lee">
 <link rel="canonical" href="https://ivoryrsyc.github.io/ko/shelfradar.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:site_name" content="하이드로믹스 (HydroMix)">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="경쟁 가게가 품절되면, 다음 날 아침 7시 전에 알려드립니다">
 <meta property="og:description" content="무료 10-SKU 샘플부터 받아보세요. $39 점검은 가게를 읽지 못하거나 쓸 만한 재고·가격 변화를 찾지 못하면 전액 환불해 드립니다.">
@@ -17,7 +17,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/hydromix-logo.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/hydromix-logo.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fffdf8;color:#222;font:17px/1.75 -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
@@ -35,6 +36,9 @@ li{margin:0 0 9px}
 .eu-lang a[aria-current]{font-weight:700;text-decoration:underline}
 nav.top{font-size:15px;margin-bottom:30px}
 nav.top a{margin-right:14px}
+.brand-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none}
+.brand-link img,.foot-logo{width:22px;height:22px;border-radius:5px;border:0;display:inline-block;margin:0;vertical-align:middle}
+.foot-logo{margin-right:6px}
 .cta{margin:20px 0 6px}
 .btn{display:inline-block;background:#1a5c36;color:#fff;text-decoration:none;padding:13px 20px;border-radius:8px;font-weight:700;margin:0 8px 8px 0}
 .btn:hover{background:#0d3b21;color:#fff}
@@ -51,7 +55,7 @@ footer{margin-top:50px;font-size:14px;color:#777;border-top:1px solid #e6e1d5;pa
 <body>
 <nav class="eu-lang" aria-label="언어 선택"><a href="./" hreflang="ko" lang="ko" title="한국어" aria-current="page">KO</a> | <a href="../shelfradar.html?lang=en" hreflang="en" lang="en" title="English">EN</a> | <a href="../nl/" hreflang="nl" lang="nl" title="Nederlands">NL</a> | <a href="../de/" hreflang="de" lang="de" title="Deutsch">DE</a> | <a href="../es/" hreflang="es" lang="es" title="Español">ES</a> | <a href="../fr/" hreflang="fr" lang="fr" title="Français">FR</a> | <a href="../it/" hreflang="it" lang="it" title="Italiano">IT</a></nav>
 <main>
-<nav class="top"><a href="#sample">무료 샘플</a><a href="#price">가격</a><a href="#kmong">크몽 주문</a><a href="#tools">무료 계산기</a><a href="../guides/">재배 가이드</a></nav>
+<nav class="top"><a href="../" class="brand-link"><img src="../assets/img/hydromix-logo.png" alt="하이드로믹스 (HydroMix) 로고" width="22" height="22">하이드로믹스 (HydroMix)</a><a href="#sample">무료 샘플</a><a href="#price">가격</a><a href="#kmong">크몽 주문</a><a href="#tools">무료 계산기</a><a href="../guides/">재배 가이드</a></nav>
 
 <h1>경쟁 가게가 품절되면, 다음 날 아침 7시 전에 알려드립니다.</h1>
 <p><b>식물·씨앗 쇼핑몰 사장님께:</b> 경쟁 가게 하나를 알려주시면, 상품 10개(10-SKU)의 품절·재입고·가격 변동 실제 데이터를 <b>24시간 안에 무료로</b> 보내드립니다. 옆 가게 상품 페이지를 매일 손으로 열어볼 필요가 없어집니다.</p>
@@ -118,17 +122,17 @@ footer{margin-top:50px;font-size:14px;color:#777;border-top:1px solid #e6e1d5;pa
 
 <h2>재배 가이드</h2>
 <p>문제 하나에 답 하나씩, 미터법과 미국 단위를 나란히 적은 짧은 글 15편입니다. EC 표, VPD, 배꼽썩음병, 팁번, 난방, CO2, 광량, 환기, 예냉을 다룹니다. <a href="../guides/">가이드 전체 보기 (영문)</a></p>
-<p>한국어 재배 기록은 <a href="https://smartplant-lab.tistory.com/">스마트 식물랩</a> 블로그에 씁니다.</p>
+<p>한국어 재배 기록은 <a href="https://smartplant-lab.tistory.com/">하이드로믹스 (HydroMix) 공식 블로그</a>에 씁니다.</p>
 
 <h2>지금 바로 해보세요</h2>
 <p>가게 주소 하나만 보내주시면 됩니다. 10-SKU 샘플을 보고 쓸모 있을 때만 결제하시면 됩니다. $39 점검은 가게를 읽지 못하거나 쓸 만한 재고·가격 변화를 찾지 못하면 전액 환불해 드립니다.</p>
 <p class="cta"><a class="btn" href="https://getshelfradar.com/ko/plants/?domain=thesill.com#live-scan">예시 가게로 3초 체험하기 →</a><a class="btn sub" href="mailto:hello@getshelfradar.com?subject=%EB%AC%B4%EB%A3%8C%2010%EC%A4%84%20%EC%83%98%ED%94%8C%20%EC%8B%A0%EC%B2%AD">무료 10-SKU 샘플 받기</a><a class="btn sub" href="https://kmong.com/gig/894413">크몽 #894413 보기</a></p>
 
 <footer>
-이태관 (Taegwan Lee), 대한민국 · <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a> · 한국어, 영어<br>
-쿠키와 추적 코드를 쓰지 않습니다. © 2026 ShelfRadar · <a href="../shelfradar.html?lang=en">English</a>
+<img class="foot-logo" src="../assets/img/hydromix-logo.png" alt="하이드로믹스 (HydroMix)" width="22" height="22"><strong>하이드로믹스 (HydroMix)</strong> · 이태관 (Taegwan Lee), 대한민국 · <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a> · 한국어, 영어<br>
+쿠키와 추적 코드를 쓰지 않습니다. © 2026 하이드로믹스 (HydroMix) · <a href="../shelfradar.html?lang=en">English</a>
 </footer>
 </main>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ShelfRadar","url":"https://getshelfradar.com/","email":"hello@getshelfradar.com","founder":{"@type":"Person","name":"Taegwan Lee"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"하이드로믹스 (HydroMix)","url":"https://ivoryrsyc.github.io/","logo":"https://ivoryrsyc.github.io/assets/img/hydromix-logo.png","email":"hello@getshelfradar.com","founder":{"@type":"Person","name":"Taegwan Lee"}}</script>
 </body>
 </html>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Greenhouse VPD Chart in °C and °F (kPa) + VPD Controller Settings | ShelfRadar</title>
+<title>Greenhouse VPD Chart in °C and °F (kPa) + VPD Controller Settings | HydroMix</title>
 <meta name="description" content="Greenhouse VPD chart for 16 to 30 °C (61 to 86 °F) and 50 to 90% RH in kPa, the target VPD for propagation, leafy greens and fruiting crops, the formula behind any VPD calculator, and greenhouse VPD controller setpoints.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Taegwan Lee">
 <link rel="canonical" href="https://ivoryrsyc.github.io/guides/greenhouse-vpd-chart.html">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="ShelfRadar">
+<meta property="og:site_name" content="HydroMix">
 <meta property="og:title" content="Greenhouse VPD Chart in °C and °F (kPa) + VPD Controller Settings">
 <meta property="og:description" content="Greenhouse VPD chart for 16 to 30 °C (61 to 86 °F) and 50 to 90% RH in kPa, the target VPD for propagation, leafy greens and fruiting crops, the formula behind any VPD calculator, and greenhouse VPD controller setpoints.">
 <meta property="og:url" content="https://ivoryrsyc.github.io/guides/greenhouse-vpd-chart.html">
@@ -21,8 +21,9 @@
 <meta name="twitter:title" content="Greenhouse VPD Chart in °C and °F (kPa) + VPD Controller Settings">
 <meta name="twitter:description" content="Greenhouse VPD chart for 16 to 30 °C (61 to 86 °F) and 50 to 90% RH in kPa, the target VPD for propagation, leafy greens and fruiting crops, the formula behind any VPD calculator, and greenhouse VPD controller setpoints.">
 <meta name="twitter:image" content="https://ivoryrsyc.github.io/og.png">
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Greenhouse VPD chart in °C and °F, and how to set a VPD controller", "description": "Greenhouse VPD chart for 16 to 30 °C (61 to 86 °F) and 50 to 90% RH in kPa, the target VPD for propagation, leafy greens and fruiting crops, the formula behind any VPD calculator, and greenhouse VPD controller setpoints.", "url": "https://ivoryrsyc.github.io/guides/greenhouse-vpd-chart.html", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Taegwan Lee"}, "publisher": {"@type": "Organization", "name": "ShelfRadar", "url": "https://ivoryrsyc.github.io/"}, "keywords": "greenhouse vpd, greenhouse vpd chart, greenhouse vpd controller, dr greenhouse vpd, dr greenhouse vpd chart, dr greenhouse vpd calculator"}</script>
+<link rel="icon" href="../assets/img/hydromix-logo.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/hydromix-logo.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Greenhouse VPD chart in °C and °F, and how to set a VPD controller", "description": "Greenhouse VPD chart for 16 to 30 °C (61 to 86 °F) and 50 to 90% RH in kPa, the target VPD for propagation, leafy greens and fruiting crops, the formula behind any VPD calculator, and greenhouse VPD controller setpoints.", "url": "https://ivoryrsyc.github.io/guides/greenhouse-vpd-chart.html", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Taegwan Lee"}, "publisher": {"@type": "Organization", "name": "HydroMix", "url": "https://ivoryrsyc.github.io/", "logo": "https://ivoryrsyc.github.io/assets/img/hydromix-logo.png"}, "keywords": "greenhouse vpd, greenhouse vpd chart, greenhouse vpd controller, dr greenhouse vpd, dr greenhouse vpd chart, dr greenhouse vpd calculator"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://ivoryrsyc.github.io/guides/greenhouse-vpd-chart.html", "mainEntity": [{"@type": "Question", "name": "What VPD should a greenhouse be?", "acceptedAnswer": {"@type": "Answer", "text": "0.8 to 1.2 kPa for most crops in daylight, 0.4 to 0.8 kPa for cuttings and seedlings. Avoid below 0.4 kPa (too humid) and above about 1.5 kPa (stomata close)."}}, {"@type": "Question", "name": "How do I calculate VPD?", "acceptedAnswer": {"@type": "Answer", "text": "SVP (kPa) = 0.6108 x e^(17.27T/(T+237.3)) with T in °C, then VPD = SVP x (1 - RH/100). At 24 °C and 70% RH, VPD is 0.90 kPa."}}, {"@type": "Question", "name": "What humidity gives the right VPD?", "acceptedAnswer": {"@type": "Answer", "text": "At 20 °C (68 °F) aim for 49 to 66% RH; at 24 °C (75 °F) 60 to 73%; at 28 °C (82 °F) 68 to 79%. Warmer air needs higher RH for the same VPD."}}, {"@type": "Question", "name": "Is the Dr Greenhouse VPD chart or Dr Greenhouse VPD calculator different from this one?", "acceptedAnswer": {"@type": "Answer", "text": "Any VPD chart uses the same saturation vapour pressure formula. Charts differ in whether they assume the leaf is at air temperature or 1 to 2 °C cooler, which shifts the numbers by roughly 0.2 to 0.3 kPa."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ivoryrsyc.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Grower guides", "item": "https://ivoryrsyc.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "Greenhouse VPD chart in °C and °F, and how to set a VPD controller", "item": "https://ivoryrsyc.github.io/guides/greenhouse-vpd-chart.html"}]}</script>
 <style>
@@ -56,7 +57,7 @@ svg{max-width:100%;height:auto}
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Site"><a href="../">ShelfRadar home</a><a href="./">All grower guides</a><a href="../hydro-ec-calculator.html">Hydroponic EC</a><a href="../greenhouse-btu-calculator.html">Greenhouse heating (BTU)</a><a href="../greenhouse-psychrometrics-calculator.html">Psychrometrics</a><a href="../greenhouse-ventilation-solar-calculator.html">Ventilation &amp; sun angle</a><a href="../greenhouse-light-dli-calculator.html">Light &amp; DLI</a><a href="../greenhouse-haf-sensor-calculator.html">HAF fans &amp; sensors</a><a href="../greenhouse-co2-enrichment-calculator.html">CO2 enrichment</a><a href="../cold-storage-precooling-calculator.html">Cold room &amp; precooling</a></nav>
+<nav class="top" aria-label="Site"><a href="../" style="font-weight:700;text-decoration:none"><img src="../assets/img/hydromix-logo.png" alt="HydroMix" width="20" height="20" style="width:20px;height:20px;vertical-align:middle;border-radius:5px;margin-right:5px;display:inline-block">HydroMix home</a><a href="./">All grower guides</a><a href="../hydro-ec-calculator.html">Hydroponic EC</a><a href="../greenhouse-btu-calculator.html">Greenhouse heating (BTU)</a><a href="../greenhouse-psychrometrics-calculator.html">Psychrometrics</a><a href="../greenhouse-ventilation-solar-calculator.html">Ventilation &amp; sun angle</a><a href="../greenhouse-light-dli-calculator.html">Light &amp; DLI</a><a href="../greenhouse-haf-sensor-calculator.html">HAF fans &amp; sensors</a><a href="../greenhouse-co2-enrichment-calculator.html">CO2 enrichment</a><a href="../cold-storage-precooling-calculator.html">Cold room &amp; precooling</a></nav>
 <p class="crumb"><a href="../">Home</a> / <a href="./">Grower guides</a></p>
 <h1>Greenhouse VPD chart in °C and °F, and how to set a VPD controller</h1>
 <p class="small">By Taegwan Lee, horticulture student. Updated 12 Dec 2026. Metric and US units side by side; UK, Irish, Dutch and Australian terms where they differ.</p>
@@ -100,7 +101,7 @@ svg{max-width:100%;height:auto}
 <h2>Related guides</h2><ul><li><a href="tomato-blossom-end-rot-ec-vpd.html">Blossom end rot of tomato: the calcium deficiency, and the EC and VPD fix</a></li><li><a href="lettuce-tipburn-vpd-airflow.html">Lettuce tipburn, including tipburn in hydroponic lettuce: VPD, airflow and DLI fixes</a></li><li><a href="cucumber-greenhouse-dewpoint-condensation.html">Greenhouse horizontal airflow fans (HAF) and dew point: stopping condensation on cucumbers</a></li></ul>
 <footer>
 Numbers on this page are rounded textbook and extension values, checked against the formulas shown. Your cultivar, water and climate decide the final setting, so change one thing at a time and log it.<br>
-Taegwan Lee, South Korea &middot; <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a> (email only) &middot; <a href="../">ShelfRadar home</a> &middot; <a href="./">All grower guides</a>
+Taegwan Lee, South Korea &middot; <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a> (email only) &middot; <img src="../assets/img/hydromix-logo.png" alt="HydroMix" width="18" height="18" style="width:18px;height:18px;vertical-align:middle;border-radius:4px;margin-right:5px;display:inline-block"><a href="../">HydroMix home</a> &middot; <a href="./">All grower guides</a>
 </footer>
 </body>
 </html>

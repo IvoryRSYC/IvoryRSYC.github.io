@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>쇼핑몰 주문·재고 엑셀 대신 정리 · 시든 화분 원인 진단 | 이태관 작업실</title>
-<meta name="description" content="쇼핑몰 주문서·재고·매출 엑셀을 버튼 한 번에 정리되게 만들어 드립니다(1만 원부터). 시든 화분은 사진 1장으로 원인과 관리법을 1장 처방으로 정리해 드립니다(9,900원부터).">
+<title>쇼핑몰 주문·재고 엑셀 대신 정리 · 시든 화분 원인 진단 | 하이드로믹스 (HydroMix)</title>
+<meta name="description" content="하이드로믹스 (HydroMix) — 쇼핑몰 주문서·재고·매출 엑셀을 버튼 한 번에 정리되게 만들어 드립니다(1만 원부터). 시든 화분은 사진 1장으로 원인과 관리법을 1장 처방으로 정리해 드립니다(9,900원부터).">
 <link rel="canonical" href="https://ivoryrsyc.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="쇼핑몰 엑셀 정리, 대신 해드립니다 · 시든 화분 원인, 사진 1장으로">
+<meta property="og:site_name" content="하이드로믹스 (HydroMix)">
+<meta property="og:title" content="쇼핑몰 엑셀 정리, 대신 해드립니다 · 시든 화분 원인, 사진 1장으로 | 하이드로믹스 (HydroMix)">
 <meta property="og:description" content="쇼핑몰 주문·재고 엑셀 정리 1만 원부터 · 시든 화분 원인 진단 9,900원부터">
 <meta property="og:image" content="https://ivoryrsyc.github.io/img/og.jpg">
 <meta property="og:url" content="https://ivoryrsyc.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1B2430">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23143627'/%3E%3Crect x='6' y='7' width='20' height='4' rx='1.5' fill='%23E59B22'/%3E%3Crect x='6' y='14' width='13' height='4' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='6' y='21' width='17' height='4' rx='1.5' fill='%23FFFFFF' opacity='.7'/%3E%3Ccircle cx='24' cy='16' r='3' fill='%23E59B22'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="./assets/img/hydromix-logo.png">
+<link rel="apple-touch-icon" href="./assets/img/hydromix-logo.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ===== Design system =====
@@ -34,7 +36,7 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:12px;height:60px}
 .logo{min-width:0;font-weight:800;text-decoration:none;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.logo i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--green) 50%,var(--terra) 50%);display:inline-block}
+.logo img{width:28px;height:28px;border-radius:7px;object-fit:cover;flex:none}
 .nav{margin-left:auto;display:flex;gap:4px;align-items:center}
 .nav a{text-decoration:none;font-size:15px;font-weight:600;padding:8px 10px;border-radius:10px;color:var(--muted)}
 .nav a:hover{background:#fff;color:var(--ink)}
@@ -170,6 +172,8 @@ details p{margin:0 0 16px;color:var(--muted)}
 #en p,#en li{color:var(--muted)}
 footer{padding:30px 0 90px;font-size:14px;color:var(--muted)}
 footer a{color:var(--muted)}
+.f-brand{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;color:var(--ink)}
+.f-brand img{width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none}
 .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0}
 /* mobile sticky CTA */
 .mbar{display:none}
@@ -181,7 +185,7 @@ footer a{color:var(--muted)}
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="./"><i aria-hidden="true"></i><span data-en="Taegwan Lee">이태관 작업실</span></a>
+    <a class="logo" href="./"><img src="./assets/img/hydromix-logo.png" width="28" height="28" alt="하이드로믹스 (HydroMix) 로고"><span data-en="HydroMix">하이드로믹스 (HydroMix)</span></a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#excel" data-en="Excel">엑셀</a>
       <a href="#plant" data-en="Plants">화분</a>
@@ -419,8 +423,8 @@ footer a{color:var(--muted)}
 
 <section id="en" lang="en" aria-labelledby="enh">
   <div class="wrap">
-    <h2 id="enh">In English</h2>
-    <p>I'm Taegwan Lee, a horticulture student in Korea who builds small tools in Python. I offer two services, both in Korean or English:</p>
+    <h2 id="enh">HydroMix — In English</h2>
+    <p>HydroMix is run by Taegwan Lee, a horticulture student in Korea who builds practical tools in Python. We offer two services, both in Korean or English:</p>
     <ul>
       <li><b>Excel automation, from 10,000 KRW.</b> I turn daily copy-paste work (merging order sheets, low-stock alerts, monthly sales summaries) into a file that updates in one click. Free preview before you pay. <a href="https://kmong.com/gig/897792" target="_blank" rel="noopener">Order on Kmong</a>.</li>
       <li><b>Plant rescue, from 9,900 KRW.</b> Send a photo of a struggling plant and get a one-page care plan: the likely cause, three things to do today, a watering schedule and soil mix. <a href="https://www.instagram.com/taegwanlee/" target="_blank" rel="noopener">DM me on Instagram</a>.</li>
@@ -432,12 +436,12 @@ footer a{color:var(--muted)}
 
 <footer>
   <div class="wrap">
-    <div>이태관 (Taegwan Lee) · 대한민국 · <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a> · <a href="https://www.instagram.com/taegwanlee/" target="_blank" rel="noopener">Instagram @taegwanlee</a></div>
+    <div class="f-brand"><img src="./assets/img/hydromix-logo.png" width="24" height="24" alt="하이드로믹스 (HydroMix) 로고"><strong data-en="HydroMix">하이드로믹스 (HydroMix)</strong> · 이태관 (Taegwan Lee) · 대한민국 · <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a> · <a href="https://www.instagram.com/taegwanlee/" target="_blank" rel="noopener">Instagram @taegwanlee</a></div>
     <div class="links" aria-label="다른 작업">
       <span data-en="Other projects:">다른 작업:</span>
-      <a href="shelfradar.html">ShelfRadar (경쟁 쇼핑몰 품절·가격 변동 알림)</a><a href="https://getshelfradar.com/">getshelfradar.com</a><a href="guides/">온실·수경 재배 가이드</a><a href="portfolio.html">포트폴리오</a>
+      <a href="hydro-ec-calculator.html" data-en="HydroMix EC/VPD Calculator">하이드로믹스 EC·VPD 계산기</a><a href="shelfradar.html">ShelfRadar (경쟁 쇼핑몰 품절·가격 변동 알림)</a><a href="https://getshelfradar.com/">getshelfradar.com</a><a href="guides/">온실·수경 재배 가이드</a><a href="portfolio.html">포트폴리오</a>
     </div>
-    <div data-en="Last updated 17 Dec 2026">최종 업데이트 2026-12-17</div>
+    <div data-en="© 2026 HydroMix · Last updated 18 Dec 2026">© 2026 하이드로믹스 (HydroMix) · 최종 업데이트 2026-12-18</div>
   </div>
 </footer>
 
