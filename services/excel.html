@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇼핑몰 주문·재고 엑셀 자동화 의뢰 | 기타 의뢰 · 하이드로믹스 (HydroMix)</title>
+<meta name="description" content="흩어진 쇼핑몰 주문서·재고표·월별 매출 엑셀을 클릭 한 번에 정리되게 만들어 드립니다. 결제 전 무료 미리보기, 1만 원부터(크몽 #897792).">
+<link rel="canonical" href="https://ivoryrsyc.github.io/services/excel.html">
+<link rel="icon" type="image/png" href="../assets/img/hydromix-logo.png">
+<link rel="apple-touch-icon" href="../assets/img/hydromix-logo.png">
+<meta name="theme-color" content="#16422D">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --forest:#16422D;
+  --forest-dark:#0F2E1F;
+  --forest-soft:#EAF2EC;
+  --amber:#A87918;
+  --paper:#FBF8F0;
+  --card:#FFFFFF;
+  --ink:#19241D;
+  --muted:#4D5B52;
+  --line:#DFDACD;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.68 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:rgba(251,248,240,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:17px;white-space:nowrap}
+.brand img{width:28px;height:28px;border-radius:7px}
+nav{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:14.5px;font-weight:600;padding:7px 10px;border-radius:9px;color:var(--muted)}
+nav a:hover,nav a[aria-current="page"]{background:#fff;color:var(--forest-dark)}
+main{padding:40px 0 72px}
+.eyebrow{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--forest-soft);color:var(--forest);font-size:13.5px;font-weight:700}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.22;letter-spacing:-.03em;margin:12px 0 12px;color:var(--forest-dark)}
+.lead{font-size:18px;color:var(--muted);max-width:680px;margin:0 0 24px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;background:var(--forest);color:#fff}
+.btn:hover{background:var(--forest-dark)}
+.btn.alt{background:#fff;color:var(--forest-dark);border:1.5px solid var(--line)}
+.note{font-size:14px;color:var(--muted)}
+h2{font-size:clamp(22px,3vw,30px);margin:48px 0 14px;letter-spacing:-.025em;color:var(--forest-dark)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.grid-3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card .media{position:relative;background:#fff;aspect-ratio:4/3;border-bottom:1px solid var(--line)}
+.card .media img{width:100%;height:100%;object-fit:contain}
+.badge{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700;color:var(--ink)}
+.card .body{padding:18px}
+.card h3{margin:0 0 6px;font-size:18px;color:var(--forest-dark)}
+.card p{margin:0 0 8px;font-size:15px;color:var(--muted)}
+.card a.more{font-size:14px;font-weight:700;color:var(--forest);text-decoration:none}
+.card a.more:hover{text-decoration:underline}
+.plan{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px}
+.plan.pick{border-color:var(--forest)}
+.plan .nm{font-size:12.5px;font-weight:800;letter-spacing:.05em;color:var(--muted)}
+.plan .pr{font-size:30px;font-weight:800;color:var(--forest-dark);margin:6px 0}
+.plan ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;padding:0;margin:16px 0 0;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 56px;position:relative;counter-increment:s}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--forest);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;margin-bottom:2px}
+.steps span{font-size:14.5px;color:var(--muted)}
+.en-box{margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.en-box h2{margin:0 0 8px;font-size:20px}
+.en-box p{margin:0;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+@media(max-width:640px){nav .hide-m{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../ko/"><img src="../assets/img/hydromix-logo.png" width="28" height="28" alt="하이드로믹스 (HydroMix) 로고"><span>하이드로믹스 (HydroMix)</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="../hydro-ec-calculator.html">계산기</a>
+      <a href="../ko/services.html">기타 의뢰</a>
+      <a href="./excel.html" aria-current="page">엑셀 자동화</a>
+      <a href="./plant-care.html" class="hide-m">화분 진단</a>
+      <a href="../ko/shelfradar.html" class="hide-m">ShelfRadar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="eyebrow">기타 의뢰 · 쇼핑몰 엑셀 자동화</span>
+    <h1>매일 하던 주문·재고 엑셀 정리,<br>버튼 한 번으로 끝냅니다.</h1>
+    <p class="lead">스마트스토어·쿠팡·11번가 등 여러 파일로 흩어진 주문서와 재고표를 클릭 한 번에 정리되는 엑셀로 만들어 드립니다. 결제 전에 무료 미리보기부터 확인하실 수 있습니다.</p>
+
+    <div class="cta-row">
+      <a class="btn" href="https://kmong.com/gig/897792" target="_blank" rel="noopener">크몽에서 엑셀 의뢰하기</a>
+      <a class="btn alt" href="../ko/services.html">기타 의뢰 목록 보기</a>
+    </div>
+    <p class="note">보통 24시간 안에 납품 · 고객 이름과 전화번호는 가리고 보내셔도 됩니다.</p>
+
+    <h2>자주 의뢰하시는 3가지</h2>
+    <div class="grid-3">
+      <article class="card">
+        <div class="media">
+          <img src="../img/ex-merge.gif" width="1200" height="900" alt="주문서 5개를 통합 시트 1개로 합치는 시연 GIF">
+          <span class="badge">시연용 예시 데이터</span>
+        </div>
+        <div class="body">
+          <h3>01. 주문서 5개 → 통합 시트 1개</h3>
+          <p>채널마다 다른 열 순서를 맞추고, 중복 주문을 제거한 뒤 건수·금액 합계를 냅니다.</p>
+          <a class="more" href="../img/ex-merge-compare.jpg" target="_blank" rel="noopener">전후 비교 크게 보기 →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media">
+          <img src="../img/ex-stock.gif" width="1200" height="900" loading="lazy" alt="재고 부족 품목이 빨간색으로 표시되고 발주량이 계산되는 시연 GIF">
+          <span class="badge">시연용 예시 데이터</span>
+        </div>
+        <div class="body">
+          <h3>02. 재고 부족 → 빨간불 + 발주량</h3>
+          <p>안전재고보다 적은 품목이 빨갛게 표시되고 필요한 발주량이 자동 계산됩니다.</p>
+          <a class="more" href="../img/ex-stock-compare.jpg" target="_blank" rel="noopener">전후 비교 크게 보기 →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media">
+          <img src="../img/ex-monthly.gif" width="1200" height="900" loading="lazy" alt="일별 매출이 월별·품목별 정산표로 자동 집계되는 시연 GIF">
+          <span class="badge">시연용 예시 데이터</span>
+        </div>
+        <div class="body">
+          <h3>03. 일별 매출 → 월별 정산 요약</h3>
+          <p>수백 줄의 일별 매출을 월별·품목별 요약표와 총매출 합계로 자동 정리합니다.</p>
+          <a class="more" href="../img/ex-monthly-compare.jpg" target="_blank" rel="noopener">전후 비교 크게 보기 →</a>
+        </div>
+      </article>
+    </div>
+
+    <h2>진행 순서</h2>
+    <ol class="steps">
+      <li><b>파일 보내기</b><span>쓰시는 엑셀·CSV 그대로 보내주세요. 개인정보는 가려도 됩니다.</span></li>
+      <li><b>무료 미리보기</b><span>결제 전에 완성될 파일 모양을 먼저 보여드립니다.</span></li>
+      <li><b>완성 파일 받기</b><span>보통 24시간 안에 쉬운 사용 안내와 함께 전달합니다.</span></li>
+    </ol>
+
+    <h2>가격 (크몽 #897792 기준)</h2>
+    <div class="grid-3">
+      <div class="plan pick">
+        <div class="nm">STANDARD · 처음이면 이것</div>
+        <h3>자동화 엑셀 1종</h3>
+        <div class="pr">10,000원</div>
+        <ul>
+          <li>첫 후기 특가 (선착순 10건)</li>
+          <li>작업 기간 1일 · 수정 1회</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="nm">DELUXE</div>
+        <h3>주문·재고·정산 한 파일 연결</h3>
+        <div class="pr">59,000원</div>
+        <ul>
+          <li>작업 기간 2일</li>
+          <li>수정 3회</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="nm">PREMIUM</div>
+        <h3>PC를 꺼도 매일 아침 자동 취합</h3>
+        <div class="pr">150,000원</div>
+        <ul>
+          <li>작업 기간 4일</li>
+          <li>수정 5회</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn" href="https://kmong.com/gig/897792" target="_blank" rel="noopener">크몽에서 엑셀 의뢰하기 (#897792)</a>
+      <span class="note">결제·취소·환불은 크몽 기본 규정을 따릅니다. 시연 이미지 숫자는 예시 데이터입니다.</span>
+    </div>
+
+    <section class="en-box" lang="en" aria-label="English summary">
+      <h2>In English — Excel Automation</h2>
+      <p>Send your messy order or inventory spreadsheets (customer names can be blanked out) and receive a one-click automated Excel file, starting from 10,000 KRW via <a href="https://kmong.com/gig/897792" target="_blank" rel="noopener">Kmong #897792</a> or by email at <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a>. Free preview before payment.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 하이드로믹스 (HydroMix) · 이태관 제작 · <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a></span>
+    <span><a href="../ko/">하이드로믹스 홈</a> · <a href="./plant-care.html">시든 화분 진단</a> · <a href="../hydromix-privacy.html">개인정보처리방침</a></span>
+  </div>
+</footer>
+</body>
+</html>

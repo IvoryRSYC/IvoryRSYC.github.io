@@ -1,472 +1,230 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>쇼핑몰 주문·재고 엑셀 대신 정리 · 시든 화분 원인 진단 | 하이드로믹스 (HydroMix)</title>
-<meta name="description" content="하이드로믹스 (HydroMix) — 쇼핑몰 주문서·재고·매출 엑셀을 버튼 한 번에 정리되게 만들어 드립니다(1만 원부터). 시든 화분은 사진 1장으로 원인과 관리법을 1장 처방으로 정리해 드립니다(9,900원부터).">
+<title>HydroMix — Calculate Hydroponic EC/ppm &amp; VPD in 3 Seconds</title>
+<meta name="description" content="Calculate hydroponic EC/ppm &amp; VPD in 3 seconds — smart horticulture app by HydroMix. Built by Taegwan Lee (KNUAF). Free web calculator, Android app coming soon.">
 <link rel="canonical" href="https://ivoryrsyc.github.io/">
+<link rel="alternate" hreflang="en" href="https://ivoryrsyc.github.io/">
+<link rel="alternate" hreflang="ko" href="https://ivoryrsyc.github.io/ko/">
+<link rel="alternate" hreflang="nl" href="https://ivoryrsyc.github.io/nl/">
+<link rel="alternate" hreflang="de" href="https://ivoryrsyc.github.io/de/">
+<link rel="alternate" hreflang="es" href="https://ivoryrsyc.github.io/es/">
+<link rel="alternate" hreflang="fr" href="https://ivoryrsyc.github.io/fr/">
+<link rel="alternate" hreflang="it" href="https://ivoryrsyc.github.io/it/">
+<link rel="alternate" hreflang="x-default" href="https://ivoryrsyc.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="하이드로믹스 (HydroMix)">
-<meta property="og:title" content="쇼핑몰 엑셀 정리, 대신 해드립니다 · 시든 화분 원인, 사진 1장으로 | 하이드로믹스 (HydroMix)">
-<meta property="og:description" content="쇼핑몰 주문·재고 엑셀 정리 1만 원부터 · 시든 화분 원인 진단 9,900원부터">
-<meta property="og:image" content="https://ivoryrsyc.github.io/img/og.jpg">
+<meta property="og:site_name" content="HydroMix">
+<meta property="og:title" content="HydroMix — Smart Horticulture EC/ppm &amp; VPD App">
+<meta property="og:description" content="Calculate hydroponic EC/ppm &amp; VPD in 3 seconds — smart horticulture app by HydroMix.">
+<meta property="og:image" content="https://ivoryrsyc.github.io/assets/img/hydromix-logo.png">
 <meta property="og:url" content="https://ivoryrsyc.github.io/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1B2430">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#16422D">
 <link rel="icon" type="image/png" href="./assets/img/hydromix-logo.png">
 <link rel="apple-touch-icon" href="./assets/img/hydromix-logo.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "HydroMix",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web, Android",
+  "description": "Calculate hydroponic EC/ppm & VPD in 3 seconds — smart horticulture app by HydroMix.",
+  "url": "https://ivoryrsyc.github.io/",
+  "author": {
+    "@type": "Person",
+    "name": "Taegwan Lee",
+    "affiliation": "Korea National University of Agriculture and Fisheries (KNUAF)"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 <style>
-/* ===== Design system =====
-   Colors (3): ink #1B2430 · green #1E7A4C (엑셀·성장) · terracotta #C65D2E (화분·강조)
-   Base: paper #FAF7F2, card #FFFFFF, line #E7E1D8, muted #5B6470
-   Type: Pretendard → Apple SD Gothic Neo. H1 clamp(30-56px)/800, H2 clamp(24-38px)/800, body 17px/1.65, key numbers 800 weight large.
-   Mood: warm paper background, rounded 20px cards, soft shadow, real screenshots/photos first. */
-:root{--ink:#1B2430;--green:#1E7A4C;--green-l:#E6F2EB;--terra:#C65D2E;--terra-l:#FBEDE5;--paper:#FAF7F2;--card:#fff;--line:#E7E1D8;--muted:#5B6470;--r:20px;--sh:0 1px 2px rgba(27,36,48,.06),0 8px 24px rgba(27,36,48,.08)}
+:root{
+  --forest:#16422D;
+  --forest-dark:#0F2E1F;
+  --forest-soft:#EAF2EC;
+  --amber:#B5831F;
+  --amber-soft:#FBF2DE;
+  --paper:#FBF8F0;
+  --card:#FFFFFF;
+  --ink:#18241C;
+  --muted:#4D5B52;
+  --line:#DFDACD;
+  --shadow:0 2px 6px rgba(22,66,45,.06),0 14px 36px rgba(22,66,45,.08);
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
-/* header */
-.top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
-.logo{min-width:0;font-weight:800;text-decoration:none;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.logo img{width:28px;height:28px;border-radius:7px;object-fit:cover;flex:none}
-.nav{margin-left:auto;display:flex;gap:4px;align-items:center}
-.nav a{text-decoration:none;font-size:15px;font-weight:600;padding:8px 10px;border-radius:10px;color:var(--muted)}
-.nav a:hover{background:#fff;color:var(--ink)}
-.lang{border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:700 13px/1 inherit;font-family:inherit;padding:8px 10px;border-radius:999px;cursor:pointer;margin-left:4px}
-@media(max-width:640px){.nav a.hide-m{display:none}.logo span{overflow:hidden;text-overflow:ellipsis}.nav a{padding:8px 7px}}
-.nav{flex:none}
-/* hero */
-.hero{padding:44px 0 28px}
-.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.02em}
-h1{font-size:clamp(30px,5.4vw,56px);line-height:1.18;letter-spacing:-.035em;margin:8px 0 12px;font-weight:800}
-h1 .g{color:var(--green)}h1 .t{color:var(--terra)}
-.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);margin:0 0 26px;max-width:760px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:820px){.duo{grid-template-columns:1fr}}
-.offer{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
-.offer .media{position:relative;background:#eef0ee;aspect-ratio:4/3;overflow:hidden}
-.offer .media img{width:100%;height:100%;object-fit:cover}
-.offer .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;width:fit-content}
-.tag.g{background:var(--green-l);color:var(--green)}.tag.t{background:var(--terra-l);color:var(--terra)}
-.offer h2{font-size:clamp(22px,2.6vw,28px);line-height:1.3;margin:0;letter-spacing:-.02em}
-.price{font-size:clamp(30px,3.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.price small{font-size:16px;font-weight:600;color:var(--muted);margin-left:4px}
-.offer p{margin:0;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:14px 22px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none;text-align:center;transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(27,36,48,.18)}
-.btn.g{background:var(--green);color:#fff}.btn.t{background:var(--terra);color:#fff}
-.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
-.btn .arr{width:9px;height:9px;border-top:2.5px solid currentColor;border-right:2.5px solid currentColor;transform:rotate(45deg);display:inline-block}
-.offer .btn{margin-top:auto}
-.btn-note{font-size:13.5px;color:var(--muted);text-align:center;margin-top:-2px}
-.badge-ai{position:absolute;left:10px;bottom:10px;background:rgba(27,36,48,.82);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px}
-.badge-demo{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;border:1px solid var(--line)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:100%}
-.ba figure{margin:0;position:relative;overflow:hidden;min-width:0}
-.ba figure img{width:100%;height:100%;object-fit:cover}
-.ba .lbl{position:absolute;top:10px;left:10px;font-size:12px;font-weight:800;color:#fff;padding:4px 9px;border-radius:8px}
-.lbl.b{background:#B42318}.lbl.a{background:var(--green)}
-/* trust strip */
-.strip{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px;font-weight:600}
-.strip li{display:flex;align-items:center;gap:8px}
-.chk{width:18px;height:18px;border-radius:50%;background:var(--green);position:relative;flex:none}
-.chk:after{content:"";position:absolute;left:6px;top:3px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-/* sections */
-section{padding:64px 0}
-.sec-h{display:flex;flex-direction:column;gap:6px;margin-bottom:26px}
-.sec-h h2{font-size:clamp(25px,3.6vw,38px);line-height:1.25;letter-spacing:-.03em;margin:0}
-.sec-h p{margin:0;color:var(--muted);font-size:18px}
-.story{background:var(--green-l);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.st{background:#fff;border:1px solid var(--line);border-top:4px solid #C98A1E;border-radius:var(--r);padding:22px 22px 20px;box-shadow:var(--sh)}
-.st.after{border-top-color:var(--green)}
-.st .step{display:inline-block;font-weight:800;font-size:13px;color:#7A5210;margin-bottom:6px}
-.st.after .step{color:var(--green)}
-.st h3{margin:0 0 8px;font-size:20px;line-height:1.35}
-.st p{margin:0;font-size:16.5px}
-@media(max-width:820px){.st-grid{grid-template-columns:1fr}}
-.band-ex{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.big{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:4px 0 30px}
-.big .n{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.045em;line-height:1}
-.big .n.from{color:#9AA1AA;text-decoration:line-through;text-decoration-thickness:4px}
-.big .n.to{color:var(--green)}
-.big .sep{width:34px;height:34px;border-top:6px solid var(--ink);border-right:6px solid var(--ink);transform:rotate(45deg);margin:0 8px 0 -4px}
-.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:980px){.demos{grid-template-columns:1fr}}
-.demo{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.demo .gif{position:relative;background:#fff;aspect-ratio:4/3}
-.demo .gif img{width:100%;height:100%;object-fit:contain}
-.demo .cap{padding:16px 18px 18px}
-.demo h3{margin:0 0 4px;font-size:19px;letter-spacing:-.02em}
-.demo p{margin:0;color:var(--muted);font-size:15.5px}
-.demo .n3{display:inline-block;font-weight:800;color:var(--green);font-size:13px;margin-bottom:2px}
-.demo a.more{display:inline-block;margin-top:8px;font-size:14.5px;font-weight:700;color:var(--green)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;margin:34px 0 0;padding:0;list-style:none}
-@media(max-width:820px){.steps{grid-template-columns:1fr}}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 64px;position:relative;counter-increment:s}
-.steps li:before{content:counter(s);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-.steps.t li:before{background:var(--terra)}
-.steps b{display:block;font-size:17px}
-.steps span{color:var(--muted);font-size:15px}
-/* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
-@media(max-width:820px){.plans{grid-template-columns:1fr}}
-.plan{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
-.plan.pick{border-color:var(--green);box-shadow:var(--sh)}
-.plan.pick.t{border-color:var(--terra)}
-.plan .pk{position:absolute;top:-12px;left:20px;background:var(--green);color:#fff;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px}
-.plan.t .pk{background:var(--terra)}
-.plan .nm{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em}
-.plan h3{margin:4px 0 6px;font-size:19px}
-.plan .pr{font-size:32px;font-weight:800;letter-spacing:-.03em}
-.plan ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
-.cta-row .btn{min-width:260px}
-.note{font-size:13.5px;color:var(--muted);margin-top:10px}
-/* plant */
-.pl-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:900px){.pl-grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
-.card figcaption,.card .cap{padding:14px 18px;font-size:15px;color:var(--muted)}
-.card .ba{aspect-ratio:8/5}
-.side{display:grid;gap:20px}
-.side .card img{width:100%}
-.need{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-@media(max-width:640px){.need{grid-template-columns:1fr}}
-.need div{background:var(--terra-l);border-radius:14px;padding:14px 16px;font-size:15px}
-.need b{display:block;color:var(--terra);font-size:16px}
-/* about */
-.about{display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:center}
-@media(max-width:820px){.about{grid-template-columns:1fr}}
-.about .card img{aspect-ratio:4/3;object-fit:contain;width:100%;background:#fff}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-@media(max-width:640px){.facts{grid-template-columns:1fr}}
-.facts div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
-.facts b{display:block;font-size:24px;letter-spacing:-.02em}
-.facts span{font-size:14px;color:var(--muted)}
-/* faq */
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-size:22px;line-height:1;color:var(--muted)}
-details[open] summary:after{content:"−"}
-details p{margin:0 0 16px;color:var(--muted)}
-/* final + footer */
-.final{background:var(--ink);color:#fff;border-radius:28px;padding:38px 28px;text-align:center}
-.final h2{font-size:clamp(24px,3.4vw,36px);margin:0 0 6px;letter-spacing:-.03em}
-.final p{color:#C9CED6;margin:0 0 22px}
-.final .duo-btn{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.final .btn{min-width:250px}
-#en{background:#fff;border-top:1px solid var(--line)}
-#en h2{margin:0 0 8px;font-size:26px}
-#en p,#en li{color:var(--muted)}
-footer{padding:30px 0 90px;font-size:14px;color:var(--muted)}
-footer a{color:var(--muted)}
-.f-brand{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;color:var(--ink)}
-.f-brand img{width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none}
-.links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0}
-/* mobile sticky CTA */
-.mbar{display:none}
-@media(max-width:640px){.mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(250,247,242,.96);border-top:1px solid var(--line);z-index:30}.mbar .btn{min-height:48px;font-size:15px;padding:10px 8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:99}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,248,240,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:17.5px;letter-spacing:-.02em;color:var(--forest-dark);white-space:nowrap}
+.brand img{width:30px;height:30px;border-radius:8px;flex:none}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-size:14.5px;font-weight:600;padding:7px 11px;border-radius:9px;color:var(--muted)}
+.nav a:hover{background:#fff;color:var(--forest-dark)}
+.nav a.lang{border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:700;padding:6px 12px;border-radius:999px;margin-left:4px}
+.nav a.lang:hover{border-color:var(--forest);color:var(--forest)}
+
+/* Hero */
+.hero{padding:64px 0 48px;text-align:center}
+.logo-mark{width:112px;height:112px;margin:0 auto 22px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:2px solid rgba(181,131,31,.45)}
+.logo-mark img{width:100%;height:100%;object-fit:cover}
+h1{font-size:clamp(38px,6vw,54px);line-height:1.1;letter-spacing:-.035em;margin:0 0 14px;color:var(--forest-dark);font-weight:800}
+.tagline{font-size:clamp(18px,2.5vw,22px);line-height:1.5;color:var(--ink);max-width:660px;margin:0 auto 20px;font-weight:600}
+.maker{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 9px;font-size:14px;color:var(--muted);font-weight:600;margin-bottom:30px}
+.maker img{width:26px;height:26px;border-radius:50%;flex:none}
+.maker strong{color:var(--forest-dark)}
+
+.cta-group{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 28px;border-radius:14px;font-size:16.5px;font-weight:700;text-decoration:none;transition:transform .12s,background .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--forest);color:#fff;box-shadow:0 8px 20px rgba(22,66,45,.22)}
+.btn.primary:hover{background:var(--forest-dark)}
+.btn.secondary{background:#fff;color:var(--forest-dark);border:1.5px solid var(--line)}
+.btn.secondary:hover{border-color:var(--forest)}
+
+.app-status{display:inline-flex;align-items:center;gap:8px;background:var(--amber-soft);color:#75510C;border:1px solid rgba(181,131,31,.35);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.app-status .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}
+
+/* Features */
+.features{padding:12px 0 44px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid-3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px}
+.card .num{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.05em;color:var(--amber);margin-bottom:6px}
+.card h2{font-size:18.5px;line-height:1.35;margin:0 0 6px;color:var(--forest-dark)}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+
+/* More tools */
+.tools{padding:0 0 56px}
+.tools-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.tools-box h2{font-size:16px;margin:0 0 12px;color:var(--forest-dark)}
+.tool-links{display:flex;flex-wrap:wrap;gap:8px}
+.tool-links a{text-decoration:none;font-size:14.5px;font-weight:600;color:var(--forest);background:var(--forest-soft);padding:7px 13px;border-radius:10px}
+.tool-links a:hover{background:var(--forest);color:#fff}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:26px 0 44px;font-size:14px;color:var(--muted)}
+.f-row{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.f-brand{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:700}
+.f-brand img{width:22px;height:22px;border-radius:6px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--forest);text-decoration:underline}
+
+@media(max-width:600px){
+  .hero{padding:44px 0 36px}
+  .logo-mark{width:92px;height:92px;border-radius:22px}
+  .maker{border-radius:14px;text-align:left}
+  .cta-group .btn{width:100%}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">본문 바로가기</a>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="./"><img src="./assets/img/hydromix-logo.png" width="28" height="28" alt="하이드로믹스 (HydroMix) 로고"><span data-en="HydroMix">하이드로믹스 (HydroMix)</span></a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#excel" data-en="Excel">엑셀</a>
-      <a href="#plant" data-en="Plants">화분</a>
-      <a href="#about" class="hide-m" data-en="About">소개</a>
-      <button class="lang" id="langBtn" type="button" aria-pressed="false" aria-label="Switch to English">EN</button>
+    <a class="brand" href="./">
+      <img src="./assets/img/hydromix-logo.png" width="30" height="30" alt="HydroMix logo">
+      <span>HydroMix</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="hydro-ec-calculator.html">Calculator</a>
+      <a href="services/">Services (Excel · Plants)</a>
+      <a href="shelfradar.html">ShelfRadar</a>
+      <a class="lang" href="ko/" lang="ko">한국어</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<!-- HERO: 3초 안에 "무엇을 / 얼마에 / 어디서" -->
-<section class="hero" aria-labelledby="h1">
-  <div class="wrap">
-    <span class="eyebrow" data-en="For online shop owners and anyone with a sick houseplant">쇼핑몰 사장님, 그리고 화분 키우는 분께</span>
-    <h1 id="h1"><span data-en="Your shop's order and stock spreadsheets, ">쇼핑몰 주문·재고 엑셀, </span><span class="g" data-en="tidied up for you.">대신 정리해 드립니다.</span><br><span data-en="A wilting plant? ">시든 화분은 </span><span class="t" data-en="Send 1 photo, learn why.">사진 1장으로 원인을 알려드립니다.</span></h1>
-    <p class="lead" data-en="Orders scattered across several files? Checking stock by hand every day? Send me the files and I build one spreadsheet that sorts it all with a single button. For plants, send a photo and you get the cause and what to do, on one A4 page. Usually back within 24 hours.">주문서가 여러 파일로 흩어져 있거나 재고를 매일 손으로 세고 계신가요? 파일을 보내주시면 버튼 한 번에 정리되는 엑셀로 바꿔 드립니다. 화분은 사진을 보내주시면 원인과 할 일을 A4 1장으로 드립니다. 보통 24시간 안에 받으십니다.</p>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="logo-mark">
+        <img src="./assets/img/hydromix-logo.png" width="112" height="112" alt="HydroMix official app icon">
+      </div>
+      <h1 id="hero-title">HydroMix</h1>
+      <p class="tagline">Calculate hydroponic EC/ppm &amp; VPD in 3 seconds — smart horticulture app by HydroMix</p>
 
-    <div class="duo">
-      <article class="offer" aria-labelledby="o1">
-        <div class="media">
-          <img src="img/ex-merge.gif" width="1200" height="900" alt="흩어진 주문서 5개가 클릭 한 번에 통합 시트 1개로 합쳐지는 시연 GIF" fetchpriority="high">
-          <span class="badge-demo" data-en="Demo data">시연용 예시 데이터</span>
+      <div class="maker">
+        <img src="./assets/img/knuaf-badge.svg" width="26" height="26" alt="KNUAF emblem">
+        <span>Built by <strong>Taegwan Lee</strong> · Horticulture Environment System, KNUAF</span>
+      </div>
+
+      <div class="cta-group">
+        <a class="btn primary" href="hydro-ec-calculator.html">Open Web Calculator</a>
+        <a class="btn secondary" href="hydromix-privacy.html">Privacy Policy</a>
+      </div>
+
+      <div>
+        <span class="app-status"><span class="dot" aria-hidden="true"></span>Android app coming soon · Free on the web now, no sign-up</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" aria-label="Core features">
+    <div class="wrap">
+      <div class="grid-3">
+        <article class="card">
+          <span class="num">01 · NUTRIENT EC / PPM</span>
+          <h2>24 crops, 500 &amp; 700 meter scales</h2>
+          <p>Pick your crop and growth stage to get target EC, ppm, and pH right away.</p>
+        </article>
+        <article class="card">
+          <span class="num">02 · LIVE VPD</span>
+          <h2>Instant temperature &amp; humidity check</h2>
+          <p>Enter room temperature and relative humidity to see VPD and what to adjust.</p>
+        </article>
+        <article class="card">
+          <span class="num">03 · NO SIGN-UP</span>
+          <h2>Free, fast, runs on your device</h2>
+          <p>Works directly in your browser with no account, cookies, or tracking.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools" aria-label="More HydroMix horticulture tools">
+    <div class="wrap">
+      <div class="tools-box">
+        <h2>More HydroMix Horticulture Calculators &amp; Guides</h2>
+        <div class="tool-links">
+          <a href="hydro-ec-calculator.html">Hydroponic EC &amp; VPD</a>
+          <a href="greenhouse-btu-calculator.html">Greenhouse Heating (BTU)</a>
+          <a href="greenhouse-psychrometrics-calculator.html">Psychrometrics &amp; Dew Point</a>
+          <a href="greenhouse-light-dli-calculator.html">Light &amp; DLI</a>
+          <a href="greenhouse-co2-enrichment-calculator.html">CO2 Enrichment</a>
+          <a href="guides/">Grower Guides (15)</a>
         </div>
-        <div class="body">
-          <span class="tag g" data-en="Shop spreadsheets · order on Kmong">쇼핑몰 엑셀 정리 · 크몽에서 주문</span>
-          <h2 id="o1" data-en="Daily copy-paste → one button (3 sec)">매일 하던 엑셀 복사·붙여넣기 → 버튼 한 번(3초)</h2>
-          <div class="price">10,000원<small data-en="KRW and up">부터</small></div>
-          <p data-en="Merge order files into one, turn low-stock items red, add up sales by month. Free preview before you pay.">여러 주문서를 한 장으로 합치기 · 재고가 모자라면 빨간색 표시 · 월별 매출 합계. 결제 전 무료 미리보기.</p>
-          <a class="btn g" href="https://kmong.com/gig/897792" target="_blank" rel="noopener" data-en="Request on Kmong">크몽에서 엑셀 의뢰하기 <span class="arr" aria-hidden="true"></span></a>
-        </div>
-      </article>
-
-      <article class="offer" aria-labelledby="o2">
-        <div class="media">
-          <div class="ba">
-            <figure><picture><source srcset="img/pl-before.webp" type="image/webp"><img src="img/pl-before.jpg" width="800" height="1000" alt="잎 끝이 갈색으로 마르고 처진 몬스테라 (처방 전)"></picture><span class="lbl b">BEFORE</span></figure>
-            <figure><picture><source srcset="img/pl-after.webp" type="image/webp"><img src="img/pl-after.jpg" width="800" height="1000" alt="잎이 다시 펴진 건강한 몬스테라 (처방 후)"></picture><span class="lbl a">AFTER</span></figure>
-          </div>
-          <span class="badge-ai" data-en="AI-generated illustration, not a client case">AI 생성 재현 이미지 · 실제 고객 사례 아님</span>
-        </div>
-        <div class="body">
-          <span class="tag t" data-en="Sick plant check · horticulture student">시든 화분 원인 찾기 · 원예 전공생 1:1</span>
-          <h2 id="o2" data-en="1 photo → cause + today's 3 to-dos">사진 1장 → 원인 + 오늘 할 일 3가지</h2>
-          <div class="price">9,900원<small data-en="KRW and up">부터</small></div>
-          <p data-en="Water, light or soil: what went wrong, plus a watering schedule, on one A4 page.">물·빛·흙 중 무엇이 문제인지, 물주기 주기까지 A4 1장으로.</p>
-          <a class="btn t" href="https://www.instagram.com/taegwanlee/" target="_blank" rel="noopener" data-en="DM “화분” on Instagram">인스타 DM으로 '화분' 보내기 <span class="arr" aria-hidden="true"></span></a>
-        </div>
-      </article>
-    </div>
-
-    <ul class="strip" aria-label="약속">
-      <li><span class="chk" aria-hidden="true"></span><span data-en="Excel: free preview before payment">엑셀: 결제 전 무료 미리보기</span></li>
-      <li><span class="chk" aria-hidden="true"></span><span data-en="Usually delivered within 24 hours">보통 24시간 안에 납품</span></li>
-      <li><span class="chk" aria-hidden="true"></span><span data-en="Plain-language guide included">쉬운 사용 안내 포함</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- EXCEL -->
-<section id="excel" class="band-ex" aria-labelledby="exh">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="tag g" data-en="Excel automation">엑셀 노가다 해결</span>
-      <h2 id="exh" data-en="Three jobs you redo every day, done in one click">매일 반복하는 세 가지 일, 클릭 한 번이면 끝납니다</h2>
-      <p data-en="Watch the demos. Before on the left, after on the right.">아래 시연을 보세요. 왼쪽이 지금, 오른쪽이 받으실 파일입니다.</p>
-    </div>
-    <div class="big" aria-label="매일 1시간에서 3초로">
-      <span class="n from" data-en="1 hr">1시간</span><span class="sep" aria-hidden="true"></span><span class="n to" data-en="3 sec">3초</span>
-    </div>
-
-    <div class="demos">
-      <article class="demo">
-        <div class="gif"><img src="img/ex-merge.gif" width="1200" height="900" loading="lazy" alt="스마트스토어·쿠팡·11번가·카톡·전화 주문서 5개를 통합 시트 1개로 합치는 시연 GIF"><span class="badge-demo" data-en="Demo data">시연용 예시 데이터</span></div>
-        <div class="cap"><span class="n3">01</span><h3 data-en="Merge 5 order sheets into 1">주문서 5개 → 통합 시트 1개</h3>
-          <p data-en="Different column orders per channel are lined up, duplicates removed, totals added.">채널마다 다른 열 순서를 맞추고, 중복 주문을 지우고, 건수·금액 합계를 냅니다.</p>
-          <a class="more" href="img/ex-merge-compare.jpg" target="_blank" data-en="See before/after still →">전후 비교 크게 보기 →</a></div>
-      </article>
-      <article class="demo">
-        <div class="gif"><img src="img/ex-stock.gif" width="1200" height="900" loading="lazy" alt="재고표에서 안전재고 미달 품목이 빨간색으로 표시되고 발주량이 자동 계산되는 시연 GIF"><span class="badge-demo" data-en="Demo data">시연용 예시 데이터</span></div>
-        <div class="cap"><span class="n3">02</span><h3 data-en="Low stock turns red">재고 부족 → 빨간불 + 발주량</h3>
-          <p data-en="Items under safety stock light up red and the reorder quantity is calculated.">안전재고보다 적은 품목이 빨갛게 바뀌고, 발주량이 자동으로 계산됩니다.</p>
-          <a class="more" href="img/ex-stock-compare.jpg" target="_blank" data-en="See before/after still →">전후 비교 크게 보기 →</a></div>
-      </article>
-      <article class="demo">
-        <div class="gif"><img src="img/ex-monthly.gif" width="1200" height="900" loading="lazy" alt="일별 매출 311행이 월별·품목별 정산 요약표로 자동 집계되는 시연 GIF"><span class="badge-demo" data-en="Demo data">시연용 예시 데이터</span></div>
-        <div class="cap"><span class="n3">03</span><h3 data-en="Daily sales → monthly summary">일별 매출 → 월별 정산 요약</h3>
-          <p data-en="Hundreds of daily rows become a month × product table with totals.">일별 수백 행을 월·품목 기준으로 묶어 월 합계와 총매출을 보여줍니다.</p>
-          <a class="more" href="img/ex-monthly-compare.jpg" target="_blank" data-en="See before/after still →">전후 비교 크게 보기 →</a></div>
-      </article>
-    </div>
-
-    <ol class="steps" aria-label="진행 순서">
-      <li><b data-en="Send your file">파일 보내기</b><span data-en="Excel or CSV. You can blank out customer names first.">엑셀·CSV 그대로. 고객 이름은 가리고 보내셔도 됩니다.</span></li>
-      <li><b data-en="Free preview">무료 미리보기</b><span data-en="See the result before you pay.">결제 전에 결과 모양을 먼저 보여드립니다.</span></li>
-      <li><b data-en="Get your .xlsx">완성 파일 받기</b><span data-en="Usually within 24 hours, with a short guide.">보통 24시간 안에, 사용 안내와 함께 드립니다.</span></li>
-    </ol>
-
-    <div class="plans">
-      <div class="plan pick"><span class="pk" data-en="Most people start here">처음이면 이것</span><div class="nm">STANDARD</div><h3 data-en="1 automated file">자동화 엑셀 1종</h3><div class="pr">10,000원</div><ul><li data-en="First-review price, first 10 orders">첫 후기 특가 (선착순 10건)</li><li data-en="Delivered in 1 day">작업 기간 1일</li><li data-en="1 revision">수정 1회</li></ul></div>
-      <div class="plan"><div class="nm">DELUXE</div><h3 data-en="Orders, stock and monthly totals in one file">주문·재고·정산 한 파일로 연결</h3><div class="pr">59,000원</div><ul><li data-en="Delivered in 2 days">작업 기간 2일</li><li data-en="3 revisions">수정 3회</li></ul></div>
-      <div class="plan"><div class="nm">PREMIUM</div><h3 data-en="Runs every morning in the cloud, PC off">PC를 꺼도 매일 아침 자동 취합</h3><div class="pr">150,000원</div><ul><li data-en="Delivered in 4 days">작업 기간 4일</li><li data-en="5 revisions">수정 5회</li></ul></div>
-    </div>
-    <div class="cta-row">
-      <a class="btn g" href="https://kmong.com/gig/897792" target="_blank" rel="noopener" data-en="Request on Kmong (#897792)">크몽에서 엑셀 의뢰하기 <span class="arr" aria-hidden="true"></span></a>
-      <span class="note" data-en="Payment and refunds follow Kmong's standard policy. Prices as listed on Kmong #897792 (checked 17 Dec 2026).">결제·취소·환불은 크몽 기본 규정을 따릅니다. 가격은 크몽 #897792 기준(2026-12-17 확인).</span>
-    </div>
-  </div>
-</section>
-
-<!-- PLANT -->
-<section id="plant" aria-labelledby="plh">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="tag t" data-en="Plant rescue">화분 살리기 1:1 처방</span>
-      <h2 id="plh" data-en="Leaves turning yellow or brown? Send one photo.">잎이 노래지거나 끝이 마르나요? 사진 한 장만 보내세요</h2>
-      <p data-en="I find the cause (water, light or soil) and write what to do today on one page.">물·빛·흙 중 원인을 찾고, 오늘 할 일을 1장으로 정리해 드립니다.</p>
-    </div>
-    <div class="pl-grid">
-      <figure class="card" style="margin:0">
-        <picture><source srcset="img/pl-sample-card.webp" type="image/webp"><img src="img/pl-sample-card.jpg" width="1200" height="900" loading="lazy" alt="1:1 화분 처방표 샘플: 원인 진단(과습·광량 부족), 오늘 할 일 3가지, 물주기 주기, 배합토 비율"></picture>
-        <figcaption data-en="What you receive: a one-page care plan (sample, example data).">받으시는 결과물: A4 1장 처방표 (샘플 · 예시 데이터)</figcaption>
-      </figure>
-      <div class="side">
-        <figure class="card" style="margin:0">
-          <div class="ba">
-            <figure><picture><source srcset="img/pl-before.webp" type="image/webp"><img src="img/pl-before.jpg" width="800" height="1000" loading="lazy" alt="처방 전 처진 몬스테라"></picture><span class="lbl b">BEFORE</span></figure>
-            <figure><picture><source srcset="img/pl-after.webp" type="image/webp"><img src="img/pl-after.jpg" width="800" height="1000" loading="lazy" alt="처방 후 건강해진 몬스테라"></picture><span class="lbl a">AFTER</span></figure>
-          </div>
-          <figcaption data-en="AI-generated illustration of a typical case. Not a real client photo.">AI 생성 재현 이미지입니다. 실제 고객 사례 사진이 아닙니다.</figcaption>
-        </figure>
       </div>
     </div>
-
-    <div class="need" aria-label="보내주실 것">
-      <div><b data-en="1. A photo">1. 사진 1~3장</b><span data-en="Whole plant + close-up of the leaves">화분 전체 + 상한 잎 가까이</span></div>
-      <div><b data-en="2. Where it sits">2. 놓인 자리</b><span data-en="Window direction and distance">창 방향, 창에서 몇 m</span></div>
-      <div><b data-en="3. Watering">3. 물 준 날</b><span data-en="Last watering and how often">마지막으로 물 준 날, 얼마나 자주</span></div>
-    </div>
-
-    <ol class="steps t" aria-label="진행 순서">
-      <li><b data-en="DM “화분” on Instagram">인스타 DM으로 '화분'</b><span data-en="@taegwanlee">@taegwanlee 에게 한 단어만 보내세요.</span></li>
-      <li><b data-en="Send photos + 3 facts">사진과 3가지 정보</b><span data-en="Photo, spot, watering.">사진 · 자리 · 물 준 날.</span></li>
-      <li><b data-en="Get your one-page plan">1장 처방 받기</b><span data-en="Cause, today's 3 to-dos, watering schedule, soil mix.">원인 · 오늘 할 일 3가지 · 물주기 · 흙 배합.</span></li>
-    </ol>
-
-    <div class="plans">
-      <div class="plan pick t"><span class="pk" data-en="Most people start here">처음이면 이것</span><div class="nm">STANDARD</div><h3 data-en="1 pot diagnosis">화분 1개 사진 진단</h3><div class="pr">9,900원</div><ul><li data-en="One-page PDF with today's 3 to-dos">1장 PDF, 오늘 할 일 3가지</li><li data-en="1 revision">수정 1회</li></ul></div>
-      <div class="plan t"><div class="nm">DELUXE</div><h3 data-en="3 pots + repotting guide">화분 3개 + 분갈이 가이드</h3><div class="pr">19,900원</div><ul><li data-en="Soil mix guide">흙 배합 가이드</li><li data-en="Check-in after 7 days">7일 뒤 상태 체크 1회</li></ul></div>
-      <div class="plan t"><div class="nm">PREMIUM</div><h3 data-en="Whole room layout">공간 전체 식물 배치</h3><div class="pr">39,000원</div><ul><li data-en="Light analysis for balcony/living room">베란다·거실 광량 분석</li><li data-en="Custom watering calendar">맞춤 물주기 달력</li></ul></div>
-    </div>
-    <div class="cta-row">
-      <a class="btn t" href="https://www.instagram.com/taegwanlee/" target="_blank" rel="noopener" data-en="DM “화분” on Instagram">인스타 DM으로 '화분' 보내기 <span class="arr" aria-hidden="true"></span></a>
-      <span class="note" data-en="Plant requests are taken by Instagram DM.">화분 처방 신청은 인스타그램 DM으로 받습니다.</span>
-    </div>
-  </div>
-</section>
-
-<!-- STORY: competitor morning mail (ShelfRadar) -->
-<section id="story" class="story" aria-labelledby="sth">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="tag g" data-en="For online shop owners">쇼핑몰 사장님께</span>
-      <h2 id="sth" data-en="Still opening your competitors' sites one by one every day?">경쟁사 사이트, 아직도 매일 하나씩 직접 들어가 보시나요?</h2>
-    </div>
-    <div class="st-grid">
-      <div class="st">
-        <span class="step" data-en="Today">지금</span>
-        <h3 data-en="You check every competitor by eye">경쟁사를 하나하나 눈으로 확인합니다</h3>
-        <p data-en="Every day you open competitor sites one by one: did a price change, did something sell out? Miss the day their best seller runs out, and the shoppers who could have come to you go somewhere else.">매일 경쟁사 사이트를 하나씩 들어가서 가격이 바뀌었나, 품절됐나 눈으로 확인하시나요? 그러다 경쟁사 인기 상품이 품절된 날을 모르고 지나치면, 우리 가게로 올 손님을 놓칩니다.</p>
-      </div>
-      <div class="st">
-        <span class="step" data-en="The catch">고민</span>
-        <h3 data-en="Hiring costs money. Spreadsheets cost time.">사람을 쓰면 돈이, 엑셀은 시간이 듭니다</h3>
-        <p data-en="Hiring someone to watch competitors means another salary. Copy-pasting their prices into a spreadsheet every day eats the hours you need for your own shop.">직원을 쓰자니 인건비가 부담됩니다. 엑셀에 매일 복사·붙여넣기를 하자니 내 가게 챙길 시간만 버립니다.</p>
-      </div>
-      <div class="st after">
-        <span class="step" data-en="With ShelfRadar">ShelfRadar를 쓰면</span>
-        <h3 data-en="Open one email before you open the shop">아침 출근 전, 메일 한 통만 열어 보세요</h3>
-        <p data-en="It shows which competitor sold out of what yesterday and who cut a price, on one page. What they ran out of is what you can sell today.">어제 경쟁사 중 어디서 무엇이 품절됐고, 어디가 가격을 내렸는지 한 장으로 정리해 보내 드립니다. 경쟁사에서 품절된 상품이 곧 오늘 우리 가게로 손님을 데려올 상품입니다.</p>
-      </div>
-    </div>
-    <div class="cta-row">
-      <a class="btn g" href="https://getshelfradar.com/" target="_blank" rel="noopener" data-en="Check my store free on ShelfRadar">ShelfRadar에서 내 가게 무료로 확인하기 <span class="arr" aria-hidden="true"></span></a>
-      <span class="note" data-en="For now it reads stores built on Shopify.">지금은 Shopify로 만든 쇼핑몰만 확인합니다.</span>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT / TRUST -->
-<section id="about" class="band-ex" aria-labelledby="abh">
-  <div class="wrap about">
-    <figure class="card" style="margin:0">
-      <picture><source srcset="img/pl-sample-card.webp" type="image/webp"><img src="img/pl-sample-card.jpg" width="1200" height="900" loading="lazy" alt="실제 납품 형식의 화분 처방표 샘플"></picture>
-      <figcaption data-en="Actual deliverable format (sample data)">실제 납품 형식 샘플 (예시 데이터)</figcaption>
-    </figure>
-    <div>
-      <div class="sec-h" style="margin-bottom:8px">
-        <span class="tag g" data-en="Who does the work">누가 하나요</span>
-        <h2 id="abh" data-en="Hi, I'm Taegwan Lee">안녕하세요, 이태관입니다</h2>
-      </div>
-      <p data-en="I study horticulture at the Korea National University of Agriculture and Fisheries and write my own tools in Python. Spreadsheets and plants are both things I deal with every day.">한국농수산대학교에서 원예환경시스템을 공부하고, 필요한 도구는 Python으로 직접 만듭니다. 엑셀과 식물은 둘 다 제가 매일 만지는 일입니다.</p>
-      <div class="facts">
-        <div><b data-en="24 hrs">24시간</b><span data-en="usual delivery">보통 납품 시간</span></div>
-        <div><b data-en="Free">0원</b><span data-en="Excel preview before paying">엑셀 결제 전 미리보기</span></div>
-        <div><b data-en="1 page">A4 1장</b><span data-en="plant care plan">화분 처방 분량</span></div>
-      </div>
-      <p class="note" data-en="Images marked “demo data” use made-up numbers. Plant before/after images are AI-generated, not real client cases.">"시연용 예시 데이터" 표시 이미지는 가상 숫자입니다. 화분 전후 사진은 AI 생성 재현 이미지이며 실제 고객 사례가 아닙니다.</p>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section aria-labelledby="faqh">
-  <div class="wrap">
-    <div class="sec-h"><h2 id="faqh" data-en="Questions">자주 묻는 질문</h2></div>
-    <details><summary data-en="My file is messy. Is that OK?">엑셀 파일이 엉망인데 괜찮나요?</summary><p data-en="Yes. Send it as it is. You'll see a free preview of the result before paying.">네. 지금 쓰시는 그대로 보내주세요. 결제 전에 결과 미리보기를 먼저 보여드립니다.</p></details>
-    <details><summary data-en="What does “1 click” mean?">'클릭 1번'은 어떻게 되는 건가요?</summary><p data-en="For .xlsx it is one “Refresh All”; for .xlsm it is a macro button. I'll explain which one you get.">.xlsx 파일은 '모두 새로 고침' 한 번, .xlsm 파일은 매크로 버튼 한 번입니다. 어떤 방식인지 미리 알려드립니다.</p></details>
-    <details><summary data-en="Customer data in my file?">파일에 고객 정보가 있어요.</summary><p data-en="Blank out names and phone numbers before sending. I only need the columns and a few rows.">이름·전화번호는 가리고 보내셔도 됩니다. 열 구성과 몇 줄만 있으면 만들 수 있습니다.</p></details>
-    <details><summary data-en="How should I photograph my plant?">화분 사진은 어떻게 찍나요?</summary><p data-en="In daylight, one shot of the whole pot and one close-up of the damaged leaves. Add the soil surface if you can.">낮에 화분 전체 1장, 상한 잎 가까이 1장이면 됩니다. 흙 표면도 찍어 주시면 더 정확합니다.</p></details>
-  </div>
-</section>
-
-<section aria-label="마지막 안내" style="padding-top:0">
-  <div class="wrap">
-    <div class="final">
-      <h2 data-en="Which one do you need today?">오늘 필요한 건 어느 쪽인가요?</h2>
-      <p data-en="Pick one. Both start with a single message.">둘 다 메시지 한 번이면 시작됩니다.</p>
-      <div class="duo-btn">
-        <a class="btn g" href="https://kmong.com/gig/897792" target="_blank" rel="noopener" data-en="Excel: Kmong 10,000 KRW+">엑셀 의뢰 (1만 원부터) <span class="arr" aria-hidden="true"></span></a>
-        <a class="btn t" href="https://www.instagram.com/taegwanlee/" target="_blank" rel="noopener" data-en="Plant: Instagram DM 9,900 KRW+">화분 처방 DM (9,900원부터) <span class="arr" aria-hidden="true"></span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="en" lang="en" aria-labelledby="enh">
-  <div class="wrap">
-    <h2 id="enh">HydroMix — In English</h2>
-    <p>HydroMix is run by Taegwan Lee, a horticulture student in Korea who builds practical tools in Python. We offer two services, both in Korean or English:</p>
-    <ul>
-      <li><b>Excel automation, from 10,000 KRW.</b> I turn daily copy-paste work (merging order sheets, low-stock alerts, monthly sales summaries) into a file that updates in one click. Free preview before you pay. <a href="https://kmong.com/gig/897792" target="_blank" rel="noopener">Order on Kmong</a>.</li>
-      <li><b>Plant rescue, from 9,900 KRW.</b> Send a photo of a struggling plant and get a one-page care plan: the likely cause, three things to do today, a watering schedule and soil mix. <a href="https://www.instagram.com/taegwanlee/" target="_blank" rel="noopener">DM me on Instagram</a>.</li>
-    </ul>
-    <p>Spreadsheet demos use made-up data. Plant before/after pictures are AI-generated, not real client cases.</p>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="f-brand"><img src="./assets/img/hydromix-logo.png" width="24" height="24" alt="하이드로믹스 (HydroMix) 로고"><strong data-en="HydroMix">하이드로믹스 (HydroMix)</strong> · 이태관 (Taegwan Lee) · 대한민국 · <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a> · <a href="https://www.instagram.com/taegwanlee/" target="_blank" rel="noopener">Instagram @taegwanlee</a></div>
-    <div class="links" aria-label="다른 작업">
-      <span data-en="Other projects:">다른 작업:</span>
-      <a href="hydro-ec-calculator.html" data-en="HydroMix EC/VPD Calculator">하이드로믹스 EC·VPD 계산기</a><a href="shelfradar.html">ShelfRadar (경쟁 쇼핑몰 품절·가격 변동 알림)</a><a href="https://getshelfradar.com/">getshelfradar.com</a><a href="guides/">온실·수경 재배 가이드</a><a href="portfolio.html">포트폴리오</a>
+    <div class="f-row">
+      <div class="f-brand">
+        <img src="./assets/img/hydromix-logo.png" width="22" height="22" alt="HydroMix">
+        <span>HydroMix</span>
+      </div>
+      <div>Built by Taegwan Lee (KNUAF, South Korea) · <a href="mailto:hello@getshelfradar.com">hello@getshelfradar.com</a> · <a href="hydromix-privacy.html">Privacy Policy</a> · © 2026 HydroMix</div>
     </div>
-    <div data-en="© 2026 HydroMix · Last updated 18 Dec 2026">© 2026 하이드로믹스 (HydroMix) · 최종 업데이트 2026-12-18</div>
   </div>
 </footer>
-
-<nav class="mbar" aria-label="빠른 신청">
-  <a class="btn g" href="https://kmong.com/gig/897792" target="_blank" rel="noopener" data-en="Excel 10k">엑셀 의뢰 1만 원~</a>
-  <a class="btn t" href="https://www.instagram.com/taegwanlee/" target="_blank" rel="noopener" data-en="Plant DM 9,900">화분 DM 9,900원~</a>
-</nav>
-
-<script>
-(function(){
-  var btn=document.getElementById('langBtn'),els=[].slice.call(document.querySelectorAll('[data-en]')),ko=null,en=false;
-  function apply(toEn){
-    if(!ko){ko=els.map(function(e){return e.innerHTML;});}
-    els.forEach(function(e,i){
-      if(toEn){var arr=e.querySelector('.arr');e.textContent=e.getAttribute('data-en');if(arr){e.appendChild(document.createTextNode(' '));e.appendChild(arr.cloneNode());}}
-      else{e.innerHTML=ko[i];}
-    });
-    document.documentElement.lang=toEn?'en':'ko';
-    btn.textContent=toEn?'한국어':'EN';btn.setAttribute('aria-pressed',toEn);btn.setAttribute('aria-label',toEn?'한국어로 보기':'Switch to English');
-    en=toEn;try{localStorage.setItem('lang',toEn?'en':'ko');}catch(_){}
-  }
-  btn.addEventListener('click',function(){apply(!en);});
-  var q=/[?&]lang=en/.test(location.search),s=null;try{s=localStorage.getItem('lang');}catch(_){}
-  if(q||s==='en')apply(true);
-})();
-</script>
 </body>
 </html>
