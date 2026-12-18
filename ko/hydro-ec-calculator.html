@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>HydroMix – 양액·VPD 계산기</title>
+<title>하이드로믹스 (HydroMix) — 양액·VPD 계산기</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="../assets/img/hydromix-logo.png" as="image">
 <style>
@@ -79,13 +79,13 @@ a{color:inherit;text-decoration:none}
 
 /* Hero */
 .hero{
-  min-height:min(calc(100svh - 52px),820px);
+  min-height:auto;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   text-align:center;
-  padding:clamp(28px,4.5vh,52px) 24px clamp(32px,5vh,56px);
+  padding:36px 24px 20px;
   background:var(--bg);
 }
 .hero-inner{
@@ -231,7 +231,7 @@ footer a{color:var(--accent)}
 
   <!-- Left: Inputs -->
   <div class="card">
-    <label for="crop">작물 (Crop)</label>
+    <label for="crop">작물</label>
     <select id="crop">
       <option value="0">상추 (Lettuce)</option>
       <option value="1">바질 (Basil)</option>
@@ -261,7 +261,7 @@ footer a{color:var(--accent)}
 
     <div class="row">
       <div>
-        <label for="stage">생육 단계 (Stage)</label>
+        <label for="stage">생육 단계</label>
         <select id="stage">
           <option value="0">묘목 (Seedling)</option>
           <option value="1" selected>생장기 (Vegetative)</option>
@@ -269,7 +269,7 @@ footer a{color:var(--accent)}
         </select>
       </div>
       <div>
-        <label for="scale">측정기 배율 (Meter scale)</label>
+        <label for="scale">측정기 배율</label>
         <select id="scale">
           <option value="500" selected>500 (NaCl)</option>
           <option value="700">700 (KCl)</option>
@@ -410,7 +410,7 @@ function calc(){
   $('sc').textContent = scale;
   $('ppm').textContent = ppm+' ppm';
   $('ph').textContent = crop.p[0]+'~'+crop.p[1];
-  $('ppm2').textContent = ppmOther+' ppm ('+otherScale+' scale)';
+  $('ppm2').textContent = ppmOther+' ppm ('+otherScale+' 배율)';
   $('leafnote').textContent = (crop.g==='L' && stage===2) ? crop.n+'은(는) 꽃을 피우지 않으므로 수확 전 값이 사용됩니다.' : '';
 
   /* Dilution / addition advice */
