@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>HydroMix – 양액·VPD 계산기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="../assets/img/hydromix-logo.png" as="image">
+<style>
+:root{
+  --bg:#fbfbfd;
+  --surface:#ffffff;
+  --ink:#1d1d1f;
+  --muted:#6e6e73;
+  --accent:#1b5e3a;
+  --accent-hover:#144a2d;
+  --accent-soft:#edf6f0;
+  --line:rgba(0,0,0,.07);
+  --line-subtle:rgba(0,0,0,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  word-break:keep-all;
+}
+a{color:inherit;text-decoration:none}
+
+/* Top bar */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  height:52px;
+  background:rgba(251,251,253,.82);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{
+  max-width:980px;
+  height:100%;
+  margin:0 auto;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.brand img{
+  width:24px;
+  height:24px;
+  border-radius:6px;
+  display:block;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  font-size:13.5px;
+  font-weight:500;
+  color:var(--muted);
+}
+.nav-links a{transition:color .16s ease}
+.nav-links a:hover{color:var(--ink)}
+
+/* Hero */
+.hero{
+  min-height:min(calc(100svh - 52px),820px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:clamp(28px,4.5vh,52px) 24px clamp(32px,5vh,56px);
+  background:var(--bg);
+}
+.hero-inner{
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+}
+h1{
+  margin:0;
+  font-size:clamp(34px,5.2vw,58px);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-.04em;
+  color:var(--ink);
+}
+.subtitle{
+  margin:14px auto 0;
+  font-size:clamp(16px,1.8vw,20px);
+  font-weight:400;
+  line-height:1.5;
+  letter-spacing:-.015em;
+  color:var(--muted);
+}
+
+/* Cards */
+.cards{
+  max-width:960px;
+  margin:0 auto 48px;
+  padding:0 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+@media (max-width:640px){
+  .cards{grid-template-columns:1fr}
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 1px 2px rgba(0,0,0,.03),0 14px 36px rgba(0,0,0,.05),0 28px 64px rgba(27,94,58,.04);
+  padding:24px;
+}
+
+/* Form */
+label{
+  display:block;
+  margin:12px 0 4px;
+  font-weight:600;
+  font-size:13.5px;
+  color:var(--ink);
+}
+input,select{
+  width:100%;
+  padding:10px;
+  font-size:15px;
+  border:1px solid var(--muted);
+  border-radius:8px;
+  background:#fff;
+}
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+/* Result */
+.out{
+  background:#eef7ef;
+  border:2px solid #2f7d3c;
+  border-radius:12px;
+  padding:18px;
+}
+.out.warn{
+  background:#fff7e6;
+  border-color:#c27a00;
+}
+.big{
+  font-size:2rem;
+  font-weight:700;
+  color:#1f5e2b;
+  margin:8px 0;
+}
+.out.warn .big{color:#8a5400}
+.tip{margin-top:8px;font-size:.95rem}
+
+/* Table */
+.tbl{
+  overflow-x:auto;
+  margin:0 auto 48px;
+  max-width:960px;
+  padding:0 24px;
+}
+.tbl table{
+  width:100%;
+  border-collapse:collapse;
+}
+.tbl th, .tbl td{
+  padding:6px 8px;
+  border-bottom:1px solid #dbe8dd;
+  text-align:left;
+  font-size:13.5px;
+}
+.tbl th{
+  background:var(--accent-soft);
+  font-weight:600;
+}
+
+/* Footer */
+footer{
+  text-align:center;
+  padding:24px;
+  font-size:.9rem;
+  color:var(--muted);
+}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<!-- Top navigation -->
+<nav class="nav" aria-label="Main navigation">
+  <div class="nav-in">
+    <a href="../" class="brand"><img src="../assets/img/hydromix-logo.png" alt="HydroMix logo">하이드로믹스</a>
+    <div class="nav-links">
+      <a href="../index.html">홈</a>
+      <a href="../services.html">기타 서비스</a>
+      <a href="../hydro-ec-calculator.html">EN</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>양액·VPD 계산기</h1>
+    <p class="subtitle">작물과 온습도를 고르면 목표 EC·ppm·pH·VPD가 바로 나옵니다.</p>
+  </div>
+</section>
+
+<!-- Main cards -->
+<div class="cards">
+
+  <!-- Left: Inputs -->
+  <div class="card">
+    <label for="crop">작물 (Crop)</label>
+    <select id="crop">
+      <option value="0">상추 (Lettuce)</option>
+      <option value="1">바질 (Basil)</option>
+      <option value="2">시금치 (Spinach)</option>
+      <option value="3">케일 (Kale)</option>
+      <option value="4">민트 (Mint)</option>
+      <option value="5">고수 (Cilantro)</option>
+      <option value="6">루꼴라 (Arugula)</option>
+      <option value="7">청경채 (Bok Choy)</option>
+      <option value="8">스위스 차드 (Swiss Chard)</option>
+      <option value="9">파슬리 (Parsley)</option>
+      <option value="10">물냉이 (Watercress)</option>
+      <option value="11">마이크로그린 (Microgreens)</option>
+      <option value="12">부추 (Chives)</option>
+      <option value="13">셀러리 (Celery)</option>
+      <option value="14">무 (Radish)</option>
+      <option value="15">토마토 (Tomato)</option>
+      <option value="16">딸기 (Strawberry)</option>
+      <option value="17">고추 (Pepper)</option>
+      <option value="18">오이 (Cucumber)</option>
+      <option value="19">가지 (Eggplant)</option>
+      <option value="20">주키니 (Zucchini)</option>
+      <option value="21">멜론 (Melon)</option>
+      <option value="22">그린빈 (Green Bean)</option>
+      <option value="23">완두 (Peas)</option>
+    </select>
+
+    <div class="row">
+      <div>
+        <label for="stage">생육 단계 (Stage)</label>
+        <select id="stage">
+          <option value="0">묘목 (Seedling)</option>
+          <option value="1" selected>생장기 (Vegetative)</option>
+          <option value="2">결실기 (Flowering / Fruiting)</option>
+        </select>
+      </div>
+      <div>
+        <label for="scale">측정기 배율 (Meter scale)</label>
+        <select id="scale">
+          <option value="500" selected>500 (NaCl)</option>
+          <option value="700">700 (KCl)</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="cur">현재 측정값 (ppm, 선택)</label>
+    <input id="cur" type="number" min="0" placeholder="예: 1100">
+
+    <div class="row">
+      <div>
+        <label for="temp">실내 온도</label>
+        <input id="temp" type="number" value="24">
+      </div>
+      <div>
+        <label for="unit">단위</label>
+        <select id="unit">
+          <option value="C" selected>°C</option>
+          <option value="F">°F</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="rh">상대 습도 (%)</label>
+    <input id="rh" type="number" value="60" min="1" max="100">
+  </div>
+
+  <!-- Right: Results -->
+  <div class="card">
+    <div class="out" aria-live="polite">
+      <div>목표 EC</div>
+      <div class="big" id="ec">-</div>
+      <table>
+        <tr><td>목표 ppm (<span id="sc">500</span> 배율)</td><td id="ppm">-</td></tr>
+        <tr><td>적정 pH</td><td id="ph">-</td></tr>
+        <tr><td>다른 배율 ppm</td><td id="ppm2">-</td></tr>
+      </table>
+      <p class="tip" id="ecadv"></p>
+      <p class="tip" id="leafnote"></p>
+    </div>
+
+    <div class="out" id="vpdbox" aria-live="polite" style="margin-top:24px;">
+      <div>현재 VPD</div>
+      <div class="big" id="vpd">-</div>
+      <table>
+        <tr><td>목표 VPD 범위</td><td id="vgoal">-</td></tr>
+        <tr><td>권장 습도</td><td id="rhgoal">-</td></tr>
+      </table>
+      <p class="tip" id="vadv"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Crop reference table -->
+<div class="tbl">
+  <table>
+    <tr><th>작물</th><th>pH</th><th>EC (묘목)</th><th>EC (생장기)</th><th>EC (결실기)</th></tr>
+    <tr><td>상추</td><td>5.5~6.5</td><td>0.8</td><td>1.2</td><td>1.2</td></tr>
+    <tr><td>바질</td><td>5.5~6.5</td><td>0.8</td><td>1.4</td><td>1.4</td></tr>
+    <tr><td>시금치</td><td>6.0~7.0</td><td>1.0</td><td>1.8</td><td>1.8</td></tr>
+    <tr><td>케일</td><td>5.5~6.5</td><td>1.0</td><td>1.8</td><td>2.0</td></tr>
+    <tr><td>민트</td><td>5.5~6.0</td><td>1.0</td><td>2.0</td><td>2.0</td></tr>
+    <tr><td>고수</td><td>6.0~6.7</td><td>0.8</td><td>1.4</td><td>1.4</td></tr>
+    <tr><td>루꼴라</td><td>6.0~7.0</td><td>0.8</td><td>1.2</td><td>1.4</td></tr>
+    <tr><td>청경채</td><td>6.0~7.0</td><td>1.0</td><td>1.8</td><td>1.8</td></tr>
+    <tr><td>스위스 차드</td><td>6.0~6.5</td><td>1.0</td><td>1.8</td><td>2.0</td></tr>
+    <tr><td>파슬리</td><td>5.5~6.0</td><td>0.8</td><td>1.4</td><td>1.6</td></tr>
+    <tr><td>물냉이</td><td>6.5~6.8</td><td>0.8</td><td>1.2</td><td>1.2</td></tr>
+    <tr><td>마이크로그린</td><td>5.5~6.5</td><td>0.5</td><td>0.8</td><td>0.8</td></tr>
+    <tr><td>부추</td><td>6.0~6.5</td><td>1.0</td><td>1.5</td><td>1.8</td></tr>
+    <tr><td>셀러리</td><td>6.0~6.5</td><td>1.0</td><td>1.6</td><td>1.8</td></tr>
+    <tr><td>무</td><td>6.0~7.0</td><td>1.0</td><td>1.6</td><td>1.6</td></tr>
+    <tr><td>토마토</td><td>5.8~6.3</td><td>1.5</td><td>2.5</td><td>3.5</td></tr>
+    <tr><td>딸기</td><td>5.5~6.2</td><td>0.8</td><td>1.2</td><td>1.6</td></tr>
+    <tr><td>고추</td><td>5.8~6.3</td><td>1.2</td><td>2.0</td><td>2.8</td></tr>
+    <tr><td>오이</td><td>5.5~6.0</td><td>1.3</td><td>2.0</td><td>2.5</td></tr>
+    <tr><td>가지</td><td>5.5~6.5</td><td>1.4</td><td>2.2</td><td>2.8</td></tr>
+    <tr><td>주키니</td><td>5.8~6.2</td><td>1.5</td><td>2.0</td><td>2.5</td></tr>
+    <tr><td>멜론</td><td>5.5~6.0</td><td>1.5</td><td>2.0</td><td>2.5</td></tr>
+    <tr><td>그린빈</td><td>6.0~6.5</td><td>1.0</td><td>1.8</td><td>2.0</td></tr>
+    <tr><td>완두</td><td>6.0~6.8</td><td>0.8</td><td>1.2</td><td>1.5</td></tr>
+  </table>
+</div>
+
+<footer>
+  <p>이태관 (Taegwan Lee) · 한국농수산대학교 원예환경시스템전공</p>
+  <p><a href="../hydromix-privacy.html">개인정보 처리방침</a></p>
+</footer>
+
+<script>
+/* --- Data --------------------------------------------------- */
+var CROPS=[
+  {"n":"상추 (Lettuce)","g":"L","p":[5.5,6.5],"ec":[0.8,1.2,1.2]},
+  {"n":"바질 (Basil)","g":"L","p":[5.5,6.5],"ec":[0.8,1.4,1.4]},
+  {"n":"시금치 (Spinach)","g":"L","p":[6.0,7.0],"ec":[1.0,1.8,1.8]},
+  {"n":"케일 (Kale)","g":"L","p":[5.5,6.5],"ec":[1.0,1.8,2.0]},
+  {"n":"민트 (Mint)","g":"L","p":[5.5,6.0],"ec":[1.0,2.0,2.0]},
+  {"n":"고수 (Cilantro)","g":"L","p":[6.0,6.7],"ec":[0.8,1.4,1.4]},
+  {"n":"루꼴라 (Arugula)","g":"L","p":[6.0,7.0],"ec":[0.8,1.2,1.4]},
+  {"n":"청경채 (Bok Choy)","g":"L","p":[6.0,7.0],"ec":[1.0,1.8,1.8]},
+  {"n":"스위스 차드 (Swiss Chard)","g":"L","p":[6.0,6.5],"ec":[1.0,1.8,2.0]},
+  {"n":"파슬리 (Parsley)","g":"L","p":[5.5,6.0],"ec":[0.8,1.4,1.6]},
+  {"n":"물냉이 (Watercress)","g":"L","p":[6.5,6.8],"ec":[0.8,1.2,1.2]},
+  {"n":"마이크로그린 (Microgreens)","g":"L","p":[5.5,6.5],"ec":[0.5,0.8,0.8]},
+  {"n":"부추 (Chives)","g":"L","p":[6.0,6.5],"ec":[1.0,1.5,1.8]},
+  {"n":"셀러리 (Celery)","g":"L","p":[6.0,6.5],"ec":[1.0,1.6,1.8]},
+  {"n":"무 (Radish)","g":"L","p":[6.0,7.0],"ec":[1.0,1.6,1.6]},
+  {"n":"토마토 (Tomato)","g":"F","p":[5.8,6.3],"ec":[1.5,2.5,3.5]},
+  {"n":"딸기 (Strawberry)","g":"F","p":[5.5,6.2],"ec":[0.8,1.2,1.6]},
+  {"n":"고추 (Pepper)","g":"F","p":[5.8,6.3],"ec":[1.2,2.0,2.8]},
+  {"n":"오이 (Cucumber)","g":"F","p":[5.5,6.0],"ec":[1.3,2.0,2.5]},
+  {"n":"가지 (Eggplant)","g":"F","p":[5.5,6.5],"ec":[1.4,2.2,2.8]},
+  {"n":"주키니 (Zucchini)","g":"F","p":[5.8,6.2],"ec":[1.5,2.0,2.5]},
+  {"n":"멜론 (Melon)","g":"F","p":[5.5,6.0],"ec":[1.5,2.0,2.5]},
+  {"n":"그린빈 (Green Bean)","g":"F","p":[6.0,6.5],"ec":[1.0,1.8,2.0]},
+  {"n":"완두 (Peas)","g":"F","p":[6.0,6.8],"ec":[0.8,1.2,1.5]}
+];
+var VPD={L:[[0.4,0.8],[0.8,1.1],[0.8,1.2]],F:[[0.4,0.8],[0.8,1.2],[1.0,1.5]]};
+
+/* --- Helpers ------------------------------------------------ */
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?null:v;}
+function svp(c){return 0.6108*Math.exp(17.27*c/(c+237.3));}
+
+/* --- Main calculation ---------------------------------------- */
+function calc(){
+  var crop = CROPS[+$('crop').value];
+  var stage = +$('stage').value;
+  var scale = +$('scale').value;
+
+  var ec = crop.ec[stage];
+  var ppm = Math.round(ec*scale/10)*10;
+  var otherScale = scale===500?700:500;
+  var ppmOther = Math.round(ec*otherScale/10)*10;
+
+  $('ec').textContent = ec.toFixed(1)+' mS/cm';
+  $('sc').textContent = scale;
+  $('ppm').textContent = ppm+' ppm';
+  $('ph').textContent = crop.p[0]+'~'+crop.p[1];
+  $('ppm2').textContent = ppmOther+' ppm ('+otherScale+' scale)';
+  $('leafnote').textContent = (crop.g==='L' && stage===2) ? crop.n+'은(는) 꽃을 피우지 않으므로 수확 전 값이 사용됩니다.' : '';
+
+  /* Dilution / addition advice */
+  var cur = num('cur');
+  var adv = '';
+  if(cur!==null && cur>0){
+    var ratio = cur/ppm;
+    if(ratio>1.15){
+      adv = '현재값이 목표보다 '+Math.round((ratio-1)*100)+'% 높습니다. 물을 '+((ratio-1)*100).toFixed(0)+'% 정도 희석하세요.';
+    }else if(ratio<0.85){
+      adv = '현재값이 목표보다 '+Math.round((1-ratio)*100)+'% 낮습니다. 영양액을 '+((1-ratio)*100).toFixed(0)+'% 정도 보충하세요.';
+    }else{
+      adv = '현재값이 목표 범위 내에 있습니다.';
+    }
+  }
+  $('ecadv').textContent = adv;
+
+  /* VPD */
+  var t = num('temp');
+  var rh = num('rh');
+  if(t===null || rh===null){
+    $('vpd').textContent='-';
+    $('vadv').textContent='온도와 습도를 입력하세요.';
+    return;
+  }
+  var tc = $('unit').value==='F' ? (t-32)*5/9 : t;
+  rh = Math.min(Math.max(rh,1),100);
+  var sv = svp(tc);
+  var vpd = sv*(1-rh/100);
+  var goal = VPD[crop.g][stage];
+  $('vpd').textContent = vpd.toFixed(2)+' kPa';
+  $('vgoal').textContent = goal[0].toFixed(1)+'~'+goal[1].toFixed(1)+' kPa';
+
+  var rhHi = Math.round(100*(1-goal[0]/sv));
+  var rhLo = Math.round(100*(1-goal[1]/sv));
+  rhHi = Math.min(rhHi,100);
+  rhLo = Math.max(rhLo,0);
+  $('rhgoal').textContent = rhLo+'~'+rhHi+'%';
+
+  var box = $('vpdbox');
+  var advice = '';
+  if(vpd < goal[0]){
+    box.className='out warn';
+    advice = '공기 습도가 너무 높습니다. 환기·팬·온도 상승을 고려하세요.';
+  }else if(vpd > goal[1]){
+    box.className='out warn';
+    advice = '공기 습도가 너무 낮습니다. 가습·온도 감소·환기 감소를 고려하세요.';
+  }else{
+    box.className='out';
+    advice = 'VPD가 적정 범위에 있습니다. 현재 상태를 유지하세요.';
+  }
+  if(tc>30) advice += ' 30 °C 이상에서는 성장 속도가 저하될 수 있습니다.';
+  $('vadv').textContent = advice;
+}
+
+/* --- Event listeners ---------------------------------------- */
+document.querySelectorAll('input,select').forEach(function(el){
+  el.addEventListener('input',calc);
+  el.addEventListener('change',calc);
+});
+$('unit').addEventListener('change',function(){
+  var t = num('temp');
+  if(t===null) return;
+  if(this.value==='F'){
+    $('temp').value = Math.round(t*9/5+32);
+  }else{
+    $('temp').value = Math.round((t-32)*5/9*10)/10;
+  }
+  calc();
+});
+calc();
+</script>
+</body>
+</html>
