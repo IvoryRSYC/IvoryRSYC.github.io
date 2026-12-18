@@ -454,13 +454,13 @@ function calc(){
   var advice = '';
   if(vpd < goal[0]){
     box.className='out warn';
-    advice = '공기 습도가 너무 높습니다. 환기·팬·온도 상승을 고려하세요.';
+    advice = '⚠️ 습도가 너무 높아요 — 환기창 열기 · 팬 가동 · 온도를 조금 올려주세요.';
   }else if(vpd > goal[1]){
     box.className='out warn';
-    advice = '공기 습도가 너무 낮습니다. 가습·온도 감소·환기 감소를 고려하세요.';
+    advice = '⚠️ 공기가 너무 건조해요 — 가습 · 차광 · 환기를 줄여주세요.';
   }else{
     box.className='out';
-    advice = 'VPD가 적정 범위에 있습니다. 현재 상태를 유지하세요.';
+    advice = '✅ 딱 좋아요 — 지금 온습도를 유지하세요.';
   }
   if(tc>30) advice += ' 30 °C 이상에서는 성장 속도가 저하될 수 있습니다.';
   $('vadv').textContent = advice;
